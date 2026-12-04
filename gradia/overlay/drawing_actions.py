@@ -119,18 +119,19 @@ class DrawingAction:
     def contains_point(self, x_img: int, y_img: int) -> bool:
         min_x, min_y, max_x, max_y = self.get_bounds().get_bounding_rect()
         if isinstance(self, (LineAction, ArrowAction)):
+            hit_width = self.options.size if isinstance(self, LineAction) else self.options.size * 1.75
             px, py = x_img, y_img
             x1, y1 = self.start
             x2, y2 = self.end
             line_len_sq = (x2 - x1) ** 2 + (y2 - y1) ** 2
             if line_len_sq == 0:
-                return math.hypot(px - x1, py - y1) < (5 + self.options.size * 1.75)
+                return math.hypot(px - x1, py - y1) < (5 + hit_width)
             t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / line_len_sq
             t = max(0, min(1, t))
             closest_x = x1 + t * (x2 - x1)
             closest_y = y1 + t * (y2 - y1)
             dist_sq = (px - closest_x)**2 + (py - closest_y)**2
-            return dist_sq < (5 + self.options.size * 1.75)**2
+            return dist_sq < (5 + hit_width)**2
         return min_x <= x_img <= max_x and min_y <= y_img <= max_y
 
     def _calculate_shadow_color(self, color):
@@ -472,7 +473,7 @@ class LineAction(ArrowAction):
         start_x, start_y = image_to_widget_coords(*self.start)
         end_x, end_y = image_to_widget_coords(*self.end)
 
-        width = self.options.size * 1.75
+        width = self.options.size
         angle = math.atan2(end_y - start_y, end_x - start_x)
         half_width = (width * scale) / 2
 
@@ -491,7 +492,7 @@ class LineAction(ArrowAction):
     def get_bounds(self) -> QuadBounds:
         angle = math.atan2(self.end[1] - self.start[1], self.end[0] - self.start[0])
 
-        width = self.options.size * 1.75
+        width = self.options.size
         half_width = width / 2
 
         cos_angle = math.cos(angle)

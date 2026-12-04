@@ -22,6 +22,11 @@ import re
 import json
 from gradia.backend.settings import Settings
 
+# The line tool draws at exactly `size` px, so its default and maximum are
+# 1.75x the other tools' to keep the same visual thickness as before.
+LINE_DEFAULT_SIZE = 24
+LINE_MAX_SIZE = 44
+
 class ToolOption:
     def __init__(
         self,
@@ -176,6 +181,7 @@ class ToolOptionsManager:
         for mode in DrawingMode:
             self._tool_configs[mode] = ToolOption(
                 mode,
+                size=LINE_DEFAULT_SIZE if mode == DrawingMode.LINE else 14,
                 on_change_callback=self._on_tool_changed
             )
 
@@ -237,6 +243,7 @@ class ToolConfig:
         row: int,
         shown_stack: str = "empty",
         has_scale: bool = False,
+        max_size: int = 25,
         has_primary_color: bool = False,
         match_primary_to_secondary = False,
         primary_color_list = None,
@@ -249,6 +256,7 @@ class ToolConfig:
         self.row = row
         self.shown_stack = shown_stack
         self.has_scale = has_scale
+        self.max_size = max_size
         self.has_primary_color = has_primary_color
         self.primary_color_list = primary_color_list
         self.secondary_color_list = secondary_color_list
@@ -294,6 +302,7 @@ class ToolConfig:
                 column=3,
                 row=0,
                 has_scale=True,
+                max_size=LINE_MAX_SIZE,
                 has_primary_color=True,
             ),
             ToolConfig(

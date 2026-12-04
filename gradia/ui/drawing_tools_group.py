@@ -104,6 +104,7 @@ class DrawingToolsGroup(Gtk.Box):
             picker.set_color_list(tool_config.secondary_color_list)
 
         if tool_config.has_scale:
+            self.size_scale.get_adjustment().set_upper(tool_config.max_size)
             self.size_scale.set_value(tool_option.size)
 
         if tool_config.has_primary_color:
