@@ -57,7 +57,7 @@ class FontDropdown(Gtk.Box):
             self.font_string_list.append(font)
 
     def _create_widget(self) -> None:
-        self.font_dropdown = Gtk.DropDown(model=self.font_string_list, vexpand=True)
+        self.font_dropdown = Gtk.DropDown(model=self.font_string_list, vexpand=True, enable_search=True, search_match_mode=Gtk.StringFilterMatchMode.SUBSTRING, expression=Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
         list_factory = Gtk.SignalListItemFactory()
         list_factory.connect("setup", self._factory_setup_list)
         list_factory.connect("bind", self._factory_bind)
