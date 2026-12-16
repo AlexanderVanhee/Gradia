@@ -46,6 +46,11 @@ class DrawingToolsGroup(Gtk.Box):
         self.current_tool_option: Optional[ToolOption] = None
         self._updating_ui = False
         self._scroll_accum = 0.0
+        self._stroke_adjustment = self.size_scale.get_adjustment()
+        self._censor_adjustment = Gtk.Adjustment(
+            lower=8, upper=64, value=8, step_increment=8, page_increment=8
+        )
+        self._censor_adjustment.connect("value-changed", self.on_size_scale_changed)
 
         self.is_temp_editing = False
         self.temp_editing_tool_option: Optional[ToolOption] = None
@@ -93,6 +98,13 @@ class DrawingToolsGroup(Gtk.Box):
     def _update_ui_for_tool(self, tool_config: ToolConfig, tool_option: ToolOption):
         self._updating_ui = True
 
+        censor = tool_config.mode == DrawingMode.CENSOR
+        self.size_scale.set_adjustment(
+            self._censor_adjustment if censor else self._stroke_adjustment
+        )
+        self.size_scale.set_draw_value(censor)
+        self.size_scale.set_digits(0)
+        self.size_scale.set_tooltip_text(_("Pixelation strength") if censor else None)
         self.size_scale.set_sensitive(tool_config.has_scale)
         self.color_picker.set_sensitive(tool_config.has_primary_color)
         self.extra_stack.set_visible_child_name(tool_config.shown_stack)
@@ -144,6 +156,8 @@ class DrawingToolsGroup(Gtk.Box):
 
             if delta != 0:
                 self._scroll_accum -= delta
+                if adjustment == self._censor_adjustment:
+                    delta *= int(adjustment.get_step_increment())
                 new_size = active_tool_option.size + delta
                 new_size = max(min_value, min(max_value, new_size))
 

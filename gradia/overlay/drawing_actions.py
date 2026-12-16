@@ -644,7 +644,6 @@ class CensorAction(RectAction):
         super().__init__(start, end, False, options)
 
         self.original_scale = 1.0
-        self.base_block_size = 8
         self.background_pixbuf = background_pixbuf
 
     def set_original_scale(self, scale: float):
@@ -652,7 +651,7 @@ class CensorAction(RectAction):
 
     def _get_scaled_block_size(self, current_scale: float) -> float:
         scale_ratio = current_scale / self.original_scale
-        return self.base_block_size * scale_ratio
+        return self.options.size * scale_ratio
 
     def draw(self, cr: cairo.Context, image_to_widget_coords: Callable[[int, int], tuple[float, float]], scale: float):
         crop = self._get_image_crop()

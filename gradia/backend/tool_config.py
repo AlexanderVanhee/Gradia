@@ -26,7 +26,7 @@ class ToolOption:
     def __init__(
         self,
         mode: DrawingMode,
-        size: int = 14,
+        size: Optional[int] = None,
         primary_color: Gdk.RGBA = None,
         fill_color: Gdk.RGBA = None,
         border_color: Gdk.RGBA = None,
@@ -35,7 +35,7 @@ class ToolOption:
         is_temporary: bool = False,
     ) -> None:
         self.mode = mode
-        self._size = size
+        self._size = size if size is not None else (8 if mode == DrawingMode.CENSOR else 14)
         self._primary_color_str = self._rgba_to_str(primary_color or Gdk.RGBA(0,0,0,1))
         self._fill_color_str = self._rgba_to_str(fill_color or Gdk.RGBA(1,1,1,1))
         self._border_color_str = self._rgba_to_str(border_color or Gdk.RGBA(0,0,0,0))
@@ -119,6 +119,9 @@ class ToolOption:
             "border_color": (self.border_color.red, self.border_color.green, self.border_color.blue, self.border_color.alpha),
             "font": self.font,
         }
+        if self.mode == DrawingMode.CENSOR:
+            # Older versions stored an unused stroke size for this tool.
+            data["block_size"] = data.pop("size")
         return json.dumps(data)
 
     @classmethod
@@ -130,9 +133,14 @@ class ToolOption:
 
         data = json.loads(json_str)
         mode = DrawingMode[data.get("mode", "PEN")]
+        size = data.get("size", 10)
+        if mode == DrawingMode.CENSOR:
+            size = data.get("block_size")
+            if type(size) is not int or not 8 <= size <= 64:
+                size = None
         return cls(
             mode=mode,
-            size=data.get("size", 10),
+            size=size,
             primary_color=tuple_to_rgba(data.get("primary_color")),
             fill_color=tuple_to_rgba(data.get("fill_color")),
             border_color=tuple_to_rgba(data.get("border_color")),
@@ -344,7 +352,7 @@ class ToolConfig:
                 icon="checkerboard-big-symbolic",
                 column=3,
                 row=1,
-                has_scale=False,
+                has_scale=True,
                 has_primary_color=False,
             ),
             ToolConfig(
