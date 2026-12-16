@@ -389,34 +389,32 @@ class CropOverlay(Gtk.Widget):
 
         if self.aspect_ratio > 0.0:
             target_rel_aspect = (self.aspect_ratio * img_h) / img_w
+            min_w = self._get_min_aspect_width(target_rel_aspect)
 
             if self.dragging_handle == "top-left":
                 anchor_x, anchor_y = start_x + start_w, start_y + start_h
-                new_w = start_w - dx
+                new_w = max(start_w - dx, min_w)
                 new_h = new_w / target_rel_aspect
                 self.crop_x, self.crop_y = anchor_x - new_w, anchor_y - new_h
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_handle == "top-right":
                 anchor_x, anchor_y = start_x, start_y + start_h
-                new_w = start_w + dx
+                new_w = max(start_w + dx, min_w)
                 new_h = new_w / target_rel_aspect
                 self.crop_x, self.crop_y = anchor_x, anchor_y - new_h
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_handle == "bottom-left":
                 anchor_x, anchor_y = start_x + start_w, start_y
-                new_w = start_w - dx
+                new_w = max(start_w - dx, min_w)
                 new_h = new_w / target_rel_aspect
                 self.crop_x, self.crop_y = anchor_x - new_w, anchor_y
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_handle == "bottom-right":
-                new_w = start_w + dx
+                new_w = max(start_w + dx, min_w)
                 new_h = new_w / target_rel_aspect
                 self.crop_width, self.crop_height = new_w, new_h
         else:
-            if self.dragging_handle == "top-left": self.crop_x, self.crop_y, self.crop_width, self.crop_height = start_x + dx, start_y + dy, start_w - dx, start_h - dy
-            elif self.dragging_handle == "top-right": self.crop_y, self.crop_width, self.crop_height = start_y + dy, start_w + dx, start_h - dy
-            elif self.dragging_handle == "bottom-right": self.crop_width, self.crop_height = start_w + dx, start_h + dy
-            elif self.dragging_handle == "bottom-left": self.crop_x, self.crop_width, self.crop_height = start_x + dx, start_w - dx, start_h + dy
+            self._resize_sides(self.dragging_handle, dx, dy)
 
         self._clamp_crop_rectangle()
 
@@ -431,33 +429,31 @@ class CropOverlay(Gtk.Widget):
 
         if self.aspect_ratio > 0.0:
             target_rel_aspect = (self.aspect_ratio * img_h) / img_w
+            min_w = self._get_min_aspect_width(target_rel_aspect)
             center_x, center_y = start_x + start_w / 2, start_y + start_h / 2
 
             if self.dragging_edge == "top":
-                new_h = start_h - dy
+                new_h = max(start_h - dy, min_w / target_rel_aspect)
                 new_w = new_h * target_rel_aspect
-                self.crop_x, self.crop_y = center_x - new_w / 2, start_y + dy
+                self.crop_x, self.crop_y = center_x - new_w / 2, start_y + start_h - new_h
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_edge == "bottom":
-                new_h = start_h + dy
+                new_h = max(start_h + dy, min_w / target_rel_aspect)
                 new_w = new_h * target_rel_aspect
                 self.crop_x = center_x - new_w / 2
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_edge == "left":
-                new_w = start_w - dx
+                new_w = max(start_w - dx, min_w)
                 new_h = new_w / target_rel_aspect
-                self.crop_x, self.crop_y = start_x + dx, center_y - new_h / 2
+                self.crop_x, self.crop_y = start_x + start_w - new_w, center_y - new_h / 2
                 self.crop_width, self.crop_height = new_w, new_h
             elif self.dragging_edge == "right":
-                new_w = start_w + dx
+                new_w = max(start_w + dx, min_w)
                 new_h = new_w / target_rel_aspect
                 self.crop_y = center_y - new_h / 2
                 self.crop_width, self.crop_height = new_w, new_h
         else:
-            if self.dragging_edge == "top": self.crop_y, self.crop_height = start_y + dy, start_h - dy
-            elif self.dragging_edge == "bottom": self.crop_height = start_h + dy
-            elif self.dragging_edge == "left": self.crop_x, self.crop_width = start_x + dx, start_w - dx
-            elif self.dragging_edge == "right": self.crop_width = start_w + dx
+            self._resize_sides(self.dragging_edge, dx, dy)
 
         self._clamp_crop_rectangle()
 
@@ -475,10 +471,48 @@ class CropOverlay(Gtk.Widget):
 
         self._clamp_crop_rectangle()
 
+    def _resize_sides(self, sides: str, dx: float, dy: float) -> None:
+        """Move the named sides (e.g. "top-left" or "right") by dx, dy.
+
+        A moving side stops at the image edge and one pixel before the
+        opposite side, so the crop never flips or slides.
+        """
+        start_x, start_y, start_w, start_h = self.drag_start_crop
+        left, top = start_x, start_y
+        right, bottom = start_x + start_w, start_y + start_h
+        min_w, min_h = self._get_min_crop_size()
+
+        if "left" in sides:
+            left = min(max(0.0, left + dx), right - min_w)
+        if "right" in sides:
+            right = max(min(1.0, right + dx), left + min_w)
+        if "top" in sides:
+            top = min(max(0.0, top + dy), bottom - min_h)
+        if "bottom" in sides:
+            bottom = max(min(1.0, bottom + dy), top + min_h)
+
+        self.crop_x, self.crop_y = left, top
+        self.crop_width, self.crop_height = right - left, bottom - top
+
+    def _get_min_crop_size(self) -> tuple[float, float]:
+        """Smallest crop width and height, relative to the image: one pixel."""
+        paintable = self.picture_widget.get_paintable() if self.picture_widget else None
+        if paintable:
+            image_width = paintable.get_intrinsic_width()
+            image_height = paintable.get_intrinsic_height()
+            if image_width > 0 and image_height > 0:
+                return 1 / image_width, 1 / image_height
+        return 0.001, 0.001
+
+    def _get_min_aspect_width(self, target_rel_aspect: float) -> float:
+        """Smallest crop width that keeps both sides at least one pixel at this aspect ratio."""
+        min_w, min_h = self._get_min_crop_size()
+        return max(min_w, min_h * target_rel_aspect)
+
     def _clamp_crop_rectangle(self):
-        min_dim = 0.2
-        self.crop_width = max(min_dim, self.crop_width)
-        self.crop_height = max(min_dim, self.crop_height)
+        min_w, min_h = self._get_min_crop_size()
+        self.crop_width = max(min_w, self.crop_width)
+        self.crop_height = max(min_h, self.crop_height)
 
         if self.crop_width > 1.0: self.crop_width = 1.0
         if self.crop_height > 1.0: self.crop_height = 1.0
