@@ -29,6 +29,10 @@ NOTIFICATION_ID = "screenshot-countdown"
 NOTIFY_NAME = "org.freedesktop.Notifications"
 NOTIFY_PATH = "/org/freedesktop/Notifications"
 CANCEL_ACTION = "cancel-screenshot"
+# Stateful application action holding the remaining seconds, 0 when idle.
+# GApplication exports it on D-Bus, so the desktop (for example a shell
+# extension) can draw its own countdown.
+STATE_ACTION = "screenshot-countdown"
 
 # Time the compositor needs to remove the countdown from the screen
 # before the screenshot is taken, in milliseconds.
@@ -76,6 +80,9 @@ class ScreenshotCountdown:
         action = Gio.SimpleAction.new(CANCEL_ACTION, None)
         action.connect("activate", lambda *_: cls._current and cls._current.cancel())
         app.add_action(action)
+        app.add_action(Gio.SimpleAction.new_stateful(
+            STATE_ACTION, None, GLib.Variant.new_int32(0)
+        ))
 
     def start(self) -> None:
         ScreenshotCountdown._current = self
@@ -95,6 +102,7 @@ class ScreenshotCountdown:
             self._source_id = 0
 
         self._remove_indicator()
+        self._publish(0)
         ScreenshotCountdown._current = None
         self.on_cancelled()
 
@@ -105,6 +113,7 @@ class ScreenshotCountdown:
             self._update()
             return GLib.SOURCE_CONTINUE
 
+        self._publish(0)
         self._remove_indicator()
         self._source_id = GLib.timeout_add(SETTLE_MS[self.mode], self._finish)
         return GLib.SOURCE_REMOVE
@@ -115,7 +124,14 @@ class ScreenshotCountdown:
         self.on_finished()
         return GLib.SOURCE_REMOVE
 
+    def _publish(self, seconds: int) -> None:
+        action = self.app.lookup_action(STATE_ACTION)
+        if action:
+            action.change_state(GLib.Variant.new_int32(seconds))
+
     def _update(self) -> None:
+        self._publish(self.remaining)
+
         if self._label:
             self._label.set_label(str(self.remaining))
         elif self.mode == "notification":
