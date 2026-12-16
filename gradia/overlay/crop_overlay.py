@@ -54,6 +54,11 @@ class CropOverlay(Gtk.Widget):
         self.drag_start_x = 0
         self.drag_start_y = 0
         self.drag_start_crop = None
+        # Set when the left and right (or top and bottom) handles overlap under
+        # the pointer, e.g. on a collapsed crop: the drag direction picks a side.
+        self.ambiguous_x = False
+        self.ambiguous_y = False
+        self.side_pick_threshold = 3
 
         self.gesture_drag = Gtk.GestureDrag()
         self.gesture_drag.connect("drag-begin", self._on_drag_begin)
@@ -321,12 +326,14 @@ class CropOverlay(Gtk.Widget):
         if self.dragging_handle or self.dragging_edge or self.dragging_area:
             self.drag_start_x = start_x
             self.drag_start_y = start_y
+            self._prepare_side_pick(start_x, start_y)
 
     def _on_drag_update(self, gesture: Gtk.GestureDrag, offset_x: float, offset_y: float) -> None:
         if not self.interactive:
             return
 
         if (self.dragging_handle or self.dragging_edge or self.dragging_area) and self.drag_start_crop:
+            self._pick_sides_from_direction(offset_x, offset_y)
             current_x = self.drag_start_x + offset_x
             current_y = self.drag_start_y + offset_y
 
@@ -470,6 +477,59 @@ class CropOverlay(Gtk.Widget):
         self.crop_y = start_y + dy
 
         self._clamp_crop_rectangle()
+
+    def _prepare_side_pick(self, x: float, y: float) -> None:
+        """Find out which axes have overlapping handles under the pointer.
+
+        On a very small or collapsed crop the opposite handles sit on top of
+        each other, so hit testing alone picks one at random. Start with the
+        side that can still move outward (not on the image edge); once the
+        pointer moves, the drag direction decides.
+        """
+        self.ambiguous_x = False
+        self.ambiguous_y = False
+        if not (self.dragging_handle or self.dragging_edge):
+            return
+
+        img_x, img_y, img_w, img_h = self._get_image_bounds()
+        left = img_x + self.crop_x * img_w
+        right = left + self.crop_width * img_w
+        top = img_y + self.crop_y * img_h
+        bottom = top + self.crop_height * img_h
+        reach = self.handle_size / 2
+
+        self.ambiguous_x = abs(x - left) <= reach and abs(x - right) <= reach
+        self.ambiguous_y = abs(y - top) <= reach and abs(y - bottom) <= reach
+
+        if self.ambiguous_x:
+            if self.crop_x <= 0:
+                self._set_dragged_side("left", "right", "right")
+            elif self.crop_x + self.crop_width >= 1:
+                self._set_dragged_side("left", "right", "left")
+        if self.ambiguous_y:
+            if self.crop_y <= 0:
+                self._set_dragged_side("top", "bottom", "bottom")
+            elif self.crop_y + self.crop_height >= 1:
+                self._set_dragged_side("top", "bottom", "top")
+
+    def _pick_sides_from_direction(self, offset_x: float, offset_y: float) -> None:
+        """Drag the side the pointer moves towards, so the crop grows."""
+        if self.ambiguous_x and abs(offset_x) >= self.side_pick_threshold:
+            self._set_dragged_side("left", "right", "right" if offset_x > 0 else "left")
+            self.ambiguous_x = False
+        if self.ambiguous_y and abs(offset_y) >= self.side_pick_threshold:
+            self._set_dragged_side("top", "bottom", "bottom" if offset_y > 0 else "top")
+            self.ambiguous_y = False
+
+    def _set_dragged_side(self, side_a: str, side_b: str, chosen: str) -> None:
+        """Swap side_a or side_b for chosen in the dragged handle or edge name."""
+        def swap(name: str | None) -> str | None:
+            if not name:
+                return name
+            return "-".join(chosen if part in (side_a, side_b) else part for part in name.split("-"))
+
+        self.dragging_handle = swap(self.dragging_handle)
+        self.dragging_edge = swap(self.dragging_edge)
 
     def _resize_sides(self, sides: str, dx: float, dy: float) -> None:
         """Move the named sides (e.g. "top-left" or "right") by dx, dy.
