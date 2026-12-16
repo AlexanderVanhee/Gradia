@@ -114,7 +114,9 @@ class CropOverlay(Gtk.Widget):
         self._clamp_crop_rectangle()
 
     def do_snapshot(self, snapshot: Gtk.Snapshot) -> None:
-        if not self.picture_widget or not self.picture_widget.get_paintable() or not self.has_crop():
+        if not self.picture_widget or not self.picture_widget.get_paintable():
+            return
+        if not self.has_crop() and not self.interactive:
             return
 
         width = self.get_width()
