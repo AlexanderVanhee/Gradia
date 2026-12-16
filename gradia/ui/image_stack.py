@@ -67,7 +67,6 @@ class ImageStack(Adw.Bin):
     sidebar_button: Gtk.Button = Gtk.Template.Child()
 
     crop_enabled: bool = False
-    crop_has_been_enabled: bool = False
 
     def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
@@ -162,7 +161,6 @@ class ImageStack(Adw.Bin):
     def reset_crop_selection(self, silent=False) -> None:
         self.crop_overlay.set_crop_rectangle(0.0, 0.0, 1, 1)
         self.crop_overlay.aspect_ratio = 0
-        self.crop_has_been_enabled = False
         if not silent:
             self.on_toggle_crop()
 
@@ -187,10 +185,6 @@ class ImageStack(Adw.Bin):
             self._saved_crop_rect = self.crop_overlay.get_crop_rectangle()
             self._saved_aspect_ratio = self.crop_overlay.aspect_ratio
 
-        if self.crop_enabled and not self.crop_has_been_enabled:
-            self.crop_overlay.set_crop_rectangle(0.1, 0.1, 0.8, 0.8)
-            self.crop_has_been_enabled = True
-
     def crop_back(self) -> None:
         if self.crop_enabled:
             if self._saved_crop_rect is not None:
@@ -206,7 +200,6 @@ class ImageStack(Adw.Bin):
             else:
                 self.crop_overlay.aspect_ratio = 0
 
-            self.crop_has_been_enabled = False
             self.on_toggle_crop()
 
     def _show_sidebar(self, value):
