@@ -20,6 +20,7 @@ from gi.repository import Adw, GLib, Gdk, Gio, Gtk
 from gradia.constants import rootdir  # pyright: ignore
 from gradia.ui.recent_picker import RecentPicker
 from gradia.overlay.drop_overlay import DropOverlay
+from gradia.ui.widget.screenshot_button import ScreenshotButton  # noqa: F401, used in the template
 
 @Gtk.Template(resource_path=f"{rootdir}/ui/welcome_page.ui")
 class WelcomePage(Adw.BreakpointBin):

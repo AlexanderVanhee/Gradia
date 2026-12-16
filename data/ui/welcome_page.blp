@@ -57,17 +57,9 @@ template $GradiaWelcomePage: Adw.BreakpointBin {
             margin-top: 10;
             halign: center;
 
-            Gtk.Button screenshot_button {
+            $GradiaScreenshotButton screenshot_button {
               label: _("Take a Screenshot…");
-              use-underline: true;
               halign: center;
-              action-name: "win.screenshot";
-
-              styles [
-                "pill",
-                "text-button",
-                "suggested-action",
-              ]
             }
 
             Gtk.Button open_image_button {

@@ -306,3 +306,29 @@ image.symbolic-circular {
 .semi-transparent:active {
   opacity: 1;
 }
+
+.countdown-number {
+  font-size: 64pt;
+}
+
+/* libadwaita has no pill style for split buttons. */
+splitbutton.pill {
+    border-radius: 9999px;
+}
+
+splitbutton.pill > button,
+splitbutton.pill > menubutton > button {
+    min-height: 44px;
+    border-radius: 0;
+}
+
+splitbutton.pill > button {
+    padding-left: 32px;
+    padding-right: 24px;
+    border-radius: 9999px 0 0 9999px;
+}
+
+splitbutton.pill > menubutton > button {
+    padding-right: 6px;
+    border-radius: 0 9999px 9999px 0;
+}

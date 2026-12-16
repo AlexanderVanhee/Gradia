@@ -19,11 +19,7 @@ template $GradiaImageSidebar: Adw.Bin {
       }
 
       [start]
-      Gtk.Button screenshot_button {
-        icon-name: "screenshooter-symbolic";
-        tooltip-text: _("Take a Screenshot");
-        action-name: "win.screenshot";
-      }
+      $GradiaScreenshotButton screenshot_button {}
 
       [end]
       Gtk.MenuButton about_menu_button {

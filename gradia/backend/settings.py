@@ -72,6 +72,41 @@ class Settings:
         self._settings.set_string("screenshot-folder", value)
 
     @property
+    def screenshot_timer(self) -> bool:
+        return self._settings.get_boolean("screenshot-timer")
+
+    @screenshot_timer.setter
+    def screenshot_timer(self, value: bool) -> None:
+        self._settings.set_boolean("screenshot-timer", value)
+
+    @property
+    def screenshot_delay(self) -> int:
+        return self._settings.get_int("screenshot-delay")
+
+    @screenshot_delay.setter
+    def screenshot_delay(self, value: int) -> None:
+        self._settings.set_int("screenshot-delay", value)
+
+    def connect_changed(self, key: str, callback) -> None:
+        self._settings.connect(f"changed::{key}", callback)
+
+    @property
+    def screenshot_countdown(self) -> str:
+        return self._settings.get_string("screenshot-countdown")
+
+    @screenshot_countdown.setter
+    def screenshot_countdown(self, value: str) -> None:
+        self._settings.set_string("screenshot-countdown", value)
+
+    def bind_screenshot_delay(self, spin_row) -> None:
+        self._settings.bind(
+            "screenshot-delay",
+            spin_row,
+            "value",
+            Gio.SettingsBindFlags.DEFAULT
+        )
+
+    @property
     def export_format(self) -> str:
         return self._settings.get_string("export-format")
 

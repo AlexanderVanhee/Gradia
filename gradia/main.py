@@ -30,6 +30,7 @@ from gi.repository import Adw, Gio, GLib, Xdp
 from gradia.constants import app_id, rootdir  # pyright: ignore
 from gradia.ui.window import GradiaMainWindow
 from gradia.ui.pin_window import PinWindow
+from gradia.ui.countdown import ScreenshotCountdown
 from gradia.ui.dialog.ocr_launcher import present_ocr_dialog
 from gradia.backend.logger import Logger
 from gradia.backend.ocr import OCR
@@ -66,6 +67,8 @@ class GradiaApp(Adw.Application):
         open_action = Gio.SimpleAction.new("open", GLib.VariantType.new("s"))
         open_action.connect("activate", self._on_open_action)
         self.add_action(open_action)
+
+        ScreenshotCountdown.register_actions(self)
 
     def _on_pin_action(self, action: Gio.SimpleAction, parameter: Optional[GLib.Variant]) -> None:
         if parameter is None:

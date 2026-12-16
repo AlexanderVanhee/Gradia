@@ -38,6 +38,31 @@ template $GradiaPreferencesWindow: Adw.PreferencesDialog {
           }
         }
       }
+
+      Adw.SwitchRow timer_switch {
+        title: _("_Timer");
+        use-underline: true;
+        subtitle: _("Wait before taking a screenshot");
+        activatable: true;
+      }
+
+      Adw.SpinRow delay_row {
+        title: _("_Delay");
+        use-underline: true;
+        subtitle: _("Seconds to wait");
+        adjustment: Gtk.Adjustment {
+          lower: 1;
+          upper: 60;
+          step-increment: 1;
+          page-increment: 5;
+        };
+      }
+
+      Adw.ComboRow countdown_combo {
+        title: _("Count_down");
+        use-underline: true;
+        subtitle: _("How to show the remaining time");
+      }
     }
 
     Adw.PreferencesGroup {
