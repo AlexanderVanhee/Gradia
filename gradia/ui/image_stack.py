@@ -34,7 +34,13 @@ class ImageStack(Adw.Bin):
         "zoom-changed": (GObject.SignalFlags.RUN_FIRST, None, (float,))
     }
 
+    # Space around the image in crop mode, so every crop handle can be grabbed
+    CROP_MARGIN = 24
+    # The bottom controls' margin-bottom in image_stack.blp
+    CONTROLS_MARGIN = 12
+
     stack: Gtk.Stack = Gtk.Template.Child()
+    headerbar: Adw.HeaderBar = Gtk.Template.Child()
 
     main_overlay: Gtk.Overlay = Gtk.Template.Child()
     zoomable_widget: ZoomController = Gtk.Template.Child()
@@ -182,6 +188,7 @@ class ImageStack(Adw.Bin):
         if not self._compact:
             self._show_sidebar(not self.crop_enabled)
         self.crop_options_revealer.set_reveal_child(self.crop_enabled)
+        self._update_crop_margins()
 
         if self.crop_enabled:
             self._saved_crop_rect = self.crop_overlay.get_crop_rectangle()
@@ -190,6 +197,34 @@ class ImageStack(Adw.Bin):
         if self.crop_enabled and not self.crop_has_been_enabled:
             self.crop_overlay.set_crop_rectangle(0.1, 0.1, 0.8, 0.8)
             self.crop_has_been_enabled = True
+
+    def _update_crop_margins(self) -> None:
+        """Keep the image clear of the header bar and bottom controls in crop mode.
+
+        Otherwise a large image reaches the window edges, and grabbing its top
+        crop edge drags the window instead.
+        """
+        if self.crop_enabled:
+            side = self.CROP_MARGIN
+            top = self._natural_height(self.headerbar) + side
+            bottom = max(
+                self._natural_height(self.confirm_crop_revealer.get_child()),
+                self._natural_height(self.crop_controls_revealer.get_child()),
+            ) + self.CONTROLS_MARGIN + side
+        else:
+            side = top = bottom = 0
+
+        self.picture_overlay.set_margin_top(top)
+        self.picture_overlay.set_margin_bottom(bottom)
+        self.picture_overlay.set_margin_start(side)
+        self.picture_overlay.set_margin_end(side)
+
+    @staticmethod
+    def _natural_height(widget: Gtk.Widget | None) -> int:
+        if not widget:
+            return 0
+        _minimum, natural, _min_baseline, _nat_baseline = widget.measure(Gtk.Orientation.VERTICAL, -1)
+        return natural
 
     def crop_back(self) -> None:
         if self.crop_enabled:
