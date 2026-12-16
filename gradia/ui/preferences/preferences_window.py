@@ -36,6 +36,7 @@ class PreferencesWindow(Adw.PreferencesDialog):
     __gtype_name__ = 'GradiaPreferencesWindow'
 
     help_button: Gtk.Button = Gtk.Template.Child()
+    preview_quality: Adw.ComboRow = Gtk.Template.Child()
     save_format_group: Adw.PreferencesGroup = Gtk.Template.Child()
     delete_screenshot_switch: Adw.SwitchRow = Gtk.Template.Child()
     overwrite_screenshot_switch: Adw.SwitchRow = Gtk.Template.Child()
@@ -66,11 +67,19 @@ class PreferencesWindow(Adw.PreferencesDialog):
         self.add_controller(shortcut_controller)
 
     def _setup_widgets(self):
+        self.preview_quality.set_model(Gtk.StringList.new([
+            _("Automatic"), _("High Quality"), _("Original Resolution")
+        ]))
+        self.preview_quality.set_selected(self.settings.preview_quality)
+        self.preview_quality.connect("notify::selected", self._on_preview_quality_changed)
         self._setup_save_format_combo()
         self._setup_exiting_combo()
         self._setup_provider_display()
         self._bind_settings()
         self._setup_folder_label()
+
+    def _on_preview_quality_changed(self, row, pspec):
+        self.settings.preview_quality = row.get_selected()
 
     def _setup_provider_display(self):
         provider_name = self.settings.provider_name
