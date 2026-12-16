@@ -44,6 +44,9 @@ class PreferencesWindow(Adw.PreferencesDialog):
     provider_name: Gtk.Label = Gtk.Template.Child()
     exiting_combo: Adw.ComboRow = Gtk.Template.Child()
     folder_label: Gtk.Label = Gtk.Template.Child()
+    timer_switch: Adw.SwitchRow = Gtk.Template.Child()
+    delay_row: Adw.SpinRow = Gtk.Template.Child()
+    countdown_combo: Adw.ComboRow = Gtk.Template.Child()
 
     ocr_enabled = GObject.Property(type=bool, default=ocr_enabled.lower() == 'true')
 
@@ -68,6 +71,7 @@ class PreferencesWindow(Adw.PreferencesDialog):
     def _setup_widgets(self):
         self._setup_save_format_combo()
         self._setup_exiting_combo()
+        self._setup_countdown_combo()
         self._setup_provider_display()
         self._bind_settings()
         self._setup_folder_label()
@@ -130,6 +134,28 @@ class PreferencesWindow(Adw.PreferencesDialog):
 
         self.exiting_combo.connect("notify::selected", self._on_exit_method_changed)
 
+    def _setup_countdown_combo(self):
+        countdown_options = [
+            ("window", _("Small Window")),
+            ("notification", _("Notification")),
+            ("none", _("Hidden"))
+        ]
+        self.countdown_keys = [key for key, _name in countdown_options]
+        self.countdown_combo.set_model(
+            Gtk.StringList.new([name for _key, name in countdown_options])
+        )
+
+        current = self.settings.screenshot_countdown
+        if current in self.countdown_keys:
+            self.countdown_combo.set_selected(self.countdown_keys.index(current))
+
+        self.countdown_combo.connect("notify::selected", self._on_countdown_changed)
+
+    def _on_countdown_changed(self, combo_row, pspec) -> None:
+        selected = combo_row.get_selected()
+        if selected < len(self.countdown_keys):
+            self.settings.screenshot_countdown = self.countdown_keys[selected]
+
     def _on_save_format_changed(self, combo_row, pspec) -> None:
         selected = combo_row.get_selected()
         if selected < len(self.format_keys):
@@ -161,6 +187,13 @@ class PreferencesWindow(Adw.PreferencesDialog):
         self.settings.bind_switch(self.delete_screenshot_switch,"trash-screenshots-on-close")
         self.settings.bind_switch(self.confirm_upload_switch,"show-export-confirm-dialog")
         self.settings.bind_switch(self.overwrite_screenshot_switch,"overwrite-screenshot")
+        self.settings.bind_switch(self.timer_switch,"screenshot-timer")
+        self.settings.bind_screenshot_delay(self.delay_row)
+        for row in (self.delay_row, self.countdown_combo):
+            self.timer_switch.bind_property(
+                "active", row, "sensitive",
+                GObject.BindingFlags.SYNC_CREATE
+            )
 
     @Gtk.Template.Callback()
     def on_choose_provider_clicked(self, button: Gtk.Button) -> None:

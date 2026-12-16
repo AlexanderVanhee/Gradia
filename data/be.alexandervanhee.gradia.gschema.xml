@@ -52,6 +52,24 @@
       <default>''</default>
       <summary>Folder to use for recent picker</summary>
     </key>
+    <key name="screenshot-timer" type="b">
+      <default>false</default>
+      <summary>Whether to delay screenshots taken from within the app</summary>
+    </key>
+    <key name="screenshot-delay" type="i">
+      <range min="1" max="60"/>
+      <default>5</default>
+      <summary>Seconds to wait if the screenshot timer is enabled</summary>
+    </key>
+    <key name="screenshot-countdown" type="s">
+      <choices>
+        <choice value="window"/>
+        <choice value="notification"/>
+        <choice value="none"/>
+      </choices>
+      <default>'window'</default>
+      <summary>How to show the remaining time of a delayed screenshot</summary>
+    </key>
     <key name="export-format" type="s">
       <default>'png'</default>
       <summary>The export format for the Save button</summary>

@@ -24,6 +24,7 @@ from gradia.ui.widget.background_aspect_ratio_selector import AspectRatioSelecto
 from gradia.graphics.background import Background
 from gradia.constants import rootdir  # pyright: ignore
 from gradia.backend.settings import Settings
+from gradia.ui.widget.screenshot_button import ScreenshotButton  # noqa: F401, used in the template
 
 
 @dataclass

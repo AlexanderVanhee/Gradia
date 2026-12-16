@@ -27,6 +27,8 @@ from gradia.ui.image_creation.source_image_generator import SourceImageGenerator
 from gradia.utils.timestamp_filename import TimestampedFilenameGenerator
 from gradia.backend.logger import Logger
 from gradia.graphics.loaded_image import LoadedImage, ImageOrigin
+from gradia.backend.settings import Settings
+from gradia.ui.countdown import ScreenshotCountdown
 from typing import Optional, Callable
 ImportFormat = tuple[str, str]
 
@@ -221,6 +223,8 @@ class ClipboardImageLoader(BaseImageLoader):
 class ScreenshotImageLoader(BaseImageLoader):
     def __init__(self, window: Gtk.ApplicationWindow, temp_dir: str, app: Gtk.Application) -> None:
         super().__init__(window, temp_dir)
+        self.app = app
+        self.settings = Settings()
         self.portal = Xdp.Portal()
         self._error_callback: Optional[Callable[[str], None]] = None
         self._success_callback: Optional[Callable[[], None]] = None
@@ -238,16 +242,35 @@ class ScreenshotImageLoader(BaseImageLoader):
         on_error_or_cancel: Optional[Callable[[str], None]] = None,
         on_success: Optional[Callable[[], None]] = None
     ) -> None:
+        if ScreenshotCountdown.is_running():
+            return
+
         try:
             self._error_callback = on_error_or_cancel
             self._success_callback = on_success
             self.window.hide()
-            GLib.timeout_add(150, self._do_take_screenshot, flags)
+
+            if self.settings.screenshot_timer:
+                ScreenshotCountdown(
+                    self.app,
+                    self.settings.screenshot_delay,
+                    self.settings.screenshot_countdown,
+                    on_finished=lambda: self._do_take_screenshot(flags),
+                    on_cancelled=self._on_countdown_cancelled,
+                ).start()
+            else:
+                GLib.timeout_add(150, self._do_take_screenshot, flags)
         except Exception as e:
             logger.error(f"Failed to initiate screenshot: {e}")
             self.window._show_notification(_("Failed to take screenshot"))
             if on_error_or_cancel:
                 on_error_or_cancel(str(e))
+
+    def _on_countdown_cancelled(self) -> None:
+        self.window.show()
+        if self._error_callback:
+            self._error_callback("cancelled")
+        self._error_callback = None
 
     def _do_take_screenshot(self, flags: Xdp.ScreenshotFlags) -> bool:
         try:
