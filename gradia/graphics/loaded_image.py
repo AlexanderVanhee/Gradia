@@ -58,7 +58,8 @@ class BalancedPadding:
 class LoadedImage:
     MAX_PIXEL_AMOUNT = 1024 * 1024
 
-    def __init__(self, image_path: str, origin: ImageOrigin, screenshot_path: str = None):
+    def __init__(self, image_path: str, origin: ImageOrigin, screenshot_path: str = None, *, preview_quality: int = 0):
+        self.preview_quality = preview_quality
         self.image_path: str = image_path
         self.origin: ImageOrigin = origin
         self.screenshot_path: str | None = screenshot_path
@@ -77,27 +78,26 @@ class LoadedImage:
                 return
 
             self._full_res_img = Image.open(self.image_path).convert("RGBA")
-            self._preview_img = self._create_preview_image(self._full_res_img)
-            self._balanced_padding = self._analyze_padding(self._preview_img)
+            # Keep analysis and exported shadow dimensions independent of view quality.
+            reference = self._create_preview_image(self._full_res_img, self.MAX_PIXEL_AMOUNT)
+            self.reference_scale = max(self._full_res_img.width / reference.width,
+                                       self._full_res_img.height / reference.height)
+            self._balanced_padding = self._analyze_padding(reference)
+            self._preview_img = reference
+            if self.preview_quality == 1:
+                self._preview_img = self._create_preview_image(self._full_res_img, 4 * self.MAX_PIXEL_AMOUNT)
+            elif self.preview_quality == 2:
+                self._preview_img = self._full_res_img
 
         except Exception as e:
             self._load_error = f"Error loading image: {str(e)}"
 
-    def _create_preview_image(self, image: Image.Image) -> Image.Image:
-        if self._needs_downscaling(image):
-            return self._downscale_image(image)
-        return image.copy()
-
-    def _needs_downscaling(self, image: Image.Image) -> bool:
-        width, height = image.size
-        return (width * height) > self.MAX_PIXEL_AMOUNT
-
-    def _downscale_image(self, image: Image.Image) -> Image.Image:
+    def _create_preview_image(self, image: Image.Image, max_pixels: int) -> Image.Image:
         width, height = image.size
         current_pixel_count = width * height
-        if current_pixel_count <= self.MAX_PIXEL_AMOUNT:
+        if current_pixel_count <= max_pixels:
             return image
-        scale_factor = math.sqrt(self.MAX_PIXEL_AMOUNT / current_pixel_count)
+        scale_factor = math.sqrt(max_pixels / current_pixel_count)
         new_width = max(1, int(width * scale_factor))
         new_height = max(1, int(height * scale_factor))
         return image.resize((new_width, new_height), Image.LANCZOS)

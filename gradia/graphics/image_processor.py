@@ -56,13 +56,17 @@ class ImageProcessor:
         if not self._loaded_image or not self._loaded_image.preview_image:
             raise ValueError("No image loaded to process")
         source_img = self._loaded_image.preview_image.copy()
+        preview_scale = self._loaded_image.reference_scale / max(
+            self._loaded_image.full_res_image.width / source_img.width,
+            self._loaded_image.full_res_image.height / source_img.height,
+        )
 
         if self.rotation != 0:
             source_img = self._apply_rotation(source_img)
         width, height = source_img.size
 
         if self.auto_balance and self._loaded_image.balanced_padding:
-            source_img = self._apply_auto_balance(source_img, self._loaded_image.balanced_padding)
+            source_img = self._apply_auto_balance(source_img, self._loaded_image.balanced_padding, preview_scale)
             width, height = source_img.size
 
         if self.padding < 0:
@@ -76,7 +80,7 @@ class ImageProcessor:
         final_img = self._create_background(padded_width, padded_height)
         paste_position = self._get_paste_position(width, height, padded_width, padded_height)
 
-        shadow_img, shadow_offset = self._create_shadow(source_img, offset=(10, 10), shadow_strength=self.shadow_strength)
+        shadow_img, shadow_offset = self._create_shadow(source_img, shadow_strength=self.shadow_strength, scale=preview_scale)
         shadow_position = (paste_position[0] - shadow_offset[0], paste_position[1] - shadow_offset[1])
 
         final_img = self._alpha_composite_at_position(final_img, shadow_img, shadow_position)
@@ -102,7 +106,8 @@ class ImageProcessor:
         width, height = source_img.size
 
         if self.auto_balance and self._loaded_image.balanced_padding:
-            source_img = self._apply_auto_balance_full_res(source_img, self._loaded_image.balanced_padding)
+            source_img = self._apply_auto_balance(source_img, self._loaded_image.balanced_padding,
+                                                  self._loaded_image.reference_scale)
             width, height = source_img.size
 
         if self.padding < 0:
@@ -116,7 +121,8 @@ class ImageProcessor:
         final_img = self._create_background_full_res(padded_width, padded_height)
         paste_position = self._get_paste_position(width, height, padded_width, padded_height)
 
-        shadow_img, shadow_offset = self._create_shadow_full_res(source_img, offset=(10, 10), shadow_strength=self.shadow_strength)
+        shadow_img, shadow_offset = self._create_shadow(source_img, shadow_strength=self.shadow_strength,
+                                                       scale=self._loaded_image.reference_scale)
         shadow_position = (paste_position[0] - shadow_offset[0], paste_position[1] - shadow_offset[1])
         final_img = self._alpha_composite_at_position(final_img, shadow_img, shadow_position)
 
@@ -136,28 +142,7 @@ class ImageProcessor:
         else:
             return image
 
-    def _apply_auto_balance(self, image: Image.Image, balanced_padding: BalancedPadding) -> Image.Image:
-        width, height = image.size
-
-        new_width = width + balanced_padding.left + balanced_padding.right
-        new_height = height + balanced_padding.top + balanced_padding.bottom
-
-        balanced_image = Image.new("RGBA", (new_width, new_height), balanced_padding.color)
-
-        paste_x = balanced_padding.left
-        paste_y = balanced_padding.top
-        balanced_image.paste(image, (paste_x, paste_y), image)
-
-        return balanced_image
-
-    def _apply_auto_balance_full_res(self, image: Image.Image, balanced_padding: BalancedPadding) -> Image.Image:
-        if not self._loaded_image or not self._loaded_image.preview_image or not self._loaded_image.full_res_image:
-            return image
-
-        scale_x = self._loaded_image.full_res_image.width / self._loaded_image.preview_image.width
-        scale_y = self._loaded_image.full_res_image.height / self._loaded_image.preview_image.height
-        scale = max(scale_x, scale_y)
-
+    def _apply_auto_balance(self, image: Image.Image, balanced_padding: BalancedPadding, scale: float) -> Image.Image:
         width, height = image.size
         top = int(balanced_padding.top * scale)
         bottom = int(balanced_padding.bottom * scale)
@@ -180,19 +165,13 @@ class ImageProcessor:
             return self.background.prepare_image(width, height)
         return Image.new("RGBA", (width, height), (0, 0, 0, 0))
 
-    def _create_shadow_full_res(
+    def _create_shadow(
         self,
         image: Image.Image,
         offset: tuple[int, int] = (10, 10),
-        shadow_strength: float = 1.0
+        shadow_strength: float = 1.0,
+        scale: float = 1.0,
     ) -> tuple[Image.Image, tuple[int, int]]:
-        if not self._loaded_image or not self._loaded_image.preview_image or not self._loaded_image.full_res_image:
-            scale = 1.0
-        else:
-            scale_x = self._loaded_image.full_res_image.width / self._loaded_image.preview_image.width
-            scale_y = self._loaded_image.full_res_image.height / self._loaded_image.preview_image.height
-            scale = max(scale_x, scale_y)
-
         shadow_strength = max(0.0, min(shadow_strength, 10)) / 5
         blur_radius = int(10 * shadow_strength * scale)
         shadow_alpha = int(150 * shadow_strength)
@@ -334,34 +313,6 @@ class ImageProcessor:
         if self.background:
             return self.background.prepare_image(width, height)
         return Image.new("RGBA", (width, height), (0, 0, 0, 0))
-
-    def _create_shadow(
-        self,
-        image: Image.Image,
-        offset: tuple[int, int] = (10, 10),
-        shadow_strength: float = 1.0
-    ) -> tuple[Image.Image, tuple[int, int]]:
-        shadow_strength = max(0.0, min(shadow_strength, 10)) / 5
-        blur_radius = int(10 * shadow_strength)
-        shadow_alpha = int(150 * shadow_strength)
-        shadow_color = (0, 0, 0, shadow_alpha)
-
-        alpha = image.split()[3]
-        shadow = Image.new("RGBA", image.size, shadow_color)
-        shadow.putalpha(alpha)
-
-        extra_margin = blur_radius * 5
-        expanded_width = image.width + abs(offset[0]) + extra_margin
-        expanded_height = image.height + abs(offset[1]) + extra_margin
-        shadow_canvas = Image.new("RGBA", (expanded_width, expanded_height), (0, 0, 0, 0))
-
-        shadow_x = extra_margin // 2 + max(offset[0], 0)
-        shadow_y = extra_margin // 2 + max(offset[1], 0)
-        shadow_canvas.paste(shadow, (shadow_x, shadow_y), shadow)
-
-        shadow_canvas = shadow_canvas.filter(ImageFilter.GaussianBlur(blur_radius))
-
-        return shadow_canvas, (shadow_x, shadow_y)
 
     def _get_paste_position(
         self,

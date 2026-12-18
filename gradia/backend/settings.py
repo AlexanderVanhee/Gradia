@@ -27,6 +27,14 @@ class Settings:
     """
 
     @property
+    def preview_quality(self) -> int:
+        return self._settings.get_uint("preview-quality")
+
+    @preview_quality.setter
+    def preview_quality(self, value: int) -> None:
+        self._settings.set_uint("preview-quality", value)
+
+    @property
     def draw_mode(self) -> str:
         return self._settings.get_string("draw-mode")
 

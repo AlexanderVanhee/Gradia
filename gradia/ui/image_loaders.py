@@ -52,10 +52,11 @@ class BaseImageLoader:
 
     def _set_image_and_update_ui(self, file_path: str, origin: ImageOrigin, screenshot_path: str = None, copy_after_processing: bool = False) -> None:
         self.window.show_loading_state()
+        quality = self.window.settings.preview_quality
 
         def load_image_thread():
             try:
-                loaded_image = LoadedImage(file_path, origin, screenshot_path)
+                loaded_image = LoadedImage(file_path, origin, screenshot_path, preview_quality=quality)
                 GLib.idle_add(self._on_image_loaded, loaded_image, copy_after_processing)
             except Exception as e:
                 logger.error(f"Error loading image in thread: {e}")

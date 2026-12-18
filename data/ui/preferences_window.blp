@@ -47,6 +47,13 @@ template $GradiaPreferencesWindow: Adw.PreferencesDialog {
       }
     }
 
+    Adw.PreferencesGroup {
+      Adw.ComboRow preview_quality {
+        title: _("Preview Quality");
+        subtitle: _("Applies to newly opened images. Higher resolutions use more memory.");
+      }
+    }
+
     Adw.PreferencesGroup save_format_group {
       title: _("Save Options");
 
