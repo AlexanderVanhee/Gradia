@@ -1216,3 +1216,196 @@ msgstr "Confirmer le téléversement"
 #: gradia/ui/window.py:480
 msgid "Upload"
 msgstr "Téléverser"
+
+msgid "_Preferences"
+msgstr "_Préférences"
+
+msgid "_Keyboard Shortcuts"
+msgstr "_Raccourcis clavier"
+
+msgid "_D_onate to Gradia"
+msgstr "Faire un _don à Gradia"
+
+msgid "D_onate to Gradia"
+msgstr "Faire un _don à Gradia"
+
+msgid "_About Gradia"
+msgstr "_À propos de Gradia"
+
+msgid "_Recent Directory"
+msgstr "_Dossier récent"
+
+msgid "_Screenshot Shortcut"
+msgstr "Raccourci de _capture d’écran"
+
+msgid "_Image Format"
+msgstr "_Format d’image"
+
+msgid "_When Exiting"
+msgstr "À la _fermeture"
+
+msgid "_Overwrite Last Screenshot on Close"
+msgstr "_Remplacer la dernière capture à la fermeture"
+
+msgid "_Trash Screenshots on Close"
+msgstr "Mettre les captures à la _corbeille à la fermeture"
+
+msgid "_Provider"
+msgstr "_Fournisseur"
+
+msgid "_Confirm on Upload"
+msgstr "C_onfirmer avant le téléversement"
+
+msgid "_Language Models"
+msgstr "_Modèles linguistiques"
+
+msgid "Take a Screenshot"
+msgstr "Faire une capture d’écran"
+
+msgid "_Padding"
+msgstr "_Marge interne"
+
+msgid "_Corner Radius"
+msgstr "_Arrondi des angles"
+
+msgid "_Shadow"
+msgstr "_Ombre"
+
+msgid "_Auto Balance"
+msgstr "_Équilibrage automatique"
+
+msgid "_Rotation"
+msgstr "_Rotation"
+
+msgid "_Location"
+msgstr "_Emplacement"
+
+msgid "Save File"
+msgstr "Enregistrer le fichier"
+
+msgid "_Source Snippets"
+msgstr "Extraits de code _source"
+
+msgid "_Delete Taken Screenshot(s)"
+msgstr "_Supprimer les captures d’écran prises"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Crop Image"
+msgstr "Rogner l’image"
+
+msgid "Disable Crop"
+msgstr "Désactiver le rognage"
+
+msgid "Search languages…"
+msgstr "Rechercher une langue…"
+
+msgid ""
+"A Language Model is required to use the OCR feature.\n"
+"Using the correct language model improves OCR accuracy."
+msgstr ""
+"Un modèle linguistique est nécessaire pour la reconnaissance de texte.\n"
+"Le bon modèle améliore la précision."
+
+msgid "No Results Found"
+msgstr "Aucun résultat"
+
+msgid "Try a different search term"
+msgstr "Essayez un autre terme"
+
+msgid "Gradient Presets"
+msgstr "Dégradés prédéfinis"
+
+msgid "Image Presets"
+msgstr "Images prédéfinies"
+
+msgid "Red Flame"
+msgstr "Flamme rouge"
+
+msgid "Sunset Orange"
+msgstr "Orange crépuscule"
+
+msgid "Golden Hour"
+msgstr "Heure dorée"
+
+msgid "Mint Fresh"
+msgstr "Menthe fraîche"
+
+msgid "Ocean Breeze"
+msgstr "Brise marine"
+
+msgid "Purple Dream"
+msgstr "Rêve violet"
+
+msgid "_Aspect Ratio"
+msgstr "_Rapport largeur/hauteur"
+
+msgid "Select Provider"
+msgstr "Choisir un fournisseur"
+
+msgid "Pan Left"
+msgstr "Déplacer vers la gauche"
+
+msgid "Pan Right"
+msgstr "Déplacer vers la droite"
+
+msgid "Pan Up"
+msgstr "Déplacer vers le haut"
+
+msgid "Pan Down"
+msgstr "Déplacer vers le bas"
+
+msgid "Toggle Sidebar"
+msgstr "Afficher ou masquer le panneau latéral"
+
+msgid "Delete Taken Screenshots"
+msgstr "Supprimer les captures d’écran prises"
+
+msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgstr "Image modifiée le %Y-%m-%d %H-%M-%S"
+
+msgid "Clipboard Image"
+msgstr "Image du presse-papiers"
+
+msgid "Screenshot"
+msgstr "Capture d’écran"
+
+msgid "Generated Image"
+msgstr "Image générée"
+
+msgid "From clipboard"
+msgstr "Depuis le presse-papiers"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "More Colors"
+msgstr "Plus de couleurs"
+
+msgid "OCR Language Models"
+msgstr "Modèles linguistiques OCR"
+
+msgid "Ask for Confirmation"
+msgstr "Demander confirmation"
+
+msgid "_Custom Provider"
+msgstr "Fournisseur _personnalisé"
+
+msgid "Downloaded '{}' Successfully"
+msgstr "« {} » téléchargé"
+
+msgid "Failed to Download '{}'"
+msgstr "Échec du téléchargement de « {} »"
+
+msgid "_None"
+msgstr "_Aucun"
+
+msgid "_Solid"
+msgstr "_Uni"
+
+msgid "_Gradient"
+msgstr "_Dégradé"
+
+msgid "_Image"
+msgstr "_Image"
