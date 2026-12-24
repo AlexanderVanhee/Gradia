@@ -1205,3 +1205,7 @@ msgstr "Confirmar Envio"
 #: gradia/ui/window.py:480
 msgid "Upload"
 msgstr "Carregar"
+
+#: gradia/ui/window.py
+msgid "Saving…"
+msgstr "Salvando…"

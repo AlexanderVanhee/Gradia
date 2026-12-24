@@ -89,6 +89,8 @@ class GradiaMainWindow(Adw.ApplicationWindow):
         self.processed_pixbuf: Optional[Gdk.Pixbuf] = None
         self.image_ready = False
         self.show_close_confirmation = False
+        self.is_saving = False
+        self._saving_toast: Optional[Adw.Toast] = None
 
         self.export_manager: ExportManager = ExportManager(self, temp_dir)
         self.import_manager: ImportManager = ImportManager(self, temp_dir, self.app)
@@ -209,6 +211,9 @@ class GradiaMainWindow(Adw.ApplicationWindow):
     Shutdown
     """
     def _on_close_request(self, window) -> bool:
+        if self.is_saving:
+            return True
+
         exit_method = self.settings.exit_method
 
         if exit_method == "confirm" and self.show_close_confirmation:
@@ -345,6 +350,18 @@ class GradiaMainWindow(Adw.ApplicationWindow):
 
     def show(self) -> None:
         self.present()
+
+    def set_saving(self, is_saving: bool) -> None:
+        self.is_saving = is_saving
+        self.get_content().set_sensitive(not is_saving)
+
+        if self._saving_toast:
+            self._saving_toast.dismiss()
+            self._saving_toast = None
+
+        if is_saving:
+            self._saving_toast = Adw.Toast(title=_("Saving…"), timeout=0)
+            self.toast_overlay.add_toast(self._saving_toast)
 
     def process_image(self, callback=None) -> None:
         if not self.image:
