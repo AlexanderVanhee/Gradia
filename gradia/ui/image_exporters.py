@@ -15,6 +15,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import copy
 import os
 import subprocess
 import threading
@@ -26,6 +27,7 @@ from gradia.clipboard import copy_text_to_clipboard, save_pixbuff_to_path, copy_
 from gradia.backend.logger import Logger
 from gradia.app_constants import SUPPORTED_EXPORT_FORMATS, DEFAULT_EXPORT_FORMAT
 from gradia.backend.settings import Settings
+from gradia.overlay.drawing_overlay import render_actions_to_pixbuf
 
 ExportFormat = tuple[str, str, str]
 
@@ -56,18 +58,32 @@ class BaseImageExporter:
         self.temp_dir: str = temp_dir
 
     def get_processed_pixbuf(self):
-        full_res_pixbuf = self.window.processor.process_full_resolution()
-        width = full_res_pixbuf.get_width()
-        height = full_res_pixbuf.get_height()
-        drawing_pixbuf = self.window.drawing_overlay.export_to_pixbuf(width, height)
+        return self.prepare_export()()
 
-        composited = self.overlay_pixbuffs(
-            full_res_pixbuf,
-            drawing_pixbuf,
-        )
+    def prepare_export(self):
+        """Read everything needed from the widgets and return a function that renders the image.
 
+        Call this on the main thread. The returned function may run on a worker thread.
+        """
+        processor = copy.copy(self.window.processor)
+        overlay = self.window.drawing_overlay
+        paintable = overlay.picture_widget.get_paintable()
+        image_width = paintable.get_intrinsic_width()
+        image_height = paintable.get_intrinsic_height()
+        actions = list(overlay.actions)
         crop_rect = self.window.image_bin.crop_overlay.get_crop_rectangle()
-        return self.crop_pixbuf(composited, crop_rect)
+
+        def render() -> GdkPixbuf.Pixbuf:
+            full_res_pixbuf = processor.process_full_resolution()
+            width = full_res_pixbuf.get_width()
+            height = full_res_pixbuf.get_height()
+            drawing_pixbuf = render_actions_to_pixbuf(
+                actions, width, height, width / image_width, height / image_height
+            )
+            composited = self.overlay_pixbuffs(full_res_pixbuf, drawing_pixbuf)
+            return self.crop_pixbuf(composited, crop_rect)
+
+        return render
 
     def overlay_pixbuffs(self, bottom: GdkPixbuf.Pixbuf, top: GdkPixbuf.Pixbuf, alpha: float = 1) -> GdkPixbuf.Pixbuf:
         if bottom.get_width() != top.get_width() or bottom.get_height() != top.get_height():
@@ -138,7 +154,7 @@ class FileDialogExporter(BaseImageExporter):
         self.settings = Settings()
 
     def save_to_file(self, filetype: str = None) -> None:
-        if not self._ensure_processed_image_available():
+        if self.window.is_saving or not self._ensure_processed_image_available():
             return
 
         dialog = Gtk.FileChooserNative.new(
@@ -160,6 +176,8 @@ class FileDialogExporter(BaseImageExporter):
         dialog.set_current_name(base_name + default_ext)
 
         dialog.connect("response", lambda d, r: self._on_dialog_response(d, r, target_format))
+        # GTK does not keep a reference to native dialogs.
+        self._dialog = dialog
         dialog.show()
 
     def _on_dialog_response(self, dialog, response_id, suggested_format):
@@ -177,15 +195,41 @@ class FileDialogExporter(BaseImageExporter):
 
                 save_path = self._ensure_correct_extension(save_path, format_type)
                 logger.debug(f"Saving to: {save_path} as {format_type}")
-                try:
-                    self._save_image(save_path, format_type)
-                    self.window.show_close_confirmation = False
-                    self.window._show_notification(_("Image Saved"))
-                except Exception as e:
-                    self.window._show_notification(_("Export Failed"))
-                    logger.error(f"Failed to save image: {e}")
+                self._save_in_background(save_path, format_type)
 
         dialog.destroy()
+        self._dialog = None
+
+    def _save_in_background(self, save_path: str, format_type: str) -> None:
+        """Encoding large images takes several seconds, too long for the main thread."""
+        try:
+            render = self.prepare_export()
+        except Exception as e:
+            self._on_save_finished(e)
+            return
+
+        self.window.set_saving(True)
+
+        def worker():
+            error = None
+            try:
+                self._save_image_pixbuf(render(), save_path, format_type)
+            except Exception as e:
+                error = e
+            GLib.idle_add(self._on_save_finished, error)
+
+        # Not a daemon thread: the process must not exit halfway through a write.
+        threading.Thread(target=worker).start()
+
+    def _on_save_finished(self, error: Exception | None) -> bool:
+        self.window.set_saving(False)
+        if error:
+            self.window._show_notification(_("Export Failed"))
+            logger.error(f"Failed to save image: {error}")
+        else:
+            self.window.show_close_confirmation = False
+            self.window._show_notification(_("Image Saved"))
+        return False
 
     def _get_format_from_extension(self, file_path: str) -> str:
         path_lower = file_path.lower()
@@ -257,10 +301,6 @@ class FileDialogExporter(BaseImageExporter):
         output_stream.write(buffer, None)
         output_stream.close(None)
 
-    def _save_image(self, save_path: str, format_type: str) -> None:
-        pixbuf = self.get_processed_pixbuf()
-        self._save_image_pixbuf(pixbuf, save_path, format_type)
-
     def _ensure_processed_image_available(self) -> bool:
         try:
             super()._ensure_processed_image_available()
@@ -276,9 +316,11 @@ class ClipboardExporter(BaseImageExporter):
         try:
             self._ensure_processed_image_available()
 
+            render = self.prepare_export()
+
             def _task_thread_func(task, source_object, task_data, cancellable):
                 try:
-                    pixbuf = self.get_processed_pixbuf()
+                    pixbuf = render()
                     task.return_value(pixbuf)
                 except Exception as e:
                     task.return_error(GLib.Error.new_literal(Gio.io_error_quark(), str(e), 0))
