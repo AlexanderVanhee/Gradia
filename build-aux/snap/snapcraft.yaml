@@ -1,10 +1,10 @@
 # Thank you Soumya Dghosh for the guidance https://github.com/soumyaDghosh
 name: gradia
-version: '1.12.0'
+version: '1.14.0'
 summary: Make your screenshots ready for all
 description: |
     Gradia helps you quickly prepare your screenshots for sharing by fixing common issues   like transparency and awkward sizing. With simple tools to add backgrounds, adjust aspect ratios, and annotate images, you can enhance your screenshots to look professional and consistent across social media, blogs, and other platforms on the internet.
-base: core24
+base: core26
 adopt-info: gradia
 compression: lzo
 grade: stable
@@ -12,67 +12,62 @@ confinement: strict
 parts:
   gradia:
     plugin: meson
-    source: https://github.com/AlexanderVanhee/Gradia.git
-    source-tag: 'v1.12.0'
-    source-depth: 1
+    source: ..
     meson-parameters:
       - --prefix=/snap/gradia/current/usr
       - -Dbuildtype=release
-      - -Denable-ocr=false
-    build-snaps:
+    build-packages:
+      - valac
       - blueprint-compiler
+      - libgee-0.8-dev
+      - libepoxy-dev
+      - libgbm-dev
+      - libvulkan-dev
+      - libsystemd-dev
+      - desktop-file-utils
+      - appstream
+      - gettext
+      - python3
+    stage-packages:
+      - libgee-0.8-2
+      - tesseract-ocr
+      - tesseract-ocr-eng
     parse-info: [ usr/share/metainfo/be.alexandervanhee.gradia.metainfo.xml ]
     organize:
       snap/gradia/current: .
-  deps:
-    plugin: python
-    source: .
-    python-packages:
-      - Wand==0.6.13
-      - Pillow
-      - pytesseract
-    stage:
-      - -bin/activate*
-      - -bin/Activate.ps1
-      - -bin/python*
-      - -bin/pip*
-      - -pyvenv.cfg
-      - -lib/*/*/setup*
-      - -lib/*/*/pkg*
-      - -lib/*/*/pip*
-      - -lib/*/*/_dist*
-      - -share
-      - -include
-    organize:
-      lib/python3.12/site-packages: usr/lib/python3/dist-packages
-    stage-packages:
-      - libzstd1
-      - curl
-  cleanup:
-    after:
-      - deps
-    plugin: nil
-    build-snaps:
-      - core24
-      - gnome-46-2404
-    override-prime: |
-      set -eux
-      for snap in "core24" "gnome-46-2404"; do
-          cd "/snap/$snap/current" && find . -type f,l -exec rm -rf "$CRAFT_PRIME/{}" \;
-      done
+    override-build: |
+      craftctl default
+      sed -i '/^DBusActivatable=/d' "$CRAFT_PART_INSTALL"/snap/gradia/current/usr/share/applications/be.alexandervanhee.gradia.desktop
 slots:
   gradia:
     interface: dbus
     bus: session
     name: be.alexandervanhee.gradia
+  daemon:
+    interface: dbus
+    bus: session
+    name: be.alexandervanhee.gradia.Daemon
 apps:
   gradia:
     command: usr/bin/gradia
     common-id: be.alexandervanhee.gradia
+    desktop: usr/share/applications/be.alexandervanhee.gradia.desktop
     extensions: [gnome]
     environment:
-      PYTHONPATH: $SNAP/usr/lib/python3/dist-packages:$PYTHONPATH
+      TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata
     plugs:
       - home
       - network
       - network-status
+      - gsettings
+  background:
+    command: usr/bin/gradia-daemon
+    autostart: gradia-background.desktop
+    extensions: [gnome]
+    environment:
+      TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata
+    plugs:
+      - home
+      - network
+      - network-status
+      - gsettings

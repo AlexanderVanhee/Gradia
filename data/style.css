@@ -40,15 +40,13 @@ headerbar.desktop windowcontrols button:active image {
 .preset-button {
   min-width: 80px;
   min-height: 60px;
-  box-shadow: 0 0 0 1px @borders;
   padding: 0;
-  border-radius: 6px;
+  border-radius: 10px;
   transition: filter 0.3s ease;
-  border: 1px solid var(--border-color);
 }
 
 .preset-button,
-.gradient-editor,
+gradient-editor,
 .provider-source-view {
   box-shadow: 0 0 0 1px alpha(black, 0.03),
     0 1px 3px 1px alpha(black, .07),
@@ -67,44 +65,29 @@ headerbar.desktop windowcontrols button:active image {
   border-radius: 10px;
 }
 
-.gradient-color-picker {
-  border-radius: 9999px;
-  min-width: 32px;
-  min-height: 32px;
-  border: 2px solid var(--border-color);
-  transition: all 0.2s ease;
-}
-
-.gradient-color-picker:hover {
-  filter: brightness(1.1);
-}
-
-.gradient-color-button.dark,
-.simple-color-picker image.dark,
-.simple-color-picker label.dark {
-  color: black;
-}
-
 .simple-color-picker {
   color: white;
   border-radius: 9px;
-  padding: 8px 12px;
+  padding: 0;
 }
 
-.gradient-color-button {
-  color: white;
-  border: none;
+.simple-color-picker.dark {
+  color: black;
 }
 
-.gradient-editor {
-  border-radius: 40px;
-  background: none;
-  min-height: 34px;
+gradient-editor {
+  border-radius: 9999px;
 }
 
-.gradient-background {
-  border-radius: 34px;
-  min-height: 34px;
+gradient-stop {
+  border-radius: 9999px;
+  outline: 0 solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 200ms, outline-width 200ms;
+}
+
+gradient-stop:focus-visible {
+  outline: 2px solid alpha(@accent_color, 0.5);
 }
 
 .angle-entry {
@@ -161,11 +144,6 @@ frame.window-border {
   transition-delay: 0s;
 }
 
-.rotate.circular {
-  min-width: 30px;
-  min-height: 30px;
-}
-
 GtkSourceStyleSchemePreview {
   border-radius: 6px;
 }
@@ -190,6 +168,8 @@ GtkSourceStyleSchemePreview .selected {
   border-radius: 9999px;
   border: 1px solid @borders;
   padding: 0;
+  min-width: 0;
+  min-height: 0;
   transition: filter 0.3s ease, outline 0.15s ease, outline-offset 0.15s ease;
 }
 
@@ -225,19 +205,10 @@ GtkSourceStyleSchemePreview .selected {
   filter: brightness(1.1);
 }
 
-.transparent-color-button,
-.transparent-color-button-small,
 .transparent-simple-color-picker {
-  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h10v10H0zM10 10h10v10H10z' fill='%23e5e5e5'/%3E%3C/svg%3E");
-  background-color: #b2b2b2;
-}
-
-.transparent-color-button {
+  background-image: conic-gradient(transparent 25%, #e5e5e5 25%, #e5e5e5 50%, transparent 50%, transparent 75%, #e5e5e5 75%);
   background-size: 20px 20px;
-}
-
-.transparent-color-button-small {
-  background-size: 15px 15px;
+  background-color: #b2b2b2;
 }
 
 button.color-picker-button {
@@ -251,9 +222,18 @@ button.color-picker-button {
   border: none;
 }
 
+.drop-area:drop(active) {
+  box-shadow: none;
+}
+
 .drop-overlay-status-page {
   background-color: alpha(@accent_bg_color, 0.5);
   color: @accent_fg_color;
+}
+
+.drop-overlay-status-page .icon {
+  color: @accent_fg_color;
+  opacity: 1;
 }
 
 .osd-box {
@@ -305,4 +285,26 @@ image.symbolic-circular {
 .semi-transparent:hover,
 .semi-transparent:active {
   opacity: 1;
+}
+
+angle-selector {
+  border-radius: 9999px;
+  outline: 0 solid transparent;
+  outline-offset: -6px;
+  transition: outline-color 200ms, outline-width 200ms, outline-offset 200ms;
+}
+
+angle-selector:focus-visible {
+  outline: 2px solid alpha(@accent_color, 0.5);
+  outline-offset: -4px;
+}
+
+.editing-picture > box > box.header .heading {
+  color: var(--accent-color);
+}
+
+.compact-toggles > toggle {
+  padding-left: 4px;
+  padding-right: 4px;
+  min-width: 0;
 }

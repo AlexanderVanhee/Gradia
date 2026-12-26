@@ -2,14 +2,15 @@
 # Copyright (C) 2025 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the gradia package.
 # Estéfano Quiriconi <estefanoquiriconi@gmail.com>, 2025.
+# Pedro Flores, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-14 12:29+0200\n"
-"PO-Revision-Date: 2025-11-04 14:26-0300\n"
-"Last-Translator: Estéfano Quiriconi <estefanoquiriconi@gmail.com>\n"
+"POT-Creation-Date: 2025-09-28 15:35+0200\n"
+"PO-Revision-Date: 2026-11-19 03:57+0100\n"
+"Last-Translator: Pedro Flores\n"
 "Language-Team: Spanish <es@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -31,15 +32,15 @@ msgstr "Prepare sus imágenes para el mundo"
 msgid "Image;Gradient;Background;Screenshot;Edit;"
 msgstr "Imagen;Gradiente;Fondo;Captura;Editar;"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:16
+#: data/be.alexandervanhee.gradia.desktop.in.in:17
 msgid "New Window"
 msgstr "Nueva ventana"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:21
+#: data/be.alexandervanhee.gradia.desktop.in.in:22
 msgid "Take Screenshot"
 msgstr "Hacer una captura de pantalla"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:26
+#: data/be.alexandervanhee.gradia.desktop.in.in:27
 msgid "Take Fullscreen Screenshot"
 msgstr "Hacer una captura de pantalla completa"
 
@@ -86,20 +87,20 @@ msgstr "Convierte fragmentos de código en imágenes nítidas de alta resolució
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:323
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:328
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:332
 msgid "Edited screenshot"
 msgstr "Captura de pantalla editada"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:336
 msgid "Startup view"
 msgstr "Vista de inicio"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:340
 msgid "UI element showcase"
 msgstr "Muestra de elementos de la interfaz de usuario"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:344
 #: data/ui/image_generator_window.blp:5 data/ui/welcome_page.blp:36
 #: gradia/ui/image_creation/source_image_generator.py:397
 msgid "Source Snippets"
@@ -207,7 +208,6 @@ msgid "Open Image"
 msgstr "Abrir imagen"
 
 #: data/ui/image_sidebar.blp:24 gradia/ui/ui_parts.py:100
-#, fuzzy
 msgid "Take a Screenshot"
 msgstr "Hacer una captura de pantalla"
 
@@ -220,29 +220,24 @@ msgid "Image Options"
 msgstr "Opciones de imagen"
 
 #: data/ui/image_sidebar.blp:55
-#, fuzzy
 msgid "_Padding"
-msgstr "Relleno"
+msgstr "_Relleno"
 
 #: data/ui/image_sidebar.blp:69
-#, fuzzy
 msgid "_Corner Radius"
-msgstr "Radio de la esquina"
+msgstr "Radio de la _esquina"
 
 #: data/ui/image_sidebar.blp:88
-#, fuzzy
 msgid "_Shadow"
-msgstr "Sombra"
+msgstr "S_ombra"
 
 #: data/ui/image_sidebar.blp:110
-#, fuzzy
 msgid "_Auto Balance"
-msgstr "Balance automático"
+msgstr "_Balance automático"
 
 #: data/ui/image_sidebar.blp:116
-#, fuzzy
 msgid "_Rotation"
-msgstr "Rotación"
+msgstr "Ro_tación"
 
 #: data/ui/image_sidebar.blp:126
 msgid "Rotate Anticlockwise"
@@ -266,9 +261,8 @@ msgid "N/A"
 msgstr "N/A"
 
 #: data/ui/image_sidebar.blp:162
-#, fuzzy
 msgid "_Location"
-msgstr "Ubicación"
+msgstr "_Ubicación"
 
 #: data/ui/image_sidebar.blp:177
 msgid "Open Folder"
@@ -279,9 +273,8 @@ msgid "Modified image size"
 msgstr "Tamaño de la imagen modificada"
 
 #: data/ui/image_sidebar.blp:207
-#, fuzzy
 msgid "Save File"
-msgstr "Guardar en archivo"
+msgstr "Guardar archivo"
 
 #: data/ui/image_sidebar.blp:218
 msgid "Copy to Clipboard"
@@ -292,34 +285,28 @@ msgid "Share Image"
 msgstr "Compartir imagen"
 
 #: data/ui/image_sidebar.blp:249
-#, fuzzy
 msgid "_Source Snippets"
-msgstr "Fragmentos de código"
+msgstr "_Fragmentos de código"
 
 #: data/ui/image_sidebar.blp:254
-#, fuzzy
 msgid "_Delete Taken Screenshot(s)"
-msgstr "Eliminar captura(s) de pantalla tomadas"
+msgstr "_Eliminar captura(s) de pantalla tomada(s)"
 
 #: data/ui/image_sidebar.blp:261 data/ui/welcome_page.blp:94
-#, fuzzy
 msgid "_Preferences"
-msgstr "Preferencias"
+msgstr "_Preferencias"
 
 #: data/ui/image_sidebar.blp:266 data/ui/welcome_page.blp:99
-#, fuzzy
 msgid "_Keyboard Shortcuts"
-msgstr "Atajos de teclado"
+msgstr "Atajos de _teclado"
 
 #: data/ui/image_sidebar.blp:271
-#, fuzzy
 msgid "D_onate to Gradia"
-msgstr "Acerca de Gradia"
+msgstr "_Donar a Gradia"
 
 #: data/ui/image_sidebar.blp:276 data/ui/welcome_page.blp:109
-#, fuzzy
 msgid "_About Gradia"
-msgstr "Acerca de Gradia"
+msgstr "_Acerca de Gradia"
 
 #: data/ui/image_stack.blp:8 data/ui/welcome_page.blp:18
 msgid "Drop Image Here"
@@ -327,16 +314,15 @@ msgstr "Soltar imagen aquí"
 
 #: data/ui/image_stack.blp:27
 msgid "Back"
-msgstr ""
+msgstr "Atrás"
 
 #: data/ui/image_stack.blp:95
 msgid "Open Sidebar"
 msgstr "Abrir barra lateral"
 
 #: data/ui/image_stack.blp:111
-#, fuzzy
 msgid "Crop Image"
-msgstr "Soltar imagen aquí"
+msgstr "Recortar imagen"
 
 #: data/ui/image_stack.blp:127 data/ui/ocr_dialog.blp:5
 #: data/ui/ocr_dialog.blp:15 data/ui/preferences_window.blp:124
@@ -348,9 +334,8 @@ msgid "Erase Selected"
 msgstr "Borrar seleccionado"
 
 #: data/ui/image_stack.blp:161
-#, fuzzy
 msgid "Disable Crop"
-msgstr "Desactivar todas las opciones"
+msgstr "Desactivar recorte"
 
 #: data/ui/image_stack.blp:190
 msgid "Confirm"
@@ -428,27 +413,24 @@ msgid "Language Models"
 msgstr "Modelos de lenguaje"
 
 #: data/ui/preferences/ocr_model_page.blp:21
-#, fuzzy
 msgid "Search languages…"
-msgstr "Seleccionar idioma"
+msgstr "Buscar idiomas…"
 
 #: data/ui/preferences/ocr_model_page.blp:50
-#, fuzzy
 msgid ""
 "A Language Model is required to use the OCR feature.\n"
 "Using the correct language model improves OCR accuracy."
 msgstr ""
-"Utilizar el modelo de lenguaje correcto puede mejorar la precisión del "
-"reconocimiento de caracteres."
+"Se necesita un modelo de lenguaje para usar la función de OCR.\n"
+"Usar el modelo de lenguaje correcto mejora la precisión del OCR."
 
 #: data/ui/preferences/ocr_model_page.blp:68
-#, fuzzy
 msgid "No Results Found"
-msgstr "No se encontró ningún texto"
+msgstr "No se encontraron resultados"
 
 #: data/ui/preferences/ocr_model_page.blp:69
 msgid "Try a different search term"
-msgstr ""
+msgstr "Prueba con otro término de búsqueda"
 
 #: data/ui/preferences/provider_detail_page.blp:56
 #: gradia/overlay/drawing_actions.py:54 gradia/ui/ui_parts.py:110
@@ -587,27 +569,24 @@ msgid "Screenshots"
 msgstr "Capturas de pantalla"
 
 #: data/ui/preferences_window.blp:17
-#, fuzzy
 msgid "_Recent Directory"
-msgstr "Directorio reciente"
+msgstr "_Directorio reciente"
 
 #: data/ui/preferences_window.blp:19
 msgid "Used for home screen"
 msgstr "Se utiliza para la pantalla de inicio"
 
 #: data/ui/preferences_window.blp:45
-#, fuzzy
 msgid "_Screenshot Shortcut"
-msgstr "Atajo de captura de pantalla"
+msgstr "_Atajo de captura de pantalla"
 
 #: data/ui/preferences_window.blp:51
 msgid "Save Options"
 msgstr "Opciones de guardado"
 
 #: data/ui/preferences_window.blp:54
-#, fuzzy
 msgid "_Image Format"
-msgstr "Formato de imagen"
+msgstr "_Formato de imagen"
 
 #: data/ui/preferences_window.blp:56
 msgid "Default format for saved screenshots"
@@ -618,14 +597,12 @@ msgid "Closing"
 msgstr "Cerrar"
 
 #: data/ui/preferences_window.blp:64
-#, fuzzy
 msgid "_When Exiting"
-msgstr "Al salir"
+msgstr "Al sal_ir"
 
 #: data/ui/preferences_window.blp:69
-#, fuzzy
 msgid "_Overwrite Last Screenshot on Close"
-msgstr "Sobrescribir la última captura de pantalla al cerrar"
+msgstr "_Sobrescribir la última captura de pantalla al cerrar"
 
 #: data/ui/preferences_window.blp:71
 msgid "Replace it with the annotated version"
@@ -638,9 +615,8 @@ msgstr ""
 "al cerrar"
 
 #: data/ui/preferences_window.blp:77
-#, fuzzy
 msgid "_Trash Screenshots on Close"
-msgstr "Mover capturas de pantalla a la papelera al cerrar"
+msgstr "_Mover capturas de pantalla a la papelera al cerrar"
 
 #: data/ui/preferences_window.blp:79
 msgid "Automatically move screenshots taken from within the app to trash"
@@ -662,9 +638,8 @@ msgstr ""
 "Conéctate a tus proveedores de subida favoritos o crea un enlace tú mismo"
 
 #: data/ui/preferences_window.blp:90
-#, fuzzy
 msgid "_Provider"
-msgstr "Proveedor"
+msgstr "_Proveedor"
 
 #: data/ui/preferences_window.blp:101
 #: gradia/ui/preferences/preferences_window.py:80
@@ -672,18 +647,16 @@ msgid "None Selected"
 msgstr "Ninguno seleccionado"
 
 #: data/ui/preferences_window.blp:115
-#, fuzzy
 msgid "_Confirm on Upload"
-msgstr "Confirmar al subir"
+msgstr "_Confirmar al subir"
 
 #: data/ui/preferences_window.blp:117 data/ui/preferences_window.blp:118
 msgid "Ask for confirmation before running the upload command"
 msgstr "Pedir confirmación antes de ejecutar el comando de subida"
 
 #: data/ui/preferences_window.blp:128
-#, fuzzy
 msgid "_Language Models"
-msgstr "Modelos de lenguaje"
+msgstr "Modelos de _lenguaje"
 
 #: data/ui/preferences_window.blp:130
 msgid "Download Models to improve per-language accuracy"
@@ -697,11 +670,6 @@ msgstr "No se encuentra la carpeta de capturas de pantalla"
 msgid "Please set it in the Preferences menu"
 msgstr "Por favor, configúrelo en el menú Preferencias"
 
-#: data/ui/recent_picker.blp:40
-#, fuzzy
-msgid "Open Preferences"
-msgstr "Preferencias"
-
 #: data/ui/selectors/gradient_selector.blp:6
 msgid "Gradient Background"
 msgstr "Fondo degradado"
@@ -711,9 +679,8 @@ msgid "Open Step Dialog"
 msgstr "Abrir cuadro de diálogo de pasos"
 
 #: data/ui/selectors/gradient_selector.blp:14
-#, fuzzy
 msgid "Gradient Presets"
-msgstr "Preajustes de degradado…"
+msgstr "Preajustes de degradado"
 
 #: data/ui/selectors/gradient_selector.blp:50
 msgid "Linear"
@@ -736,9 +703,8 @@ msgid "Image Background"
 msgstr "Fondo de imagen"
 
 #: data/ui/selectors/image_selector.blp:9
-#, fuzzy
 msgid "Image Presets"
-msgstr "Preajustes de imagen…"
+msgstr "Preajustes de imagen"
 
 #: data/ui/selectors/image_selector.blp:13
 msgid "Select Image"
@@ -773,35 +739,32 @@ msgid "Open Image…"
 msgstr "Abrir imagen…"
 
 #: data/ui/welcome_page.blp:104
-#, fuzzy
-msgid "_Donate to Gradia"
-msgstr "Acerca de Gradia"
+msgid "_D_onate to Gradia"
+msgstr "_Donar a Gradia"
 
 #: gradia/app_constants.py:26
 msgid "Red Flame"
-msgstr ""
+msgstr "Llama roja"
 
 #: gradia/app_constants.py:32
-#, fuzzy
 msgid "Sunset Orange"
-msgstr "Naranja"
+msgstr "Naranja atardecer"
 
 #: gradia/app_constants.py:38
 msgid "Golden Hour"
-msgstr ""
+msgstr "Hora dorada"
 
 #: gradia/app_constants.py:44
 msgid "Mint Fresh"
-msgstr ""
+msgstr "Menta fresca"
 
 #: gradia/app_constants.py:50
 msgid "Ocean Breeze"
-msgstr ""
+msgstr "Brisa marina"
 
 #: gradia/app_constants.py:56
-#, fuzzy
 msgid "Purple Dream"
-msgstr "Púrpura"
+msgstr "Sueño púrpura"
 
 #: gradia/app_constants.py:74
 msgid "PNG Image (*.png)"
@@ -860,9 +823,8 @@ msgid "Purple"
 msgstr "Púrpura"
 
 #: gradia/graphics/solid.py:130 gradia/ui/widget/quick_color_picker.py:103
-#, fuzzy
 msgid "More Colors"
-msgstr "Más colores..."
+msgstr "Más colores"
 
 #: gradia/graphics/solid.py:191
 msgid "Orange"
@@ -890,9 +852,8 @@ msgstr "Gris"
 
 #: gradia/overlay/crop_overlay.py:36
 #: gradia/ui/widget/background_aspect_ratio_selector.py:52
-#, fuzzy
 msgid "_Aspect Ratio"
-msgstr "Relación de aspecto"
+msgstr "Relación de _aspecto"
 
 #: gradia/overlay/drawing_actions.py:48 gradia/ui/ui_parts.py:111
 msgid "Pen"
@@ -1096,15 +1057,13 @@ msgstr "¡Fragmento de código generado!"
 
 #: gradia/ui/preferences/ocr_model_page.py:113
 msgid "Downloaded '{}' Successfully"
-msgstr ""
+msgstr "Se ha descargado «{}» correctamente"
 
 #: gradia/ui/preferences/ocr_model_page.py:119
-#, fuzzy
 msgid "Failed to Download '{}'"
-msgstr "Error al cargar la captura de pantalla"
+msgstr "No se pudo descargar «{}»"
 
 #: gradia/ui/preferences/preferences_window.py:114
-#, fuzzy
 msgid "Ask for Confirmation"
 msgstr "Pedir confirmación"
 
@@ -1117,9 +1076,8 @@ msgid "Close Instantly"
 msgstr "Cerrar al instante"
 
 #: gradia/ui/preferences/provider_selection_window.py:133
-#, fuzzy
 msgid "_Custom Provider"
-msgstr "Proveedor personalizado"
+msgstr "_Proveedor personalizado"
 
 #: gradia/ui/preferences/provider_selection_window.py:134
 #: gradia/ui/provider_selection_window.py:134
@@ -1138,7 +1096,9 @@ msgstr "Prepara tus imágenes para todo"
 #. Translators: This is a place to put your credits (formats: "Name https://example.com" or "Name <email@example.com>", no quotes) and is not meant to be translated literally.
 #: gradia/ui/ui_parts.py:45
 msgid "translator-credits"
-msgstr "Estefano <estefano@example.com>"
+msgstr ""
+"Estefano <estefano@example.com>\n"
+"Pedro Flores"
 
 #: gradia/ui/ui_parts.py:51
 msgid "Code and Design Borrowed from"
@@ -1186,24 +1146,23 @@ msgstr "Acercar"
 
 #: gradia/ui/ui_parts.py:129
 msgid "Pan Left"
-msgstr ""
+msgstr "Desplazar a la izquierda"
 
 #: gradia/ui/ui_parts.py:130
 msgid "Pan Right"
-msgstr ""
+msgstr "Desplazar a la derecha"
 
 #: gradia/ui/ui_parts.py:131
 msgid "Pan Up"
-msgstr ""
+msgstr "Desplazar hacia arriba"
 
 #: gradia/ui/ui_parts.py:132
 msgid "Pan Down"
-msgstr ""
+msgstr "Desplazar hacia abajo"
 
 #: gradia/ui/ui_parts.py:135
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Abrir barra lateral"
+msgstr "Mostrar/ocultar barra lateral"
 
 #: gradia/ui/ui_parts.py:136
 msgid "Keyboard Shortcuts"
@@ -1214,9 +1173,8 @@ msgid "Open Source Snippets"
 msgstr "Fragmentos de código abierto"
 
 #: gradia/ui/ui_parts.py:139
-#, fuzzy
 msgid "Delete Taken Screenshots"
-msgstr "Eliminar captura(s) de pantalla tomadas"
+msgstr "Eliminar capturas de pantalla tomadas"
 
 #: gradia/ui/widget/aspect_ratio_button.py:26
 msgid "Aspect Ratio"
@@ -1247,33 +1205,28 @@ msgid "Set"
 msgstr "Seleccionar"
 
 #: gradia/ui/widget/toggle_group.py:47
-#, fuzzy
 msgid "_None"
-msgstr "Ninguno"
+msgstr "_Ninguno"
 
 #: gradia/ui/widget/toggle_group.py:48
-#, fuzzy
 msgid "_Solid"
-msgstr "Sólido"
+msgstr "_Sólido"
 
 #: gradia/ui/widget/toggle_group.py:49
-#, fuzzy
 msgid "_Gradient"
-msgstr "Gradiente"
+msgstr "_Degradado"
 
 #: gradia/ui/widget/toggle_group.py:50
-#, fuzzy
 msgid "_Image"
-msgstr "Imagen"
+msgstr "_Imagen"
 
 #: gradia/ui/widget/quick_color_picker.py:108
 msgid "Choose Color"
 msgstr "Elija el color"
 
 #: gradia/ui/window.py:483
-#, fuzzy
 msgid "Select Provider"
-msgstr "Seleccionar carpeta"
+msgstr "Seleccionar proveedor"
 
 #: gradia/ui/window.py:500
 msgid "Confirm Upload"
@@ -1283,14 +1236,85 @@ msgstr "Confirmar subida"
 msgid "Upload"
 msgstr "Subir"
 
+#~ msgid "None"
+#~ msgstr "Ninguno"
+
+#~ msgid "Solid"
+#~ msgstr "Sólido"
+
+#~ msgid "Gradient"
+#~ msgstr "Gradiente"
+
+#~ msgid "Image"
+#~ msgstr "Imagen"
+
+#~ msgid "Padding"
+#~ msgstr "Relleno"
+
+#~ msgid "Corner Radius"
+#~ msgstr "Radio de la esquina"
+
+#~ msgid "Shadow"
+#~ msgstr "Sombra"
+
+#~ msgid "Auto Balance"
+#~ msgstr "Balance automático"
+
+#~ msgid "Rotation"
+#~ msgstr "Rotación"
+
+#~ msgid "Location"
+#~ msgstr "Ubicación"
+
 #~ msgid "Save As…"
 #~ msgstr "Guardar como…"
+
+#~ msgid "Delete Taken Screenshot(s)"
+#~ msgstr "Eliminar captura(s) de pantalla tomadas"
+
+#~ msgid "About Gradia"
+#~ msgstr "Acerca de Gradia"
 
 #~ msgid "Crop…"
 #~ msgstr "Recortar…"
 
 #~ msgid "Reset Crop Selection"
 #~ msgstr "Restablecer selección de recorte"
+
+#~ msgid "Using the correct language model can improve OCR accuracy."
+#~ msgstr ""
+#~ "Utilizar el modelo de lenguaje correcto puede mejorar la precisión del "
+#~ "reconocimiento de caracteres."
+
+#~ msgid "Recent Directory"
+#~ msgstr "Directorio reciente"
+
+#~ msgid "Screenshot Shortcut"
+#~ msgstr "Atajo de captura de pantalla"
+
+#~ msgid "Image Format"
+#~ msgstr "Formato de imagen"
+
+#~ msgid "When Exiting"
+#~ msgstr "Al salir"
+
+#~ msgid "Overwrite last screenshot on close"
+#~ msgstr "Sobrescribir la última captura de pantalla al cerrar"
+
+#~ msgid "Trash Screenshots on Close"
+#~ msgstr "Mover capturas de pantalla a la papelera al cerrar"
+
+#~ msgid "Provider"
+#~ msgstr "Proveedor"
+
+#~ msgid "Confirm on Upload"
+#~ msgstr "Confirmar al subir"
+
+#~ msgid "Gradient Presets…"
+#~ msgstr "Preajustes de degradado…"
+
+#~ msgid "Image Presets…"
+#~ msgstr "Preajustes de imagen…"
 
 #~ msgid "English"
 #~ msgstr "Inglés"
@@ -1351,6 +1375,12 @@ msgstr "Subir"
 
 #~ msgid "Telugu"
 #~ msgstr "Telugu"
+
+#~ msgid "More Colors..."
+#~ msgstr "Más colores..."
+
+#~ msgid "Ask For Confirmation"
+#~ msgstr "Pedir confirmación"
 
 #~ msgid "Open File"
 #~ msgstr "Abrir archivo"
@@ -1471,6 +1501,9 @@ msgstr "Subir"
 #~ msgid "Pressure"
 #~ msgstr "Presión"
 
+#~ msgid "Disable all options"
+#~ msgstr "Desactivar todas las opciones"
+
 #~ msgid "No file loaded"
 #~ msgstr "Ningún archivo cargado"
 
@@ -1492,6 +1525,9 @@ msgstr "Subir"
 #~ msgstr ""
 #~ "Configura qué subcarpeta de Imágenes usar para mostrar las capturas de "
 #~ "pantalla recientes en la página de inicio"
+
+#~ msgid "Select Folder"
+#~ msgstr "Seleccionar carpeta"
 
 #~ msgid "Save Settings"
 #~ msgstr "Guardar configuración"
