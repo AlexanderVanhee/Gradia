@@ -205,6 +205,26 @@ public class Gd.Composition : Object, Gdk.Paintable {
     }
 
     public void snapshot (Gdk.Snapshot gdk_snapshot, double width, double height) {
+        if (image == null || image.uploaded)
+            return;
+        var snapshot = (Gtk.Snapshot) gdk_snapshot;
+        var k = (float) (width / layout.width);
+        var canvas = Graphene.Rect ().init (0, 0, (float) width, (float) height);
+        var content = layout.content.scale (k, k);
+        var frame = Gsk.RoundedRect ().init_from_rect (content, layout.radius * k);
+
+        snapshot.push_clip (canvas);
+        if (frame_enabled && background != null)
+            background.snapshot (snapshot, canvas);
+        var blur = (float) shadow_size * k;
+        if (image.analysis.content.get_area () > 0.99f)
+            snapshot.append_outset_shadow (frame, { 0, 0, 0, 0.35f }, 0, blur / 2, 0, blur * 2);
+        snapshot.push_rounded_clip (frame);
+        if (auto_balance)
+            snapshot.append_color (balanced_padding.color, content);
+        snapshot.append_scaled_texture (image.texture, Gsk.ScalingFilter.TRILINEAR, layout.source.scale (k, k));
+        snapshot.pop ();
+        snapshot.pop ();
     }
 
     public void units_to_canvas (double ux, double uy, out double cx, out double cy) {

@@ -1,4 +1,6 @@
 public class Gd.App : Adw.Application {
+    private const uint IMAGE_WAIT = 200;
+
     public static string? read_image_from_stdin () {
         if (Posix.isatty (Posix.STDIN_FILENO))
             return null;
@@ -72,7 +74,12 @@ public class Gd.App : Adw.Application {
     }
 
     public override void startup () {
+        Gtk.init ();
+        var icons = Gtk.IconTheme.get_for_display (Gdk.Display.get_default ());
+        Adw.StyleManager.get_default ();
+        Gtk.Window.set_default_icon_name (Config.APP_ID);
         base.startup ();
+        new Thread<void> ("load-icon-theme", () => icons.has_icon ("image-missing"));
         ensure_types ();
 
         var pin_action = new SimpleAction ("pin", VariantType.STRING);
@@ -205,7 +212,15 @@ public class Gd.App : Adw.Application {
     }
 
     public void open_window (string? file_path = null, string? start_screenshot = null) {
-        new MainWindow (this, file_path, start_screenshot).present ();
+        var window = new MainWindow (this, file_path, start_screenshot);
+        if (file_path != null || start_screenshot != null) {
+            ((Gtk.Widget) window).realize ();
+            var waiting = true;
+            Timeout.add (IMAGE_WAIT, () => waiting = false);
+            while (waiting && !window.first_frame_ready)
+                MainContext.default ().iteration (true);
+        }
+        window.present ();
     }
 
     public void open_pin_window (string? file_path) {

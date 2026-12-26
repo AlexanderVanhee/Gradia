@@ -1,11 +1,16 @@
 public class Gd.FontDropdown : Adw.Bin {
     private Gtk.StringList families = new Gtk.StringList (null);
-    private Gtk.DropDown dropdown;
+    private Gtk.DropDown? dropdown;
+    private string pending_font = "";
 
     [CCode (notify = false)]
     public string font {
-        owned get { return ((Gtk.StringObject?) dropdown.selected_item)?.string ?? ""; }
+        owned get { return dropdown != null ? ((Gtk.StringObject?) dropdown.selected_item)?.string ?? "" : pending_font; }
         set {
+            if (dropdown == null) {
+                pending_font = value;
+                return;
+            }
             for (uint i = 0; i < families.get_n_items (); i++) {
                 if (families.get_string (i) == value) {
                     dropdown.selected = i;
@@ -16,6 +21,12 @@ public class Gd.FontDropdown : Adw.Bin {
     }
 
     construct {
+        map.connect (build);
+    }
+
+    private void build () {
+        if (dropdown != null)
+            return;
         Pango.FontFamily[] list;
         get_pango_context ().get_font_map ().list_families (out list);
         string[] names = {};
@@ -24,13 +35,15 @@ public class Gd.FontDropdown : Adw.Bin {
         qsort_with_data<string> (names, sizeof (string), (a, b) => strcmp (a, b));
         families.splice (0, 0, names);
 
-        dropdown = new Gtk.DropDown (families, new Gtk.PropertyExpression (typeof (Gtk.StringObject), null, "string")) {
+        var dropdown = new Gtk.DropDown (families, new Gtk.PropertyExpression (typeof (Gtk.StringObject), null, "string")) {
             vexpand = true,
             enable_search = true,
             search_match_mode = Gtk.StringFilterMatchMode.SUBSTRING,
             factory = label_factory (true),
             list_factory = label_factory (false),
         };
+        this.dropdown = dropdown;
+        font = pending_font;
         dropdown.notify["selected"].connect (() => notify_property ("font"));
         child = dropdown;
     }

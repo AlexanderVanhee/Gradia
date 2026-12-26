@@ -68,5 +68,7 @@ int main (string[] args) {
     var stdin_image = Gd.App.read_image_from_stdin ();
     if (stdin_image != null)
         argv += stdin_image;
+    if (argv.length > 1)
+        Gd.LoadedImage.preload (argv[argv.length - 1].replace ("--screenshot-file=", ""));
     return new Gd.App ().run (argv);
 }

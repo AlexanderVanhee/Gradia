@@ -5,6 +5,7 @@ public abstract class Gd.Background : Object {
     public abstract string to_json ();
     public abstract void paint (Painter painter, Graphene.Rect bounds);
     public abstract Background copy ();
+    public abstract void snapshot (Gtk.Snapshot snapshot, Graphene.Rect bounds);
 
     protected static Gdk.RGBA parse_color (string color, double alpha = 1) {
         var rgba = Gdk.RGBA ();
@@ -47,6 +48,10 @@ public class Gd.SolidBackground : Background {
 
     public override void paint (Painter painter, Graphene.Rect bounds) {
         painter.fill_rect (bounds, parse_color (color, alpha));
+    }
+
+    public override void snapshot (Gtk.Snapshot snapshot, Graphene.Rect bounds) {
+        snapshot.append_color (parse_color (color, alpha), bounds);
     }
 
     public override Background copy () {
@@ -242,6 +247,26 @@ public class Gd.GradientBackground : Background {
             painter.gradient (bounds, GradientKind.parse (gradient.mode), gradient.angle, gradient.resolved_stops ());
     }
 
+    public override void snapshot (Gtk.Snapshot snapshot, Graphene.Rect bounds) {
+        Gsk.ColorStop[] stops = {};
+        foreach (var stop in gradient.resolved_stops ())
+            stops += Gsk.ColorStop () { offset = (float) stop.position, color = stop.color };
+        var center = bounds.get_center ();
+        var w = bounds.get_width () / 2;
+        var h = bounds.get_height () / 2;
+        var radius = Math.hypotf (w, h);
+        if (gradient.mode == "radial") {
+            snapshot.append_radial_gradient (bounds, center, radius, radius, 0, 1, stops);
+        } else if (gradient.mode == "conic") {
+            snapshot.append_conic_gradient (bounds, center, 270, stops);
+        } else {
+            var dx = (float) Math.cos (gradient.angle * Math.PI / 180);
+            var dy = (float) Math.sin (gradient.angle * Math.PI / 180);
+            var t = (w * dx).abs () + (h * dy).abs ();
+            snapshot.append_linear_gradient (bounds, { center.x - dx * t, center.y - dy * t }, { center.x + dx * t, center.y + dy * t }, stops);
+        }
+    }
+
     public override Background copy () {
         return new GradientBackground (gradient.copy ());
     }
@@ -250,6 +275,7 @@ public class Gd.GradientBackground : Background {
 public class Gd.ImageBackground : Background {
     public string? file_path { get; private set; }
     public Gdk.Texture? texture { get; private set; }
+    public bool loading { get; private set; }
 
     public static string saved_image_path () {
         return Path.build_filename (Environment.get_user_cache_dir (), "gradia", "last_image.png");
@@ -268,6 +294,7 @@ public class Gd.ImageBackground : Background {
     }
 
     private async void load_initial (string path) {
+        loading = true;
         var loaded = new ImageBackground.empty ();
         new Thread<void> ("load-background", () => {
             try {
@@ -278,6 +305,7 @@ public class Gd.ImageBackground : Background {
             Idle.add (load_initial.callback);
         });
         yield;
+        loading = false;
         if (texture != null || loaded.texture == null)
             return;
         file_path = loaded.file_path;
@@ -317,6 +345,16 @@ public class Gd.ImageBackground : Background {
     public override void paint (Painter painter, Graphene.Rect bounds) {
         if (texture != null)
             painter.texture (texture, bounds, true);
+    }
+
+    public override void snapshot (Gtk.Snapshot snapshot, Graphene.Rect bounds) {
+        if (texture == null)
+            return;
+        var k = float.max (bounds.get_width () / texture.width, bounds.get_height () / texture.height);
+        var w = texture.width * k;
+        var h = texture.height * k;
+        snapshot.append_scaled_texture (texture, Gsk.ScalingFilter.TRILINEAR,
+                                        Graphene.Rect ().init ((bounds.get_width () - w) / 2, (bounds.get_height () - h) / 2, w, h));
     }
 
     public override Background copy () {

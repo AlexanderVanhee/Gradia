@@ -771,7 +771,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     private ScreenshotAction sync_screenshot (Composition c) {
         var source = c.get_layout ().source;
-        var key = "%p|%g|%g".printf (c.display_texture, source.get_width (), source.get_height ());
+        var key = "%p|%g|%g".printf (c.image, source.get_width (), source.get_height ());
         if (screenshot.key != key) {
             screenshot.reset (key, (float) (source.get_width () / c.unit_scale), (float) (source.get_height () / c.unit_scale));
             history.rebase ();
@@ -818,7 +818,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     public override void snapshot (Gtk.Snapshot snapshot) {
         var c = composition;
-        if (c == null)
+        if (c == null || c.image == null || !c.image.uploaded)
             return;
 
         var bounds = image_bounds ();

@@ -155,9 +155,33 @@ public class Gd.LoadedImage : Object {
 
     public double unit_scale { get; private set; default = 1.0; }
     public string host_path { get; private set; default = ""; }
+    public bool uploaded { get; private set; }
+
+    private static File? preload_file;
+    private static Thread<Gdk.Texture?>? preload_thread;
 
     private LoadedImage (File? file, string name, ImageOrigin origin) {
         Object (file: file, name: name, origin: origin);
+    }
+
+    public static void preload (string arg) {
+        if (arg.has_prefix ("-"))
+            return;
+        preload_file = File.new_for_commandline_arg (arg);
+        preload_thread = new Thread<Gdk.Texture?> ("preload-image", () => {
+            try {
+                return ImageIO.load (preload_file);
+            } catch (Error e) {
+                return null;
+            }
+        });
+    }
+
+    private static Gdk.Texture decode (File file) throws Error {
+        Gdk.Texture? texture = null;
+        if (preload_thread != null && file.equal (preload_file))
+            texture = ((owned) preload_thread).join ();
+        return texture ?? ImageIO.load (file);
     }
 
     public static async LoadedImage load (File file, ImageOrigin origin) throws Error {
@@ -172,7 +196,7 @@ public class Gd.LoadedImage : Object {
         Error? error = null;
         new Thread<void> ("load-image", () => {
             try {
-                image.texture = decoded ?? ImageIO.load (image.file);
+                image.texture = decoded ?? decode (image.file);
                 image.analysis = ImageAnalysis.of (image.texture);
                 image.unit_scale = compute_unit_scale (image.texture.width, image.texture.height);
                 if (image.file?.get_path () != null)
@@ -186,12 +210,18 @@ public class Gd.LoadedImage : Object {
 
         if (error != null)
             throw error;
+        if (Renderer.ready)
+            yield image.upload ();
+        return image;
+    }
+
+    public async void upload () {
         try {
-            image.texture = yield Renderer.get_default ().to_gpu (image.texture);
+            texture = yield Renderer.get_default ().to_gpu (texture);
         } catch (Error e) {
             warning ("Keeping the image in memory, GPU upload failed: %s", e.message);
         }
-        return image;
+        uploaded = true;
     }
 
     public static string resolve_host_path (string path) {

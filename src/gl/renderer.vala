@@ -53,6 +53,10 @@ public class Gd.Renderer : Object, Painter {
         projection = p ?? Projection.none ();
     }
 
+    public static bool ready {
+        get { return instance != null; }
+    }
+
     public static Renderer get_default () throws Error {
         if (instance == null)
             instance = new Renderer ();

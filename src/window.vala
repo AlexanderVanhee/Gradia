@@ -5,6 +5,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     private const int SIDEBAR_WIDTH = 300;
     private const string PAGE_IMAGE = "image";
     private const string PAGE_LOADING = "loading";
+    private const uint RENDERER_DELAY = 150;
 
     [GtkChild] private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild] private unowned Adw.ToolbarView toolbar_view;
@@ -19,6 +20,9 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     }
     public bool show_close_confirmation { get; set; default = false; }
     public bool image_ready { get; private set; default = false; }
+    public bool first_frame_ready {
+        get { return image_ready && (composition.background as ImageBackground)?.loading != true; }
+    }
     private bool uploading = false;
 
     public Composition composition { get; private set; }
@@ -49,10 +53,17 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
 
         if (start_screenshot != null) {
             import_manager.open_screenshot (File.new_for_path (start_screenshot));
-        } else {
+        } else if (file_path == null) {
+            show_welcome_page ();
+        }
+    }
+
+    private void show_welcome_page () {
+        if (welcome_content == null) {
             welcome_content = new WelcomePage ();
             welcome_page.child = welcome_content;
         }
+        main_stack.visible_child = welcome_page;
     }
 
     construct {
@@ -338,16 +349,28 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         image_bin.reset_crop_selection (true);
         sidebar.filename_row.subtitle = image.get_proper_name ();
         sidebar.location_row.subtitle = image.get_proper_folder ();
-        welcome_content?.recent_picker.set_visible (false);
+        if (welcome_content != null)
+            welcome_content.recent_picker.visible = false;
 
         composition.load (image);
         image_bin.on_image_loaded ();
         hide_loading_state ();
 
-        if (copy_after_processing)
-            export_manager.copy_to_clipboard (true);
+        finish_image.begin (image, copy_after_processing);
         set_export_ready (true);
         ((SimpleAction) lookup_action ("open-folder")).set_enabled (image.has_proper_folder ());
+    }
+
+    private async void finish_image (LoadedImage image, bool copy) {
+        if (!image.uploaded) {
+            Timeout.add (RENDERER_DELAY, finish_image.callback);
+            yield;
+            yield image.upload ();
+            composition.invalidate_contents ();
+            drawing_overlay.queue_draw ();
+        }
+        if (copy && image == this.image)
+            export_manager.copy_to_clipboard (true);
     }
 
     public void show_loading_state () {
@@ -366,7 +389,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     public void cancel_loading_state () {
         hide_loading_state ();
         if (image == null)
-            main_stack.visible_child_name = "welcome";
+            show_welcome_page ();
     }
 
     private void set_export_ready (bool enabled) {
