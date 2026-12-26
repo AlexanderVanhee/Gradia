@@ -24,8 +24,10 @@ public class Gd.FontDropdown : Adw.Bin {
         qsort_with_data<string> (names, sizeof (string), (a, b) => strcmp (a, b));
         families.splice (0, 0, names);
 
-        dropdown = new Gtk.DropDown (families, null) {
+        dropdown = new Gtk.DropDown (families, new Gtk.PropertyExpression (typeof (Gtk.StringObject), null, "string")) {
             vexpand = true,
+            enable_search = true,
+            search_match_mode = Gtk.StringFilterMatchMode.SUBSTRING,
             factory = label_factory (true),
             list_factory = label_factory (false),
         };
