@@ -58,8 +58,18 @@ public struct Gd.Affine {
     }
 }
 
+public struct Gd.Projection {
+    public float x;
+    public float y;
+    public float w;
+
+    public static Projection none () {
+        return { 0, 0, 1 };
+    }
+}
+
 public interface Gd.Painter : Object {
-    public abstract void set_transform (Affine transform);
+    public abstract void set_transform (Affine transform, Projection? projection = null);
     public abstract void shape (ShapeKind kind, Graphene.Rect rect, Gdk.RGBA fill, Gdk.RGBA stroke, float stroke_width, float radius = 0);
     public abstract void polyline (Graphene.Point[] points, Gdk.RGBA color, float width, bool butt_caps = false, bool rainbow = false);
     public abstract void gradient (Graphene.Rect rect, GradientKind kind, double angle, ColorStop[] stops);

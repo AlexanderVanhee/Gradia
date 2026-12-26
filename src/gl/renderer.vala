@@ -46,9 +46,11 @@ public class Gd.Renderer : Object, Painter {
     private float local_radius;
     private int highlight_depth;
     private Affine transform = Affine.identity ();
+    private Projection projection = Projection.none ();
 
-    public void set_transform (Affine t) {
+    public void set_transform (Affine t, Projection? p = null) {
         transform = t;
+        projection = p ?? Projection.none ();
     }
 
     public static Renderer get_default () throws Error {
@@ -165,7 +167,7 @@ public class Gd.Renderer : Object, Painter {
             else if (!spotlit)
                 spotlit = render_spotlights ();
         }
-        transform = Affine.identity ();
+        set_transform (Affine.identity ());
         evict_surfaces ();
     }
 
@@ -218,7 +220,7 @@ public class Gd.Renderer : Object, Painter {
     }
 
     private void render_base (Graphene.Rect r, int w, int h) {
-        transform = Affine.identity ();
+        set_transform (Affine.identity ());
         if (base_layer != null)
             base_layer.destroy ();
         base_layer = new Target (w, h);
@@ -264,6 +266,7 @@ public class Gd.Renderer : Object, Painter {
         p.set_int ("u_instanced", 0);
         GL.uniform3f (p.loc ("u_xf0"), transform.a, transform.c, transform.tx);
         GL.uniform3f (p.loc ("u_xf1"), transform.b, transform.d, transform.ty);
+        GL.uniform3f (p.loc ("u_xf2"), projection.x, projection.y, projection.w);
         GL.disable_vertex_attrib_array (1);
         GL.vertex_attrib4f (1, 0, 0, 0, 0);
     }
@@ -484,15 +487,16 @@ public class Gd.Renderer : Object, Painter {
         var saved_clip = clip;
         var saved_radius = clip_radius;
         var saved_transform = transform;
+        var saved_projection = projection;
         var saved_local = local_clip;
         clip = view;
         clip_radius = 0;
-        transform = Affine.identity ();
+        set_transform (Affine.identity ());
         local_clip = Graphene.Rect.zero ();
         blit (current.texture, view, current);
         clip = saved_clip;
         clip_radius = saved_radius;
-        transform = saved_transform;
+        set_transform (saved_transform, saved_projection);
         local_clip = saved_local;
         current.bind ();
     }
@@ -570,15 +574,16 @@ public class Gd.Renderer : Object, Painter {
         var saved = clip;
         var saved_radius = clip_radius;
         var saved_transform = transform;
+        var saved_projection = projection;
         clip = view;
         clip_radius = 0;
-        transform = Affine.identity ();
+        set_transform (Affine.identity ());
         GL.blend_func_separate (GL.DST_COLOR, GL.ONE_MINUS_SRC_ALPHA, GL.ONE, GL.ONE_MINUS_SRC_ALPHA);
         blit (highlight_layer.texture, view, highlight_layer);
         GL.blend_func (GL.ONE, GL.ONE_MINUS_SRC_ALPHA);
         clip = saved;
         clip_radius = saved_radius;
-        transform = saved_transform;
+        set_transform (saved_transform, saved_projection);
     }
 
     public async Gdk.Texture to_gpu (Gdk.Texture texture) {

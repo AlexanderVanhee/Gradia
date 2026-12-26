@@ -2,6 +2,7 @@ public enum Gd.Handle {
     NONE,
     MOVE,
     ROTATE,
+    TILT,
     NORTH,
     NORTH_EAST,
     EAST,
@@ -195,6 +196,8 @@ public class Gd.SelectionTransform : Object {
             move (pointer, constrain);
         else if (handle == Handle.ROTATE)
             rotate (pointer, constrain);
+        else if (handle == Handle.TILT)
+            tilt (pointer, constrain);
         else
             resize (pointer, constrain || lock_aspect);
     }
@@ -225,6 +228,27 @@ public class Gd.SelectionTransform : Object {
             turn = Math.round ((base_angle + turn) / ROTATION_SNAP) * ROTATION_SNAP - base_angle;
         }
         apply ((p) => Geometry.rotate (p, c, turn), 1, 1, turn);
+    }
+
+    private void tilt (Graphene.Point pointer, bool constrain) {
+        if (targets.length != 1)
+            return;
+        var from = box.to_box (start);
+        var to = box.to_box (pointer);
+        var dx = to.x - from.x;
+        var dy = to.y - from.y;
+        if (constrain) {
+            if (dx.abs () > dy.abs ())
+                dy = 0;
+            else
+                dx = 0;
+        }
+        var reach = float.max (float.min (box.width, box.height) / 2, 1);
+        var original = originals[0];
+        targets[0].restore (original);
+        targets[0].tilt_to (original.tilt_x + dy / reach * DrawingAction.MAX_TILT,
+                            original.tilt_y + dx / reach * DrawingAction.MAX_TILT);
+        modified = true;
     }
 
     private void resize (Graphene.Point pointer, bool keep_ratio) {

@@ -3,6 +3,9 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private const float HANDLE_HIT = 10;
     private const float ROTATE_OFFSET = 30;
     private const float ROTATE_RADIUS = 12;
+    private const float TILT_RADIUS = 16;
+    private const float TILT_DOT_RADIUS = 5;
+    private const float MIN_TILT_SPAN = 72;
     private const float MIN_EDGE_HANDLE_SPAN = 36;
     private const float PASTE_OFFSET = 24;
     private const float MIN_SPOTLIGHT_SIZE = 24;
@@ -443,6 +446,13 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return corners;
     }
 
+    private bool tilt_knob_visible (SelectionBox box) {
+        var single = selection.single;
+        if (single == null || !single.can_tilt)
+            return false;
+        return float.min (box.width, box.height) * (float) units_scale () / ui_unit () >= MIN_TILT_SPAN;
+    }
+
     private Handle handle_at (double x, double y) {
         if (selection.is_empty || editor.active)
             return Handle.NONE;
@@ -451,6 +461,11 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var knob = rotate_knob (all_to_widget (box.corners ()));
         if (Math.hypot (knob.x - x, knob.y - y) <= ROTATE_RADIUS * ui_unit ())
             return Handle.ROTATE;
+        if (tilt_knob_visible (box)) {
+            var center = units_to_widget (box.center);
+            if (Math.hypot (center.x - x, center.y - y) <= TILT_RADIUS * ui_unit ())
+                return Handle.TILT;
+        }
         foreach (var handle in visible_handles (box)) {
             var p = units_to_widget (box.handle_point (handle));
             if (Math.hypot (p.x - x, p.y - y) <= reach)
@@ -523,6 +538,13 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             begin_editing (hit ?? new TextAction (p, "", options.copy (), font_size), x, y);
         } else if (mode == DrawingMode.NUMBER && n_press == 1) {
             add_action (new NumberStampAction (p, next_stamp_number (), options.copy ()));
+        } else if (mode == DrawingMode.SELECT && n_press == 2 && handle_at (x, y) == Handle.TILT) {
+            transform?.cancel ();
+            transform = null;
+            history.flush ();
+            selection.single.tilt_to (0, 0);
+            history.flush ();
+            queue_draw ();
         } else if (mode == DrawingMode.SELECT && n_press == 2) {
             var text = selection.single as TextAction;
             if (text != null && text.hit (p))
@@ -663,7 +685,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         if (editor.active && editor.text.hit (p))
             return "text";
         var handle = transform != null ? transform.handle : handle_at (x, y);
-        if (handle == Handle.ROTATE)
+        if (handle == Handle.ROTATE || handle == Handle.TILT)
             return transform != null ? "grabbing" : "grab";
         if (handle.is_resize ())
             return resize_cursor (handle, selection.box ().angle);
@@ -846,6 +868,37 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         foreach (var handle in visible_handles (box))
             snapshot_handle (snapshot, units_to_widget (box.handle_point (handle)), accent);
         snapshot_rotate_button (snapshot, knob, accent);
+        if (tilt_knob_visible (box))
+            snapshot_tilt_knob (snapshot, box, selection.single, accent);
+    }
+
+    private void snapshot_tilt_knob (Gtk.Snapshot snapshot, SelectionBox box, DrawingAction action, Gdk.RGBA accent) {
+        var u = ui_unit ();
+        var center = units_to_widget (box.center);
+        var r = TILT_RADIUS * u;
+        var w = 2 * u;
+        var circle = Gsk.RoundedRect ();
+        circle.init_from_rect (Graphene.Rect ().init (center.x - r, center.y - r, 2 * r, 2 * r), r);
+        snapshot.append_outset_shadow (circle, { 0, 0, 0, 0.3f }, 0, u, 0, 3 * u);
+        snapshot.push_rounded_clip (circle);
+        snapshot.append_color (accent, circle.bounds);
+        snapshot.pop ();
+        Gdk.RGBA white = { 1, 1, 1, 1 };
+        snapshot.append_border (circle, { w, w, w, w }, { white, white, white, white });
+
+        var dot_r = TILT_DOT_RADIUS * u;
+        var reach = r - dot_r - 2 * w;
+        var lx = (float) (action.tilt_y / DrawingAction.MAX_TILT) * reach;
+        var ly = (float) (action.tilt_x / DrawingAction.MAX_TILT) * reach;
+        var ca = (float) Math.cos (box.angle);
+        var sa = (float) Math.sin (box.angle);
+        var dot_x = center.x + lx * ca - ly * sa;
+        var dot_y = center.y + lx * sa + ly * ca;
+        var dot = Gsk.RoundedRect ();
+        dot.init_from_rect (Graphene.Rect ().init (dot_x - dot_r, dot_y - dot_r, 2 * dot_r, 2 * dot_r), dot_r);
+        snapshot.push_rounded_clip (dot);
+        snapshot.append_color (white, dot.bounds);
+        snapshot.pop ();
     }
 
     private void snapshot_rotate_button (Gtk.Snapshot snapshot, Graphene.Point center, Gdk.RGBA accent) {

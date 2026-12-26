@@ -6,8 +6,9 @@ uniform float u_pad;
 uniform int u_instanced;
 uniform vec3 u_xf0;
 uniform vec3 u_xf1;
+uniform vec3 u_xf2;
 out vec2 v_canvas;
-out vec2 v_world;
+out vec3 v_world_h;
 out vec2 v_uv;
 out vec4 v_seg;
 flat out int v_index;
@@ -25,6 +26,8 @@ void main() {
     v_uv = (v_canvas - u_rect.xy) / u_rect.zw;
     v_seg = a_seg;
     v_index = gl_InstanceID;
-    v_world = vec2(dot(u_xf0, vec3(v_canvas, 1.0)), dot(u_xf1, vec3(v_canvas, 1.0)));
-    gl_Position = vec4((v_world - u_view.xy) / u_view.zw * 2.0 - 1.0, 0.0, 1.0);
+    vec3 p = vec3(v_canvas, 1.0);
+    float w = max(dot(u_xf2, p), 1e-4);
+    v_world_h = vec3(dot(u_xf0, p), dot(u_xf1, p), w);
+    gl_Position = vec4((v_world_h.xy - u_view.xy * w) / u_view.zw * 2.0 - w, 0.0, w);
 }

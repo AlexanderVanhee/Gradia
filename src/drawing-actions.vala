@@ -1,8 +1,13 @@
 public abstract class Gd.DrawingAction : Object {
+    public const double MAX_TILT = Math.PI / 6;
+    private const double PERSPECTIVE_DEPTH = 2.5;
+
     private static uint next_id;
 
     public ToolOption options { get; construct set; }
     public double angle { get; private set; }
+    public double tilt_x { get; private set; }
+    public double tilt_y { get; private set; }
     public uint serial { get; private set; }
 
     protected uint id = ++next_id;
@@ -14,6 +19,14 @@ public abstract class Gd.DrawingAction : Object {
 
     public virtual double render_scale {
         get { return 1; }
+    }
+
+    public virtual bool can_tilt {
+        get { return false; }
+    }
+
+    public bool tilted {
+        get { return tilt_x != 0 || tilt_y != 0; }
     }
 
     public abstract Graphene.Rect bounds ();
@@ -40,14 +53,58 @@ public abstract class Gd.DrawingAction : Object {
         var t = Affine.rotate_scale (c, angle, s);
         t.tx += origin.x + (float) (unit_scale * c.x) - c.x;
         t.ty += origin.y + (float) (unit_scale * c.y) - c.y;
-        painter.set_transform (t);
+        if (tilted)
+            set_tilted_transform (painter, t, c);
+        else
+            painter.set_transform (t);
         paint (painter, s);
         painter.set_transform (Affine.identity ());
+    }
+
+    private void set_tilted_transform (Painter painter, Affine t, Graphene.Point c) {
+        var r = bounds ();
+        var hw = r.get_width () / 2.0;
+        var hh = r.get_height () / 2.0;
+        var depth = double.max (double.max (r.get_width (), r.get_height ()), 1) * PERSPECTIVE_DEPTH;
+        double cx = Math.cos (tilt_x), sx = Math.sin (tilt_x), cy = Math.cos (tilt_y), sy = Math.sin (tilt_y);
+        double h00 = cy, h01 = 0, h10 = -sy * sx, h11 = cx, g = sy * cx / depth, h = sx / depth;
+
+        double fit = 1;
+        foreach (var qx in new double[] { -hw, hw }) {
+            foreach (var qy in new double[] { -hh, hh }) {
+                var w = g * qx + h * qy + 1;
+                var px = (h00 * qx + h01 * qy) / w;
+                var py = (h10 * qx + h11 * qy) / w;
+                if (px.abs () > 1e-6)
+                    fit = double.min (fit, hw / px.abs ());
+                if (py.abs () > 1e-6)
+                    fit = double.min (fit, hh / py.abs ());
+            }
+        }
+        h00 *= fit;
+        h01 *= fit;
+        h10 *= fit;
+        h11 *= fit;
+
+        var w0 = 1 - g * c.x - h * c.y;
+        double[] p0 = { h00 + c.x * g, h01 + c.x * h, -(h00 * c.x + h01 * c.y) + c.x * w0 };
+        double[] p1 = { h10 + c.y * g, h11 + c.y * h, -(h10 * c.x + h11 * c.y) + c.y * w0 };
+        double[] p2 = { g, h, w0 };
+
+        double[] f0 = new double[3], f1 = new double[3];
+        for (var i = 0; i < 3; i++) {
+            f0[i] = t.a * p0[i] + t.c * p1[i] + t.tx * p2[i];
+            f1[i] = t.b * p0[i] + t.d * p1[i] + t.ty * p2[i];
+        }
+        painter.set_transform ({ (float) f0[0], (float) f1[0], (float) f0[1], (float) f1[1], (float) f0[2], (float) f1[2] },
+                               Projection () { x = (float) p2[0], y = (float) p2[1], w = (float) p2[2] });
     }
 
     public DrawingAction duplicate () {
         var copy = create_copy ();
         copy.angle = angle;
+        copy.tilt_x = tilt_x;
+        copy.tilt_y = tilt_y;
         return copy;
     }
 
@@ -55,6 +112,18 @@ public abstract class Gd.DrawingAction : Object {
         copy_from (other);
         options.assign_from (other.options);
         angle = other.angle;
+        tilt_x = other.tilt_x;
+        tilt_y = other.tilt_y;
+        changed ();
+    }
+
+    public void tilt_to (double x, double y) {
+        x = x.clamp (-MAX_TILT, MAX_TILT);
+        y = y.clamp (-MAX_TILT, MAX_TILT);
+        if (tilt_x == x && tilt_y == y)
+            return;
+        tilt_x = x;
+        tilt_y = y;
         changed ();
     }
 
@@ -512,6 +581,10 @@ public class Gd.PictureAction : BoxAction {
         get { return true; }
     }
 
+    public override bool can_tilt {
+        get { return true; }
+    }
+
     protected virtual PictureStyle style () {
         if (analysis == null)
             analysis = ImageAnalysis.of (texture);
@@ -582,7 +655,7 @@ public class Gd.ScreenshotAction : PictureAction {
     }
 
     public bool transformed {
-        get { return start.x != 0 || start.y != 0 || end.x != width || end.y != height || angle != 0; }
+        get { return start.x != 0 || start.y != 0 || end.x != width || end.y != height || angle != 0 || tilted; }
     }
 
     public void reset (string key, float width, float height) {
@@ -592,6 +665,7 @@ public class Gd.ScreenshotAction : PictureAction {
         start = { 0, 0 };
         end = { width, height };
         rotate_to (0);
+        tilt_to (0, 0);
         changed ();
     }
 
