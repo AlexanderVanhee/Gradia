@@ -74,7 +74,7 @@ public class Gd.ToolLayout : Object {
         circle.has_scale = circle.has_primary_color = true;
 
         var highlighter = make (HIGHLIGHTER, "marker-symbolic", 2, 1);
-        highlighter.has_scale = highlighter.has_primary_color = true;
+        highlighter.has_primary_color = true;
         highlighter.primary_color_list = {
             { { 0.88f, 0.11f, 0.14f, 0.4f }, _("Red") },
             { { 0.18f, 0.76f, 0.49f, 0.4f }, _("Green") },

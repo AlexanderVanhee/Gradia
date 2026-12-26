@@ -48,6 +48,7 @@ gradia_sources = files(
   'settings.vala',
   'source-image-generator.vala',
   'text-editor.vala',
+  'text-line.vala',
   'tool-config.vala',
   'tool-layout.vala',
   'transparency-background.vala',

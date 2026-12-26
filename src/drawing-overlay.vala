@@ -9,6 +9,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private const float MIN_EDGE_HANDLE_SPAN = 36;
     private const float PASTE_OFFSET = 24;
     private const float MIN_SPOTLIGHT_SIZE = 24;
+    private const int HIGHLIGHTER_SIZE = 10;
     private const string CLIPBOARD_MIME = "application/x-gradia-annotations";
 
     public Gee.ArrayList<DrawingAction> actions { get; default = new Gee.ArrayList<DrawingAction> (); }
@@ -46,6 +47,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private Graphene.Point[] current_stroke = {};
     private Graphene.Point start_point;
     private Graphene.Point end_point;
+
+    private Graphene.Rect? text_line;
+    private PixelBuffer? text_pixels;
+    private Gdk.Texture? text_pixels_source;
 
     private Selection selection = new Selection ();
     private SelectionTransform? transform;
@@ -222,7 +227,43 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         is_drawing = false;
         marquee_active = false;
         current_stroke = {};
+        text_line = null;
+        text_pixels = null;
+        text_pixels_source = null;
         queue_draw ();
+    }
+
+    private Graphene.Rect? find_text_line (Graphene.Point p) {
+        var texture = composition?.display_texture;
+        var area = screenshot.bounds ();
+        if (texture == null || screenshot.angle != 0 || screenshot.tilted || area.get_width () <= 0 || area.get_height () <= 0)
+            return null;
+        if (text_pixels == null || text_pixels_source != texture) {
+            text_pixels = new PixelBuffer (texture);
+            text_pixels_source = texture;
+        }
+        var sx = texture.width / area.get_width ();
+        var sy = texture.height / area.get_height ();
+        var x = (int) Math.floorf ((p.x - area.get_x ()) * sx);
+        var y = (int) Math.floorf ((p.y - area.get_y ()) * sy);
+        float top, bottom;
+        if (!TextLineFinder.find (text_pixels, x, y, composition.unit_scale, out top, out bottom))
+            return null;
+        return Graphene.Rect ().init (area.get_x (), area.get_y () + top / sy, area.get_width (), (bottom - top) / sy);
+    }
+
+    private HighlighterAction? pending_highlight (ToolOption options) {
+        if (current_stroke.length < 2)
+            return null;
+        if (text_line == null) {
+            options.size = HIGHLIGHTER_SIZE;
+            return new HighlighterAction (current_stroke, options, constrain);
+        }
+        if (start_point.x == end_point.x)
+            return null;
+        var y = text_line.get_y () + text_line.get_height () / 2;
+        options.size = int.max (1, (int) Math.ceilf (text_line.get_height () / 2));
+        return new HighlighterAction ({ { start_point.x, y }, { end_point.x, y } }, options);
     }
 
     private void add_action (DrawingAction action) {
@@ -568,6 +609,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             return;
         }
 
+        text_line = mode == DrawingMode.HIGHLIGHTER ? find_text_line (p) : null;
         is_drawing = true;
         current_stroke = { p };
         start_point = p;
@@ -646,7 +688,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         case DrawingMode.PEN:
             return current_stroke.length >= 2 ? new StrokeAction (current_stroke, options) : null;
         case DrawingMode.HIGHLIGHTER:
-            return current_stroke.length >= 2 ? new HighlighterAction (current_stroke, options, constrain) : null;
+            return pending_highlight (options);
         case DrawingMode.ARROW:
             return new ArrowAction (start_point, end_point, constrain, options);
         case DrawingMode.LINE:

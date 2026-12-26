@@ -45,7 +45,7 @@ public enum Gd.DrawingMode {
         case CIRCLE: return _("Oval");
         case TEXT: return _("Text");
         case SELECT: return _("Select");
-        case HIGHLIGHTER: return _("Highlighter");
+        case HIGHLIGHTER: return _("Smart Highlighter");
         case CENSOR: return _("Censor");
         case SPOTLIGHT: return _("Spotlight");
         default: return _("Number");
