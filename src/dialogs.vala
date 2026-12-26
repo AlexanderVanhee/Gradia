@@ -11,6 +11,35 @@ public class Gd.ConfirmCloseDialog : Adw.AlertDialog {
     }
 }
 
+[GtkTemplate (ui = "/be/alexandervanhee/gradia/ui/error_dialog.ui")]
+public class Gd.ErrorDialog : Adw.Dialog {
+    [GtkChild] private unowned Adw.ToastOverlay toast_overlay;
+    [GtkChild] private unowned Gtk.Label title_label;
+    [GtkChild] private unowned Gtk.TextView text_view;
+
+    public ErrorDialog (string title, string description) {
+        this.title = title;
+        title_label.label = title;
+        text_view.buffer.text = description;
+    }
+
+    public static Adw.Toast create_toast (Gtk.Widget parent, string title, string description) {
+        var toast = new Adw.Toast (title) {
+            button_label = _("Details"),
+            priority = Adw.ToastPriority.HIGH,
+            use_markup = false
+        };
+        toast.button_clicked.connect (() => new ErrorDialog (title, description).present (parent));
+        return toast;
+    }
+
+    [GtkCallback]
+    private void on_copy_clicked () {
+        Misc.copy_text_to_clipboard (text_view.buffer.text);
+        toast_overlay.add_toast (new Adw.Toast (_("Copied!")) { timeout = 2 });
+    }
+}
+
 [Compact]
 public class Gd.Dialogs {
     public static void present_about_dialog (Gtk.Widget parent) {

@@ -72,7 +72,7 @@ public class Gd.OCRModelPage : Adw.NavigationPage {
             preferences?.add_toast (new Adw.Toast (_("Downloaded '%s' Successfully").printf (model.name)) { timeout = 3 });
         } catch (Error e) {
             warning ("Download failed: %s", e.message);
-            preferences?.add_toast (new Adw.Toast (_("Failed to Download '%s'").printf (model.name)) { timeout = 5 });
+            preferences?.add_toast (ErrorDialog.create_toast (button, _("Failed to Download '%s'").printf (model.name), e.message));
         }
         button.sensitive = true;
         show_state (model, button, check);

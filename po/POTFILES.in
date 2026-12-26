@@ -12,6 +12,7 @@ src/custom_provider_page.blp
 src/dialogs.vala
 src/drawing-tools-grid.vala
 src/drawing_tools_group.blp
+src/error_dialog.blp
 src/gradia-daemon.c
 src/gradient-editor.vala
 src/gradient_selector.blp

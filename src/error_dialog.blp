@@ -1,0 +1,78 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GdErrorDialog: Adw.Dialog {
+  content-width: 500;
+  content-height: 400;
+
+  child: Adw.ToastOverlay toast_overlay {
+    child: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        show-title: false;
+      }
+
+      content: Gtk.Box {
+        orientation: vertical;
+        margin-start: 24;
+        margin-end: 24;
+        margin-top: 12;
+        margin-bottom: 24;
+
+        Gtk.Label title_label {
+          halign: center;
+          justify: center;
+          wrap: true;
+
+          styles [
+            "title-1",
+          ]
+        }
+
+        Gtk.Box {
+          spacing: 6;
+          margin-top: 12;
+          margin-bottom: 6;
+
+          Gtk.Label {
+            label: _("Details");
+            halign: start;
+            hexpand: true;
+
+            styles [
+              "heading",
+            ]
+          }
+
+          Gtk.Button {
+            icon-name: "edit-copy-symbolic";
+            tooltip-text: _("Copy");
+            clicked => $on_copy_clicked();
+
+            styles [
+              "flat",
+            ]
+          }
+        }
+
+        Gtk.ScrolledWindow {
+          vexpand: true;
+
+          Gtk.TextView text_view {
+            editable: false;
+            wrap-mode: word_char;
+            monospace: true;
+            left-margin: 6;
+            right-margin: 6;
+            top-margin: 6;
+            bottom-margin: 6;
+
+            styles [
+              "card",
+            ]
+          }
+        }
+      };
+    };
+  };
+}

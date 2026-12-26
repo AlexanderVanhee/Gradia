@@ -69,7 +69,7 @@ public class Gd.ExportManager : Object {
     private static async Bytes encode (Gdk.Texture texture, string name) throws Error {
         var format = AppConstants.find_export_format_for (name);
         if (format == null)
-            throw new IOError.NOT_SUPPORTED ("Unsupported image file extension");
+            throw new IOError.NOT_SUPPORTED (_("Unsupported image file extension"));
         var quality = format.quality > 0 && Settings.get_default ().export_compress ? format.quality : 0;
         return yield ImageIO.encode_async (texture, format.mime_type, quality);
     }
@@ -107,10 +107,8 @@ public class Gd.ExportManager : Object {
             window.show_notification (_("Image Saved"), _("Show in Files"), () => {
                 new Gtk.FileLauncher (file).open_containing_folder.begin (window, null);
             });
-        } catch (IOError.NOT_SUPPORTED e) {
-            window.show_notification (_("Unsupported image file extension"));
         } catch (Error e) {
-            window.show_notification (_("Export Failed"));
+            window.show_error (_("Export Failed"), e.message);
             warning ("Failed to save image: %s", e.message);
         }
     }
@@ -123,7 +121,7 @@ public class Gd.ExportManager : Object {
                 window.show_notification (_("Image Copied"));
             }
         } catch (Error e) {
-            window.show_notification (_("Failed to copy image to clipboard"));
+            window.show_error (_("Failed to copy image to clipboard"), e.message);
             warning ("Error copying to clipboard: %s", e.message);
         }
     }
@@ -179,14 +177,14 @@ public class Gd.ExportManager : Object {
             info ("exit %d, stdout: %s, stderr: %s", process.get_exit_status (), output, err);
 
             if (!process.get_successful ()) {
-                window.show_notification (_("Custom command failed: ") + (err != "" ? err : "Unknown error"));
+                window.show_error (_("Custom command failed"), err != "" ? err : _("Exit code %d").printf (process.get_exit_status ()));
                 return;
             }
             if (err != "")
-                window.show_notification (_("Warning: ") + err);
+                window.show_error (_("Custom command printed a warning"), err);
 
             if (output == "") {
-                window.show_notification (_("No output from command"));
+                window.show_error (_("No output from command"), _("The command finished, but did not print a link or any other result."));
                 return;
             }
 
@@ -200,7 +198,7 @@ public class Gd.ExportManager : Object {
                 window.show_notification (_("Result copied to clipboard"));
             }
         } catch (Error e) {
-            window.show_notification (_("Failed to run custom export command"));
+            window.show_error (_("Failed to run custom export command"), e.message);
             warning ("Error running custom export command: %s", e.message);
         } finally {
             window.set_uploading (false);

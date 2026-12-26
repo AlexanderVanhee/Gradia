@@ -34,14 +34,12 @@ public class Gd.ImportManager : Object {
             else
                 image = yield LoadedImage.load (file, origin);
             window.set_image (image, origin == ImageOrigin.SCREENSHOT);
-            if (origin == ImageOrigin.SCREENSHOT)
-                window.show_notification (_("Screenshot captured!"));
-            else if (origin == ImageOrigin.GENERATED)
+            if (origin == ImageOrigin.GENERATED)
                 window.show_notification (_("Source snippet Generated!"));
         } catch (Error e) {
             warning ("Error loading image: %s", e.message);
             window.cancel_loading_state ();
-            window.show_notification (_("Failed to load image: %s").printf (e.message));
+            window.show_error (_("Failed to load image"), e.message);
         } finally {
             window.loading = false;
             if (spinner != 0)
@@ -80,7 +78,7 @@ public class Gd.ImportManager : Object {
             yield window.drawing_overlay.add_picture (yield ImageIO.load_async (yield choose_image (_("Add Image"))));
         } catch (Error e) {
             if (!(e is Gtk.DialogError.DISMISSED))
-                window.show_notification (_("Failed to add image"));
+                window.show_error (_("Failed to add image"), e.message);
         }
     }
 
@@ -120,6 +118,7 @@ public class Gd.ImportManager : Object {
             yield window.drawing_overlay.add_picture (picture, at);
         } catch (Error e) {
             warning ("Failed to add dropped image: %s", e.message);
+            window.show_error (_("Failed to add image"), e.message);
         }
     }
 
@@ -153,9 +152,11 @@ public class Gd.ImportManager : Object {
         try {
             portal = portal ?? new Xdp.Portal.initable_new ();
             open_screenshot (File.new_for_uri (yield portal.take_screenshot (null, Xdp.ScreenshotFlags.INTERACTIVE, null)));
+        } catch (IOError.CANCELLED e) {
+            window.show_notification (_("Screenshot cancelled"));
         } catch (Error e) {
             warning ("Screenshot error: %s", e.message);
-            window.show_notification (_("Screenshot cancelled"));
+            window.show_error (_("Failed to take screenshot"), e.message);
         }
         window.wait_for_image ();
         window.opacity = 1;

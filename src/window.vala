@@ -436,6 +436,12 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         toast_overlay.add_toast (toast);
     }
 
+    public void show_error (string title, string description) {
+        progress_toast?.dismiss ();
+        progress_toast = null;
+        toast_overlay.add_toast (ErrorDialog.create_toast (this, title, description));
+    }
+
     private void open_loaded_image_folder () {
         if (image == null)
             return;
