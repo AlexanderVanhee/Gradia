@@ -1,15 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" height="16px" width="16px" viewBox="0 0 16 16">
-  <defs>
-    <clipPath id="innerClip">
-      <rect x="5.5" y="5.5" width="5" height="5"/>
-    </clipPath>
-    <clipPath id="outerClip">
-      <rect x="1" y="1" width="14" height="14"/>
-    </clipPath>
-  </defs>
-  <g fill="none" stroke="#222222">
-    <ellipse cx="8" cy="8" rx="2.5" ry="2.5" stroke-width="2" stroke-opacity="0.35"/>
-    <ellipse cx="8" cy="8" rx="7" ry="7" stroke-width="2"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 0 16 16" width="16px"><g fill="#222222"><path d="m 8 0 c -4.417969 0 -8 3.582031 -8 8 s 3.582031 8 8 8 s 8 -3.582031 8 -8 s -3.582031 -8 -8 -8 z m 0 2 c 3.3125 0 6 2.6875 6 6 s -2.6875 6 -6 6 s -6 -2.6875 -6 -6 s 2.6875 -6 6 -6 z m 0 0" fill-rule="evenodd"/><path d="m 8 4.5 c -1.933594 0 -3.5 1.566406 -3.5 3.5 s 1.566406 3.5 3.5 3.5 s 3.5 -1.566406 3.5 -3.5 s -1.566406 -3.5 -3.5 -3.5 z m 0 2 c 0.828125 0 1.5 0.671875 1.5 1.5 s -0.671875 1.5 -1.5 1.5 s -1.5 -0.671875 -1.5 -1.5 s 0.671875 -1.5 1.5 -1.5 z m 0 0" fill-rule="evenodd" fill-opacity="0.35"/></g></svg>
