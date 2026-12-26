@@ -52,6 +52,10 @@
       <default>''</default>
       <summary>Folder to use for recent picker</summary>
     </key>
+    <key name="last-save-folder" type="s">
+      <default>''</default>
+      <summary>Folder the last image was saved to</summary>
+    </key>
     <key name="export-format" type="s">
       <default>'png'</default>
       <summary>The export format for the Save button</summary>

@@ -194,7 +194,7 @@ public class Gd.LoadedImage : Object {
         return image;
     }
 
-    private static string resolve_host_path (string path) {
+    public static string resolve_host_path (string path) {
         var prefix = Path.build_filename (Environment.get_user_runtime_dir (), "doc") + "/";
         if (!path.has_prefix (prefix))
             return path;

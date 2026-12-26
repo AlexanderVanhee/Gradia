@@ -83,11 +83,22 @@ public class Gd.ExportManager : Object {
         var format = AppConstants.find_export_format (Settings.get_default ().export_format)
                      ?? AppConstants.find_export_format (AppConstants.DEFAULT_EXPORT_FORMAT);
         var dialog = new Gtk.FileDialog () { title = _("Save Image As"), modal = true, initial_name = suggested_name () + format.extensions[0] };
+        var folder = Settings.get_default ().last_save_folder;
+        var image = window.image;
+        if (image.has_proper_folder () && image.host_path != "")
+            folder = Path.get_dirname (image.host_path);
+        if (folder != "")
+            dialog.initial_folder = File.new_for_path (folder);
         File file;
         try {
             file = yield dialog.save (window, null);
         } catch (Error e) {
             return;
+        }
+        var path = file.get_path ();
+        if (path != null) {
+            var host_path = LoadedImage.resolve_host_path (path);
+            Settings.get_default ().last_save_folder = Path.get_dirname (host_path);
         }
 
         try {
