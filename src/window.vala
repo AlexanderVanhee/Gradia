@@ -288,7 +288,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         var settings = Settings.get_default ();
         switch (settings.exit_method) {
         case "confirm":
-            if (show_close_confirmation) {
+            if (show_close_confirmation && drawing_overlay.can_clear) {
                 confirm_close.begin ();
                 break;
             }
