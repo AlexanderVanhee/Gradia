@@ -462,7 +462,7 @@ public class Gd.Renderer : Object, Painter {
         draw ();
     }
 
-    public void pixelate (Graphene.Rect rect, double block_size) {
+    public void pixelate (Graphene.Rect rect, double block_size, uint seed) {
         if (rect.get_width () < 1 || rect.get_height () < 1)
             return;
         snapshot_current ();
@@ -472,6 +472,7 @@ public class Gd.Renderer : Object, Painter {
         pixelate_program.set_vec2 ("u_used", scratch.used_width, scratch.used_height);
         pixelate_program.set_vec2 ("u_blocks", (float) double.max (1, Math.floor (rect.get_width () / block_size)),
                                    (float) double.max (1, Math.floor (rect.get_height () / block_size)));
+        pixelate_program.set_int ("u_seed", (int) seed);
         draw ();
     }
 

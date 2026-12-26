@@ -76,7 +76,7 @@ public interface Gd.Painter : Object {
     public abstract void mesh_gradient (Graphene.Rect rect, MeshPoint[] points, double grain);
     public abstract void texture (Gdk.Texture texture, Graphene.Rect dest, bool cover);
     public abstract void surface (Cairo.ImageSurface surface, Graphene.Rect dest, string cache_key);
-    public abstract void pixelate (Graphene.Rect rect, double block_size);
+    public abstract void pixelate (Graphene.Rect rect, double block_size, uint seed);
     public abstract void image (Gdk.Texture texture, Graphene.Rect dest, Graphene.Rect crop, Graphene.Rect frame,
                                 Gdk.RGBA matte, float radius);
     public abstract void shadow (Graphene.Rect box, float radius, float sigma, float alpha);
