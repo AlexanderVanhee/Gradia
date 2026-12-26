@@ -5,7 +5,8 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     private const int SIDEBAR_WIDTH = 300;
     private const string PAGE_IMAGE = "image";
     private const string PAGE_LOADING = "loading";
-    private const uint RENDERER_DELAY = 150;
+    private const uint RENDERER_DELAY = 250;
+    private const uint IMAGE_WAIT = 200;
 
     [GtkChild] private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild] private unowned Adw.ToolbarView toolbar_view;
@@ -20,9 +21,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     }
     public bool show_close_confirmation { get; set; default = false; }
     public bool image_ready { get; private set; default = false; }
-    public bool first_frame_ready {
-        get { return image_ready && (composition.background as ImageBackground)?.loading != true; }
-    }
+    public bool loading { get; set; default = false; }
     private bool uploading = false;
 
     public Composition composition { get; private set; }
@@ -354,7 +353,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
 
         composition.load (image);
         image_bin.on_image_loaded ();
-        hide_loading_state ();
+        show_editor (PAGE_IMAGE);
 
         finish_image.begin (image, copy_after_processing);
         set_export_ready (true);
@@ -373,21 +372,30 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
             export_manager.copy_to_clipboard (true);
     }
 
-    public void show_loading_state () {
+    public void wait_for_image () {
+        var waiting = true;
+        var timeout = Timeout.add (IMAGE_WAIT, () => waiting = false);
+        while (waiting && (loading || (composition.background as ImageBackground)?.loading == true))
+            MainContext.default ().iteration (true);
+        if (waiting)
+            Source.remove (timeout);
+    }
+
+    private void show_editor (string page) {
+        image_bin.stack.visible_child_name = page;
         main_stack.visible_child_name = "main";
         show_close_confirmation = true;
         image_bin.stack.add_css_class ("view");
         sidebar.visible = true;
         toolbar_view.top_bar_style = Adw.ToolbarStyle.RAISED;
-        image_bin.stack.visible_child_name = PAGE_LOADING;
     }
 
-    public void hide_loading_state () {
-        image_bin.stack.visible_child_name = PAGE_IMAGE;
+    public void show_loading_state () {
+        show_editor (PAGE_LOADING);
     }
 
     public void cancel_loading_state () {
-        hide_loading_state ();
+        image_bin.stack.visible_child_name = PAGE_IMAGE;
         if (image == null)
             show_welcome_page ();
     }

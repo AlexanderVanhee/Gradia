@@ -1,4 +1,6 @@
 public class Gd.ImportManager : Object {
+    private const uint SPINNER_DELAY = 150;
+
     private weak MainWindow window;
     private Xdp.Portal? portal = null;
     private Gee.ArrayList<string> screenshot_uris = new Gee.ArrayList<string> ();
@@ -16,7 +18,13 @@ public class Gd.ImportManager : Object {
     }
 
     private async void display (File? file, Gdk.Texture? texture, ImageOrigin origin, string name = "") {
-        window.show_loading_state ();
+        window.loading = true;
+        uint spinner = 0;
+        spinner = Timeout.add (SPINNER_DELAY, () => {
+            spinner = 0;
+            window.show_loading_state ();
+            return Source.REMOVE;
+        });
         try {
             LoadedImage image;
             if (texture != null)
@@ -34,6 +42,10 @@ public class Gd.ImportManager : Object {
             warning ("Error loading image: %s", e.message);
             window.cancel_loading_state ();
             window.show_notification (_("Failed to load image: %s").printf (e.message));
+        } finally {
+            window.loading = false;
+            if (spinner != 0)
+                Source.remove (spinner);
         }
     }
 
@@ -145,6 +157,7 @@ public class Gd.ImportManager : Object {
             warning ("Screenshot error: %s", e.message);
             window.show_notification (_("Screenshot cancelled"));
         }
+        window.wait_for_image ();
         window.opacity = 1;
         window.present ();
     }
