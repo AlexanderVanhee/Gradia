@@ -132,8 +132,8 @@ msgstr "Fermer Gradia ?"
 #: data/ui/confirm_close_dialog.blp:6
 msgid "Are you sure you want to exit? All unsaved changes will be lost."
 msgstr ""
-"Voulez-vous vraiment quitter ? Toutes les modifications non enregistrées "
-"seront perdues."
+"Voulez-vous vraiment fermer Gradia ?\n"
+"Toutes les modifications non enregistrées seront perdues."
 
 #: data/ui/confirm_close_dialog.blp:11
 #: gradia/ui/dialog/delete_screenshots_dialog.py:54
@@ -335,7 +335,7 @@ msgstr "Recadrer…"
 #: data/ui/image_stack.blp:105 data/ui/ocr_dialog.blp:5
 #: data/ui/ocr_dialog.blp:15 data/ui/preferences_window.blp:91
 msgid "Text Extraction"
-msgstr "Extraction de texte"
+msgstr "Extraire le texte"
 
 #: data/ui/image_stack.blp:118 gradia/ui/ui_parts.py:108
 msgid "Erase Selected"
@@ -925,31 +925,31 @@ msgstr "Aucune capture d’écran à supprimer"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:55
 msgid "Trash"
-msgstr "Corbeille"
+msgstr "Supprimer"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:87
 msgid "Trash Screenshot?"
-msgstr "Mettre la capture d’écran dans la corbeille ?"
+msgstr "Mettre la capture à la corbeille ?"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:88
 msgid "Are you sure you want to trash the following file?"
-msgstr "Êtes-vous sûr de vouloir supprimer le fichier suivant ?"
+msgstr "Êtes-vous sûr de vouloir supprimer la capture suivante ?"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:90
 msgid "Trash Screenshots?"
-msgstr "Mettre les captures d’écran dans la corbeille ?"
+msgstr "Mettre les captures à la corbeille ?"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:91
 msgid "Are you sure you want to trash the following files?"
-msgstr "Êtes-vous sûr de vouloir supprimer les fichiers suivants ?"
+msgstr "Êtes-vous sûr de vouloir supprimer les captures suivantes ?"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:101
 msgid "Screenshot moved to trash"
-msgstr "Capture d’écran déplacée vers la corbeille"
+msgstr "Capture d’écran mise à la corbeille"
 
 #: gradia/ui/dialog/delete_screenshots_dialog.py:103
 msgid "Screenshots moved to trash"
-msgstr "Captures d’écran déplacées vers la corbeille"
+msgstr "Captures d’écran mises à la corbeille"
 
 #: gradia/ui/dialog/ocr_dialog.py:118
 #: gradia/ui/preferences/preferences_window.py:150
@@ -971,7 +971,7 @@ msgstr "Capture d’écran améliorée"
 
 #: gradia/ui/image_exporters.py:145
 msgid "Save Image As"
-msgstr "Enregistrer l’image"
+msgstr "Enregistrer l’image sous"
 
 #: gradia/ui/image_exporters.py:174
 msgid "Unsupported image file extension"
@@ -987,7 +987,7 @@ msgstr "Échec de l’exportation"
 
 #: gradia/ui/image_exporters.py:252
 msgid "No processed image available"
-msgstr "Aucune image traitée disponible à enregistrer"
+msgstr "Aucune image traitée disponible"
 
 #: gradia/ui/image_exporters.py:278 gradia/ui/image_exporters.py:460
 msgid "Image Copied"
@@ -1060,7 +1060,7 @@ msgstr "Fichiers image"
 
 #: gradia/ui/image_loaders.py:248 gradia/ui/image_loaders.py:263
 msgid "Failed to take screenshot"
-msgstr "Échec de la capture d’écran"
+msgstr "Impossible de prendre une capture d’écran"
 
 #: gradia/ui/image_loaders.py:278
 msgid "Screenshot cancelled"
@@ -1118,7 +1118,8 @@ msgid "translator-credits"
 msgstr ""
 "Thomas Citharel\n"
 "p-sage\n"
-"Julien Humbert <julroy67@gmail.com>"
+"Julien Humbert <julroy67@gmail.com>\n"
+"Mimolet <themimolet@proton.me>"
 
 #: gradia/ui/ui_parts.py:51
 msgid "Code and Design Borrowed from"
@@ -1175,7 +1176,7 @@ msgstr "Ouvrir des extraits de code source"
 #: gradia/ui/widget/aspect_ratio_button.py:26
 #: gradia/ui/widget/background_aspect_ratio_selector.py:52
 msgid "Aspect Ratio"
-msgstr "Rapport largeur/hauteur"
+msgstr "Rapport d’affichage"
 
 #: gradia/ui/widget/aspect_ratio_button.py:38
 msgid "Free"
@@ -1339,7 +1340,7 @@ msgid "Purple Dream"
 msgstr "Rêve violet"
 
 msgid "_Aspect Ratio"
-msgstr "_Rapport largeur/hauteur"
+msgstr "_Rapport d’affichage"
 
 msgid "Select Provider"
 msgstr "Choisir un fournisseur"
