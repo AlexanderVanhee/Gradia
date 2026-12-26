@@ -1,4 +1,4 @@
-project('gradia', 'c',
+project('gradia', ['c', 'vala'],
             version: '1.14.0',
       meson_version: '>= 1.0.0',
     default_options: ['warning_level=2',
@@ -9,7 +9,6 @@ project('gradia', 'c',
 # Import modules
 i18n = import('i18n')
 gnome = import('gnome')
-python = import('python')
 
 # Project information
 PROJECT_URL = 'https://gradia.alexandervanhee.be/'
@@ -21,32 +20,13 @@ HELP_URL = 'https://github.com/AlexanderVanhee/Gradia/discussions'
 PROJECT_RDNN_NAME = 'be.alexandervanhee.gradia'
 ROOT_PATH = '/be/alexandervanhee/gradia'
 PKGDATA_DIR = join_paths(get_option('prefix'), get_option('datadir'), meson.project_name())
-MODULE_DIR =  join_paths(PKGDATA_DIR, 'gradia')
-
-# Set APPLICATION_ID
-APPLICATION_ID =  PROJECT_RDNN_NAME
-
-# Required dependencies
-dependency('glib-2.0')
-dependency('gtk4', version: '>= 4.12.0')
-dependency('libadwaita-1', version: '>= 1.5.0')
-dependency('pygobject-3.0', version: '>= 3.48.0')
-dependency('gtksourceview-5')
-
-# Python installation directory
-PY_INSTALLDIR = python.find_installation('python3')
-
-# Check if python3 is installed
-if not PY_INSTALLDIR.found()
-  error('No valid python3 binary found!')
-endif
 
 git_bin = find_program('git', required: false)
 
 # Set APPLICATION_ID and VERSION_SUFFIX
 if get_option('buildtype') == 'debug'
   if git_bin.found()
-    VCS_TAG = run_command('git', 'rev-parse', '--short', 'HEAD', check: true).stdout().strip()
+    VCS_TAG = run_command('git', 'rev-parse', '--short', 'HEAD', check: false).stdout().strip()
   else
     VCS_TAG = ''
   endif
@@ -61,10 +41,6 @@ else
   APPLICATION_ID = PROJECT_RDNN_NAME
 endif
 
-# OCR Directories
-OCR_TESSERACT_CMD = '/app/bin/tesseract'
-OCR_ORIGINAL_TESSDATA_DIR = '/app/share/tessdata'
-
 enable_ocr = get_option('enable-ocr')
 
 # Install configuration data
@@ -74,15 +50,14 @@ conf.set('ROOT_PATH', ROOT_PATH)
 conf.set('PKGDATA_DIR', PKGDATA_DIR)
 conf.set('DATA_DIR', join_paths(get_option('prefix'), get_option('datadir')))
 conf.set('LOCALE_DIR', join_paths(get_option('prefix'), get_option('localedir')))
-conf.set('PYTHON', PY_INSTALLDIR.full_path())
 conf.set('VERSION', meson.project_version() + VERSION_SUFFIX)
 conf.set('BUILD_TYPE', get_option('buildtype'))
 conf.set('SCHEMAS_DIR', PKGDATA_DIR)
 conf.set('SOURCE_DIR', meson.current_source_dir())
 conf.set('BUILD_DIR', meson.current_build_dir())
-conf.set('ENABLE_OCR', enable_ocr)
-conf.set('OCR_TESSERACT_CMD', OCR_TESSERACT_CMD)
-conf.set('OCR_ORIGINAL_TESSDATA_DIR', OCR_ORIGINAL_TESSDATA_DIR)
+conf.set('ENABLE_OCR', enable_ocr.to_string())
+conf.set('OCR_DATADIR', get_option('prefix') / get_option('datadir'))
+conf.set('GETTEXT_PACKAGE', meson.project_name())
 
 # Install project information
 conf.set('RELEASE_VER', meson.project_version())
@@ -93,7 +68,7 @@ conf.set('HELP_URL', HELP_URL)
 
 # Subdirs
 subdir('data')
-subdir('gradia')
+subdir('src')
 subdir('po')
 
 # Execute post-installation GTK/GNOME scripts

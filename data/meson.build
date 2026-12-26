@@ -1,6 +1,5 @@
 gnome = import('gnome')
 
-subdir('ui')
 
 # Translate and install desktop file
 desktop_file = i18n.merge_file(
@@ -26,25 +25,24 @@ if desktop_utils.found()
 endif
 
 # Install D-Bus service file (for D-Bus activation)
-configure_file(
-  input: 'be.alexandervanhee.gradia.service.in',
-  output: '@0@.service'.format(APPLICATION_ID),
-  configuration: configuration_data({
-    'APP_ID': APPLICATION_ID,
-    'bindir': join_paths(get_option('prefix'), get_option('bindir')),
-  }),
-  install: true,
-  install_dir: join_paths(get_option('datadir'), 'dbus-1', 'services')
-)
+foreach suffix : ['', '.Daemon']
+  configure_file(
+    input: 'be.alexandervanhee.gradia@0@.service.in'.format(suffix),
+    output: '@0@@1@.service'.format(APPLICATION_ID, suffix),
+    configuration: configuration_data({
+      'APP_ID': APPLICATION_ID,
+      'bindir': join_paths(get_option('prefix'), get_option('bindir')),
+    }),
+    install: true,
+    install_dir: join_paths(get_option('datadir'), 'dbus-1', 'services')
+  )
+endforeach
 
-# Compile resources
-gnome.compile_resources('gradia',
+# Compile resources into the executable
+gradia_resources = gnome.compile_resources('gradia-resources',
   'gradia.gresource.xml.in',
-  gresource_bundle: true,
-  dependencies: blueprints,
+  c_name: 'gradia',
   source_dir: meson.current_build_dir(),
-  install: true,
-  install_dir: PKGDATA_DIR
 )
 
 # Translate and install Appstream file

@@ -1,0 +1,194 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.ShortcutsDialog shortcuts_dialog {
+  Adw.ShortcutsSection {
+    title: _("File Actions");
+
+    Adw.ShortcutsItem {
+      title: _("Open Image");
+      accelerator: "<Ctrl>O";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Take a Screenshot");
+      accelerator: "<Ctrl>A";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Save to File");
+      accelerator: "<Ctrl>S";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Copy Image to Clipboard");
+      accelerator: "<Ctrl>C";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Paste From Clipboard");
+      accelerator: "<Ctrl>V";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Share Image");
+      accelerator: "<Ctrl>M";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("Annotations");
+
+    Adw.ShortcutsItem {
+      title: _("Undo");
+      accelerator: "<Ctrl>Z";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Redo");
+      accelerator: "<Ctrl><Shift>Z";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Erase Selected");
+      accelerator: "Delete";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Select");
+      accelerator: "0 S";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Pen");
+      accelerator: "1 P";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Text");
+      accelerator: "2 T";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Line");
+      accelerator: "3 L";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Arrow");
+      accelerator: "4 A";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Rectangle");
+      accelerator: "5 R";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Oval");
+      accelerator: "6 O";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Highlighter");
+      accelerator: "7 H";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Censor");
+      accelerator: "8 C";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Number");
+      accelerator: "9 N";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Spotlight");
+      accelerator: "F";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("Cropping");
+
+    Adw.ShortcutsItem {
+      title: _("Toggle Crop Mode");
+      accelerator: "<Ctrl>R";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Reset Crop");
+      accelerator: "<Ctrl><Shift>R";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("Zooming");
+
+    Adw.ShortcutsItem {
+      title: _("Zoom In");
+      accelerator: "<Ctrl>plus";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Zoom Out");
+      accelerator: "<Ctrl>minus";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Reset Zoom");
+      accelerator: "<Ctrl>0";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Pan Left");
+      accelerator: "<Ctrl>Left";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Pan Right");
+      accelerator: "<Ctrl>Right";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Pan Up");
+      accelerator: "<Ctrl>Up";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Pan Down");
+      accelerator: "<Ctrl>Down";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("General");
+
+    Adw.ShortcutsItem {
+      title: _("Toggle Sidebar");
+      accelerator: "F9";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Keyboard Shortcuts");
+      accelerator: "<Ctrl>question";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Preferences");
+      accelerator: "<Ctrl>comma";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Open Source Snippets");
+      accelerator: "<Ctrl>P";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Delete Taken Screenshots");
+      accelerator: "<Ctrl><Shift>D";
+    }
+  }
+}

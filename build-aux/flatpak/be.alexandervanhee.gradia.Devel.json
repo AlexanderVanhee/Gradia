@@ -27,7 +27,6 @@
     "*.a"
   ],
   "modules": [
-    "pypi-dependencies.json",
     {
       "name": "libportal",
       "buildsystem": "meson",

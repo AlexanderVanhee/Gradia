@@ -1,0 +1,143 @@
+
+using Gtk 4.0;
+using Adw 1;
+
+template $GdGradientSelector : Adw.PreferencesGroup {
+  title: _("Gradient Background");
+
+  [header-suffix]
+  Box {
+    $GdGradientStepDialogButton step_dialog_button {
+      tooltip-text: _("Open Step Dialog");
+    }
+    $GdGradientPresetButton preset_button {
+      tooltip-text: _("Gradient Presets");
+    }
+  }
+
+  Adw.ActionRow gradient_preview_row {
+    child: Overlay {
+      child: Box {
+        orientation: vertical;
+        spacing: 12;
+        margin-top: 2;
+        margin-bottom: 12;
+        margin-start: 6;
+        margin-end: 6;
+
+        Box {
+          spacing: 12;
+          halign: center;
+
+          $GdAngleSelector angle_selector {
+            accessibility {
+              label: _("Angle");
+            }
+
+            notify::angle => $on_angle_changed();
+          }
+
+          Box {
+            orientation: vertical;
+            valign: center;
+            spacing: 12;
+
+            Adw.ToggleGroup type_group {
+              active-name: "linear";
+              homogeneous: true;
+              notify::active-name => $on_toggle_changed();
+              styles ["compact-toggles"]
+
+              Adw.Toggle {
+                icon-name: "linear-symbolic";
+                name: "linear";
+                tooltip: _("Linear");
+              }
+
+              Adw.Toggle {
+                icon-name: "radial-symbolic";
+                name: "radial";
+                tooltip: _("Radial");
+              }
+
+              Adw.Toggle {
+                icon-name: "conic-symbolic";
+                name: "conic";
+                tooltip: _("Conic");
+              }
+
+              Adw.Toggle {
+                icon-name: "mesh-symbolic";
+                name: "mesh";
+                tooltip: _("Mesh");
+              }
+            }
+
+            Box angle_box {
+              spacing: 6;
+
+              Entry angle_entry {
+                valign: center;
+                text: "0°";
+                max-length: 4;
+                width-chars: 4;
+                max-width-chars: 4;
+                xalign: 0.5;
+
+                accessibility {
+                  label: _("Angle");
+                }
+
+                styles ["heading", "angle-entry", "view"]
+              }
+
+              Revealer {
+                reveal-child: bind gradient_editor.has-selection;
+                transition-type: crossfade;
+
+                child: Box {
+                  spacing: 6;
+
+                  Label {
+                    label: bind gradient_editor.selected-text;
+                    width-chars: 4;
+                    styles ["heading", "numeric"]
+                  }
+
+                  Revealer {
+                    reveal-child: bind gradient_editor.can-remove;
+                    transition-type: crossfade;
+
+                    child: Button {
+                      valign: center;
+                      tooltip-text: _("Remove Selected Color Step");
+                      icon-name: "user-trash-symbolic";
+                      clicked => $on_remove_clicked();
+                      styles ["destructive-action", "circular"]
+                    };
+                  }
+                };
+              }
+            }
+          }
+        }
+
+        $GdGradientEditor gradient_editor {
+          accessibility {
+            label: _("Gradient Colors");
+          }
+        }
+      };
+
+      [overlay]
+      $GdMeshView mesh_view {
+        visible: false;
+        margin-top: 12;
+        margin-bottom: 12;
+        margin-start: 6;
+        margin-end: 6;
+        tooltip-text: _("Edit Mesh Gradient");
+      }
+    };
+  }
+}

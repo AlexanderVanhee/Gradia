@@ -1,0 +1,1013 @@
+public abstract class Gd.DrawingAction : Object {
+    private static uint next_id;
+
+    public ToolOption options { get; construct set; }
+    public double angle { get; private set; }
+    public uint serial { get; private set; }
+
+    protected uint id = ++next_id;
+    protected uint renders;
+
+    public virtual bool keeps_aspect {
+        get { return false; }
+    }
+
+    public virtual double render_scale {
+        get { return 1; }
+    }
+
+    public abstract Graphene.Rect bounds ();
+    public abstract void paint (Painter painter, double raster_scale);
+    protected abstract void map_points (PointMap map);
+    protected abstract DrawingAction create_copy ();
+    protected abstract void copy_from (DrawingAction other);
+
+    protected virtual bool contains (Graphene.Point p) {
+        return bounds ().contains_point (p);
+    }
+
+    protected void changed () {
+        serial++;
+    }
+
+    protected static bool is_visible (Gdk.RGBA c) {
+        return c.alpha > 0.001f;
+    }
+
+    public void render (Painter painter, Graphene.Point origin, double unit_scale) {
+        var c = pivot ();
+        var s = unit_scale * render_scale;
+        var t = Affine.rotate_scale (c, angle, s);
+        t.tx += origin.x + (float) (unit_scale * c.x) - c.x;
+        t.ty += origin.y + (float) (unit_scale * c.y) - c.y;
+        painter.set_transform (t);
+        paint (painter, s);
+        painter.set_transform (Affine.identity ());
+    }
+
+    public DrawingAction duplicate () {
+        var copy = create_copy ();
+        copy.angle = angle;
+        return copy;
+    }
+
+    public void restore (DrawingAction other) {
+        copy_from (other);
+        options.assign_from (other.options);
+        angle = other.angle;
+        changed ();
+    }
+
+    public Graphene.Point pivot () {
+        return Geometry.center (bounds ());
+    }
+
+    public Graphene.Point to_world (Graphene.Point p) {
+        return Geometry.rotate (p, pivot (), angle);
+    }
+
+    public Graphene.Point to_local (Graphene.Point p) {
+        return Geometry.rotate (p, pivot (), -angle);
+    }
+
+    public Graphene.Point[] corners (float pad = 0) {
+        var r = bounds ().inset_r (-pad, -pad);
+        float x0 = r.get_x (), y0 = r.get_y (), x1 = x0 + r.get_width (), y1 = y0 + r.get_height ();
+        return { to_world ({ x0, y0 }), to_world ({ x1, y0 }), to_world ({ x1, y1 }), to_world ({ x0, y1 }) };
+    }
+
+    public bool hit (Graphene.Point p) {
+        return contains (to_local (p));
+    }
+
+    public void translate (double dx, double dy) {
+        if (dx == 0 && dy == 0)
+            return;
+        map_points ((p) => Graphene.Point () { x = p.x + (float) dx, y = p.y + (float) dy });
+        changed ();
+    }
+
+    public void move_pivot_to (Graphene.Point target) {
+        var p = pivot ();
+        translate (target.x - p.x, target.y - p.y);
+    }
+
+    public void rotate_to (double value) {
+        if (angle == value)
+            return;
+        angle = value;
+        changed ();
+    }
+
+    public virtual void resize (double sx, double sy) {
+        var visual = bounds ();
+        var control = control_rect ();
+        var gx = geometry_factor (visual.get_width (), control.get_width (), sx);
+        var gy = geometry_factor (visual.get_height (), control.get_height (), sy);
+        if (gx == 1 && gy == 1)
+            return;
+        var c = Geometry.center (control);
+        map_points ((p) => Graphene.Point () { x = c.x + (float) ((p.x - c.x) * gx), y = c.y + (float) ((p.y - c.y) * gy) });
+        changed ();
+    }
+
+    private Graphene.Rect control_rect () {
+        float x0 = float.MAX, y0 = float.MAX, x1 = -float.MAX, y1 = -float.MAX;
+        map_points ((p) => {
+            x0 = float.min (x0, p.x);
+            y0 = float.min (y0, p.y);
+            x1 = float.max (x1, p.x);
+            y1 = float.max (y1, p.y);
+            return p;
+        });
+        return Graphene.Rect ().init (x0, y0, x1 - x0, y1 - y0);
+    }
+
+    private static double geometry_factor (float visual, float control, double scale) {
+        if (control < 0.5f)
+            return 1;
+        var target = double.max (visual * scale - (visual - control), 1);
+        return target / control;
+    }
+}
+
+public class Gd.StrokeAction : DrawingAction {
+    private static Gdk.Texture? pepper_texture;
+    private static HashTable<string, Cairo.ImageSurface>? emoji_surfaces;
+
+    private delegate void StampFunc (Graphene.Rect rect, int index);
+
+    public Graphene.Point[] points;
+
+    public StrokeAction (Graphene.Point[] points, ToolOption options) {
+        Object (options: options);
+        this.points = points;
+    }
+
+    protected virtual float stroke_width {
+        get { return options.pen_style.width (options.size); }
+    }
+
+    public override Graphene.Rect bounds () {
+        return Geometry.rect_of_points (points, stroke_width / 2);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        if (points.length < 2)
+            return;
+        var color = options.primary_color;
+        switch (options.pen_style) {
+        case PenStyle.NORMAL:
+            painter.polyline (points, color, options.size);
+            break;
+        case PenStyle.RAINBOW:
+            painter.polyline (points, color, options.size, false, true);
+            break;
+        case PenStyle.NEON:
+            painter.polyline (points, { color.red, color.green, color.blue, color.alpha * 0.35f }, options.size * 3);
+            painter.polyline (points, color, options.size);
+            painter.polyline (points, { 1, 1, 1, color.alpha }, options.size * 0.4f);
+            break;
+        case PenStyle.PEPPER:
+            if (pepper_texture == null) {
+                try {
+                    pepper_texture = ImageIO.load_resource ("/be/alexandervanhee/gradia/images/pepper.png");
+                } catch (Error e) {
+                    warning ("Failed to load pepper stamp: %s", e.message);
+                    break;
+                }
+            }
+            var h = options.size * 4f;
+            stamp (h * pepper_texture.width / pepper_texture.height, h, (rect) => painter.texture (pepper_texture, rect, false));
+            break;
+        default:
+            var emojis = options.pen_style.emojis ();
+            var size = options.size * 4f;
+            stamp (size, size, (rect, i) => {
+                var emoji = emojis[i % emojis.length];
+                painter.surface (emoji_surface (emoji), rect, "emoji:" + emoji);
+            });
+            break;
+        }
+    }
+
+    private void stamp (float w, float h, StampFunc func) {
+        var index = 0;
+        var next = 0f;
+        var walked = 0f;
+        var prev = points[0];
+        foreach (var p in points) {
+            var step = (float) Math.hypot (p.x - prev.x, p.y - prev.y);
+            for (; next <= walked + step; next += w) {
+                var t = step > 0 ? (next - walked) / step : 0f;
+                func (Graphene.Rect ().init (prev.x + (p.x - prev.x) * t - w / 2, prev.y + (p.y - prev.y) * t - h / 2, w, h), index++);
+            }
+            walked += step;
+            prev = p;
+        }
+    }
+
+    private static Cairo.ImageSurface emoji_surface (string emoji) {
+        emoji_surfaces = emoji_surfaces ?? new HashTable<string, Cairo.ImageSurface> (str_hash, str_equal);
+        var surface = emoji_surfaces[emoji];
+        if (surface != null)
+            return surface;
+        const int SIZE = 128;
+        surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, SIZE, SIZE);
+        var cr = new Cairo.Context (surface);
+        var layout = Pango.cairo_create_layout (cr);
+        var desc = new Pango.FontDescription ();
+        desc.set_absolute_size (SIZE * 0.75 * Pango.SCALE);
+        layout.set_font_description (desc);
+        layout.set_text (emoji, -1);
+        Pango.Rectangle ink;
+        layout.get_pixel_extents (out ink, null);
+        cr.move_to (SIZE / 2.0 - ink.x - ink.width / 2.0, SIZE / 2.0 - ink.y - ink.height / 2.0);
+        Pango.cairo_show_layout (cr, layout);
+        surface.flush ();
+        emoji_surfaces[emoji] = surface;
+        return surface;
+    }
+
+    protected override bool contains (Graphene.Point p) {
+        var tolerance = stroke_width / 2 + 4;
+        if (points.length == 1)
+            return Math.hypot (p.x - points[0].x, p.y - points[0].y) <= tolerance;
+        for (var i = 0; i + 1 < points.length; i++)
+            if (Geometry.segment_distance (p, points[i], points[i + 1]) <= tolerance)
+                return true;
+        return false;
+    }
+
+    protected override void map_points (PointMap map) {
+        for (var i = 0; i < points.length; i++)
+            points[i] = map (points[i]);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new StrokeAction (points, options.copy ());
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        points = ((StrokeAction) other).points;
+    }
+}
+
+public class Gd.HighlighterAction : StrokeAction {
+    public HighlighterAction (Graphene.Point[] points, ToolOption options, bool straight = false) {
+        base (straight && points.length >= 2 ? new Graphene.Point[] { points[0], { points[points.length - 1].x, points[0].y } } : points,
+              options);
+    }
+
+    protected override float stroke_width {
+        get { return options.size * 2; }
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        if (points.length < 2)
+            return;
+        painter.begin_highlight ();
+        painter.polyline (points, options.primary_color, options.size * 2, true);
+        painter.end_highlight ();
+    }
+
+    protected override DrawingAction create_copy () {
+        return new HighlighterAction (points, options.copy ());
+    }
+}
+
+public abstract class Gd.SegmentAction : DrawingAction {
+    public Graphene.Point start;
+    public Graphene.Point end;
+
+    protected SegmentAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
+        Object (options: options);
+        this.start = start;
+        this.end = constrain ? axis_aligned (start, end) : end;
+    }
+
+    private static Graphene.Point axis_aligned (Graphene.Point start, Graphene.Point end) {
+        if ((end.x - start.x).abs () > (end.y - start.y).abs ())
+            return { end.x, start.y };
+        return { start.x, end.y };
+    }
+
+    protected float line_width {
+        get { return options.size * 1.75f; }
+    }
+
+    public double length {
+        get { return Math.hypot (end.x - start.x, end.y - start.y); }
+    }
+
+    protected abstract float padding { get; }
+
+    public override Graphene.Rect bounds () {
+        return Geometry.rect_of_points ({ start, end }, padding);
+    }
+
+    protected override bool contains (Graphene.Point p) {
+        return Geometry.segment_distance (p, start, end) < 5 + line_width;
+    }
+
+    protected override void map_points (PointMap map) {
+        start = map (start);
+        end = map (end);
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        var o = (SegmentAction) other;
+        start = o.start;
+        end = o.end;
+    }
+}
+
+public class Gd.ArrowAction : SegmentAction {
+    private const float HEAD_SIZE = 3 * 1.75f;
+
+    public ArrowAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
+        base (start, end, constrain, options);
+    }
+
+    protected override float padding {
+        get { return options.size * HEAD_SIZE * 0.6f; }
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        var distance = length;
+        if (distance < 2)
+            return;
+        var head = options.size * HEAD_SIZE * (distance / 120).clamp (0.3, 1.0);
+        var direction = Math.atan2 (end.y - start.y, end.x - start.x);
+        Graphene.Point left = { (float) (end.x + head * Math.cos (direction + Math.PI - Math.PI / 6)),
+                                (float) (end.y + head * Math.sin (direction + Math.PI - Math.PI / 6)) };
+        Graphene.Point right = { (float) (end.x + head * Math.cos (direction + Math.PI + Math.PI / 6)),
+                                 (float) (end.y + head * Math.sin (direction + Math.PI + Math.PI / 6)) };
+        painter.polyline ({ start, end }, options.primary_color, line_width);
+        painter.polyline ({ left, end, right }, options.primary_color, line_width);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new ArrowAction (start, end, false, options.copy ());
+    }
+}
+
+public class Gd.LineAction : SegmentAction {
+    public LineAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
+        base (start, end, constrain, options);
+    }
+
+    protected override float padding {
+        get { return line_width / 2; }
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        painter.polyline ({ start, end }, options.primary_color, line_width);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new LineAction (start, end, false, options.copy ());
+    }
+}
+
+public abstract class Gd.BoxAction : DrawingAction {
+    public Graphene.Point start;
+    public Graphene.Point end;
+
+    protected BoxAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+        Object (options: options);
+        this.start = start;
+        this.end = square ? squared (start, end) : end;
+    }
+
+    private static Graphene.Point squared (Graphene.Point start, Graphene.Point end) {
+        var size = float.max ((end.x - start.x).abs (), (end.y - start.y).abs ());
+        return { end.x < start.x ? start.x - size : start.x + size, end.y < start.y ? start.y - size : start.y + size };
+    }
+
+    public override Graphene.Rect bounds () {
+        return Geometry.rect_of_points ({ start, end });
+    }
+
+    protected void paint_shape (Painter painter, ShapeKind kind) {
+        var box = bounds ().inset_r (options.size / 2f, options.size / 2f);
+        if (box.get_width () > 0 && box.get_height () > 0)
+            painter.shape (kind, box, options.fill_color, options.primary_color, options.size);
+    }
+
+    protected override void map_points (PointMap map) {
+        start = map (start);
+        end = map (end);
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        var o = (BoxAction) other;
+        start = o.start;
+        end = o.end;
+    }
+}
+
+public class Gd.RectAction : BoxAction {
+    public RectAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+        base (start, end, square, options);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        paint_shape (painter, ShapeKind.RECTANGLE);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new RectAction (start, end, false, options.copy ());
+    }
+}
+
+public class Gd.CircleAction : BoxAction {
+    public CircleAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+        base (start, end, square, options);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        paint_shape (painter, ShapeKind.ELLIPSE);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new CircleAction (start, end, false, options.copy ());
+    }
+}
+
+public class Gd.CensorAction : BoxAction {
+    public double block_scale;
+
+    public double block_size {
+        get { return options.size * block_scale; }
+    }
+
+    public CensorAction (Graphene.Point start, Graphene.Point end, double display_scale, ToolOption options) {
+        base (start, end, false, options);
+        block_scale = 1 / double.max (display_scale, 0.0001);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        painter.pixelate (bounds (), block_size);
+    }
+
+    protected override DrawingAction create_copy () {
+        var copy = new CensorAction (start, end, 1, options.copy ());
+        copy.block_scale = block_scale;
+        return copy;
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        base.copy_from (other);
+        block_scale = ((CensorAction) other).block_scale;
+    }
+}
+
+public class Gd.SpotlightAction : BoxAction {
+    public const float DIM = 0.55f;
+
+    public SpotlightAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+        base (start, end, square, options);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        var box = bounds ();
+        painter.spotlight (box, float.min (12, float.min (box.get_width (), box.get_height ()) / 2), { 0, 0, 0, DIM });
+    }
+
+    protected override DrawingAction create_copy () {
+        return new SpotlightAction (start, end, false, options.copy ());
+    }
+}
+
+public struct Gd.PictureStyle {
+    public float left;
+    public float top;
+    public float right;
+    public float bottom;
+    public Gdk.RGBA matte;
+    public float radius;
+    public float shadow;
+
+    public string key () {
+        return "%g|%g|%g|%g|%s|%g|%g".printf (left, top, right, bottom, matte.to_string (), radius, shadow);
+    }
+}
+
+public class Gd.PictureAction : BoxAction {
+    private const float SHADOW_SIZE = 10;
+    private const float[] SHADOW_LAYERS = { 0.1f, 0.3f, 0.16f, 0.4f, 1.2f, 0.12f, 1.2f, 3.6f, 0.08f };
+
+    public Gdk.Texture? texture;
+    protected ImageAnalysis? analysis;
+
+    public PictureAction (Gdk.Texture? texture, Graphene.Point start, Graphene.Point end, ToolOption options,
+                          ImageAnalysis? analysis = null) {
+        base (start, end, false, options);
+        this.texture = texture;
+        this.analysis = analysis;
+    }
+
+    public override bool keeps_aspect {
+        get { return true; }
+    }
+
+    protected virtual PictureStyle style () {
+        if (analysis == null)
+            analysis = ImageAnalysis.of (texture);
+        var b = analysis.balance;
+        var balanced = options.auto_balance;
+        var w = texture.width + (balanced ? b.left + b.right : 0);
+        var h = texture.height + (balanced ? b.top + b.bottom : 0);
+        return PictureStyle () {
+            left = balanced ? b.left : 0,
+            top = balanced ? b.top : 0,
+            right = balanced ? b.right : 0,
+            bottom = balanced ? b.bottom : 0,
+            matte = balanced ? b.color : Gdk.RGBA () { alpha = 0 },
+            radius = options.corner_radius / 100f * int.min (w, h),
+            shadow = options.shadow_strength.clamp (0, 10) / 5f
+        };
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        if (texture == null)
+            return;
+        var st = style ();
+        var rect = bounds ();
+        var k = rect.get_width () / texture.width;
+        var frame = Graphene.Rect ().init (rect.get_x () - st.left * k, rect.get_y () - st.top * k,
+                                           rect.get_width () + (st.left + st.right) * k,
+                                           rect.get_height () + (st.top + st.bottom) * k);
+        var radius = float.min (st.radius * k, float.min (frame.get_width (), frame.get_height ()) / 2);
+        if (st.shadow > 0) {
+            float box_radius;
+            var box = shadow_box (rect, frame, st.matte, radius, k, out box_radius);
+            for (var i = 0; i < SHADOW_LAYERS.length; i += 3)
+                painter.shadow (box.offset_r (0, SHADOW_LAYERS[i] * SHADOW_SIZE * st.shadow), box_radius,
+                                SHADOW_LAYERS[i + 1] * SHADOW_SIZE * st.shadow / 2, SHADOW_LAYERS[i + 2] * st.shadow);
+        }
+        painter.image (texture, rect, Graphene.Rect ().init (0, 0, 1, 1), frame, st.matte, radius);
+    }
+
+    private Graphene.Rect shadow_box (Graphene.Rect rect, Graphene.Rect frame, Gdk.RGBA matte, float radius, float k,
+                                      out float box_radius) {
+        box_radius = radius;
+        if (matte.alpha > 0 || analysis == null)
+            return frame;
+        var content = analysis.content;
+        var x0 = float.max (frame.get_x (), rect.get_x () + content.get_x () * rect.get_width ());
+        var y0 = float.max (frame.get_y (), rect.get_y () + content.get_y () * rect.get_height ());
+        var x1 = float.min (frame.get_x () + frame.get_width (), rect.get_x () + (content.get_x () + content.get_width ()) * rect.get_width ());
+        var y1 = float.min (frame.get_y () + frame.get_height (), rect.get_y () + (content.get_y () + content.get_height ()) * rect.get_height ());
+        if (x1 - x0 >= frame.get_width () - 0.5f && y1 - y0 >= frame.get_height () - 0.5f)
+            return frame;
+        box_radius = float.max (radius, analysis.content_radius * k);
+        return Graphene.Rect ().init (x0, y0, float.max (0, x1 - x0), float.max (0, y1 - y0));
+    }
+
+    protected override DrawingAction create_copy () {
+        return new PictureAction (texture, start, end, options.copy (), analysis);
+    }
+}
+
+public class Gd.ScreenshotAction : PictureAction {
+    public string key = "";
+    public float width { get; private set; }
+    public float height { get; private set; }
+    public PictureStyle frame_style;
+
+    public ScreenshotAction () {
+        base (null, { 0, 0 }, { 0, 0 }, new ToolOption (DrawingMode.SELECT));
+    }
+
+    public bool transformed {
+        get { return start.x != 0 || start.y != 0 || end.x != width || end.y != height || angle != 0; }
+    }
+
+    public void reset (string key, float width, float height) {
+        this.key = key;
+        this.width = width;
+        this.height = height;
+        start = { 0, 0 };
+        end = { width, height };
+        rotate_to (0);
+        changed ();
+    }
+
+    public void set_image (Gdk.Texture? texture, ImageAnalysis? analysis) {
+        this.texture = texture;
+        this.analysis = analysis;
+    }
+
+    protected override PictureStyle style () {
+        return frame_style;
+    }
+
+    protected override DrawingAction create_copy () {
+        var copy = new ScreenshotAction ();
+        copy.key = key;
+        copy.width = width;
+        copy.height = height;
+        copy.start = start;
+        copy.end = end;
+        copy.set_image (texture, analysis);
+        copy.frame_style = frame_style;
+        return copy;
+    }
+}
+
+public class Gd.TextAction : DrawingAction {
+    private const double MIN_FONT_SIZE = 4;
+    private const double MAX_FONT_SIZE = 2000;
+    private const double PADDING_X = 4;
+    private const double PADDING_Y = 2;
+
+    public Graphene.Point position;
+    public double font_size;
+
+    private string _text;
+    private string layout_key = "";
+    private Pango.Layout? layout;
+    private double ink_x;
+    private double ink_y;
+    private double ink_width;
+    private double ink_height;
+    private Cairo.ImageSurface? rendered;
+    private string rendered_key = "";
+    private string surface_key = "";
+
+    public string text {
+        get { return _text; }
+        set {
+            _text = value;
+            changed ();
+        }
+    }
+
+    public TextAction (Graphene.Point position, string text, ToolOption options, double font_size) {
+        Object (options: options);
+        this.position = position;
+        this.font_size = font_size;
+        _text = text;
+    }
+
+    public override bool keeps_aspect {
+        get { return true; }
+    }
+
+    private double outline () {
+        return is_visible (options.border_color) ? 3.0 : 0.0;
+    }
+
+    private void measure () {
+        var key = "%g|%s|%s".printf (font_size, options.key (), _text);
+        if (key == layout_key)
+            return;
+        layout_key = key;
+        layout = make_layout (new Cairo.Context (new Cairo.ImageSurface (Cairo.Format.ARGB32, 1, 1)));
+        double x0 = double.MAX, y0 = double.MAX, x1 = -double.MAX, y1 = -double.MAX;
+        var iter = layout.get_iter ();
+        do {
+            Pango.Rectangle lr;
+            iter.get_line_extents (null, out lr);
+            x0 = double.min (x0, lr.x / (double) Pango.SCALE);
+            y0 = double.min (y0, lr.y / (double) Pango.SCALE);
+            x1 = double.max (x1, (lr.x + lr.width) / (double) Pango.SCALE);
+            y1 = double.max (y1, (lr.y + lr.height) / (double) Pango.SCALE);
+        } while (iter.next_line ());
+        ink_x = x0;
+        ink_y = y0;
+        ink_width = x1 - x0;
+        ink_height = y1 - y0;
+    }
+
+    public override Graphene.Rect bounds () {
+        measure ();
+        var ox = PADDING_X + outline ();
+        var oy = PADDING_Y + outline ();
+        return Graphene.Rect ().init ((float) (position.x - ink_width / 2 - ox), (float) (position.y - ink_height - oy),
+                                      (float) Math.ceil (ink_width + 2 * ox), (float) Math.ceil (ink_height + 2 * oy));
+    }
+
+    private Graphene.Point text_origin () {
+        var r = bounds ();
+        return { (float) (r.get_x () + PADDING_X + outline () - ink_x), (float) (r.get_y () + PADDING_Y + outline () - ink_y) };
+    }
+
+    private void ensure_rendered (double k) {
+        measure ();
+        var key = "%s|%g".printf (layout_key, k);
+        if (rendered != null && key == rendered_key)
+            return;
+        var rect = bounds ();
+        var ox = PADDING_X + outline () - ink_x;
+        var oy = PADDING_Y + outline () - ink_y;
+        var surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, int.max (1, (int) Math.ceil (rect.get_width () * k)),
+                                              int.max (1, (int) Math.ceil (rect.get_height () * k)));
+        var cr = new Cairo.Context (surface);
+        cr.scale (k, k);
+
+        var drawn = make_layout (cr);
+        var fill = options.fill_color;
+        if (is_visible (fill) && _text != "") {
+            cr.set_source_rgba (fill.red, fill.green, fill.blue, fill.alpha);
+            background_path (cr, drawn, ox, oy);
+            cr.fill ();
+        }
+
+        cr.move_to (ox, oy);
+        if (outline () > 0) {
+            var border = options.border_color;
+            Pango.cairo_layout_path (cr, drawn);
+            cr.set_source_rgba (border.red, border.green, border.blue, border.alpha);
+            cr.set_line_width (outline () * 2);
+            cr.set_line_join (Cairo.LineJoin.ROUND);
+            cr.stroke ();
+            cr.move_to (ox, oy);
+        }
+        var color = options.primary_color;
+        cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
+        Pango.cairo_show_layout (cr, drawn);
+        surface.flush ();
+
+        rendered = surface;
+        rendered_key = key;
+        surface_key = "text:%u:%u".printf (id, ++renders);
+    }
+
+    private void background_path (Cairo.Context cr, Pango.Layout layout, double ox, double oy) {
+        var n = layout.get_line_count ();
+        var x0 = new double[n];
+        var x1 = new double[n];
+        var top = new double[n];
+        var bottom = new double[n];
+        var min_height = double.MAX;
+        var iter = layout.get_iter ();
+        for (var i = 0; i < n; i++) {
+            Pango.Rectangle lr;
+            iter.get_line_extents (null, out lr);
+            double lx = lr.x / (double) Pango.SCALE;
+            double ly = lr.y / (double) Pango.SCALE;
+            double lw = lr.width / (double) Pango.SCALE;
+            double lh = lr.height / (double) Pango.SCALE;
+            if (lw < lh / 3) {
+                lx -= (lh / 3 - lw) / 2;
+                lw = lh / 3;
+            }
+            x0[i] = ox + lx - PADDING_X;
+            x1[i] = ox + lx + lw + PADDING_X;
+            top[i] = oy + ly - (i == 0 ? PADDING_Y : 0);
+            bottom[i] = oy + ly + lh + (i == n - 1 ? PADDING_Y : 0);
+            min_height = double.min (min_height, bottom[i] - top[i]);
+            iter.next_line ();
+        }
+
+        double[] raw = {};
+        for (var i = 0; i < n; i++)
+        {
+            raw += x1[i];
+            raw += top[i];
+            raw += x1[i];
+            raw += bottom[i];
+        }
+        for (var i = n - 1; i >= 0; i--)
+        {
+            raw += x0[i];
+            raw += bottom[i];
+            raw += x0[i];
+            raw += top[i];
+        }
+
+        double[] pts = {};
+        for (var i = 0; i < raw.length; i += 2) {
+            var l = pts.length;
+            if (l >= 2 && (raw[i] - pts[l - 2]).abs () < 0.01 && (raw[i + 1] - pts[l - 1]).abs () < 0.01)
+                continue;
+            pts += raw[i];
+            pts += raw[i + 1];
+        }
+        double[] corners = {};
+        var m = pts.length / 2;
+        for (var k = 0; k < m; k++) {
+            var p = (k + m - 1) % m;
+            var q = (k + 1) % m;
+            var cross = (pts[2 * k] - pts[2 * p]) * (pts[2 * q + 1] - pts[2 * k + 1])
+                        - (pts[2 * k + 1] - pts[2 * p + 1]) * (pts[2 * q] - pts[2 * k]);
+            if (cross.abs () > 0.01)
+            {
+                corners += pts[2 * k];
+                corners += pts[2 * k + 1];
+            }
+        }
+
+        var radius = double.min (6, min_height / 4);
+        var c = corners.length / 2;
+        const double KAPPA = 0.5523;
+        for (var k = 0; k < c; k++) {
+            double vx = corners[2 * k], vy = corners[2 * k + 1];
+            double px = corners[2 * ((k + c - 1) % c)], py = corners[2 * ((k + c - 1) % c) + 1];
+            double nx = corners[2 * ((k + 1) % c)], ny = corners[2 * ((k + 1) % c) + 1];
+            var lp = Math.hypot (px - vx, py - vy);
+            var ln = Math.hypot (nx - vx, ny - vy);
+            var r = double.min (radius, double.min (lp, ln) / 2);
+            var ax = vx + (px - vx) / lp * r;
+            var ay = vy + (py - vy) / lp * r;
+            var bx = vx + (nx - vx) / ln * r;
+            var by = vy + (ny - vy) / ln * r;
+            if (k == 0)
+                cr.move_to (ax, ay);
+            else
+                cr.line_to (ax, ay);
+            cr.curve_to (ax + (vx - ax) * KAPPA, ay + (vy - ay) * KAPPA, bx + (vx - bx) * KAPPA, by + (vy - by) * KAPPA, bx, by);
+        }
+        cr.close_path ();
+    }
+
+    private Pango.Layout make_layout (Cairo.Context cr) {
+        var result = Pango.cairo_create_layout (cr);
+        var font_options = new Cairo.FontOptions ();
+        font_options.set_hint_metrics (Cairo.HintMetrics.OFF);
+        font_options.set_hint_style (Cairo.HintStyle.NONE);
+        Pango.cairo_context_set_font_options (result.get_context (), font_options);
+        result.context_changed ();
+        var desc = new Pango.FontDescription ();
+        desc.set_family (options.font);
+        desc.set_size ((int) (font_size * Pango.SCALE));
+        desc.set_variations ("opsz=%g".printf (font_size));
+        result.set_font_description (desc);
+        result.set_alignment (Pango.Alignment.CENTER);
+        result.set_text (_text, -1);
+        return result;
+    }
+
+    public void caret (int index, out Graphene.Point top, out Graphene.Point bottom) {
+        var origin = text_origin ();
+        var pos = layout.index_to_pos (index.clamp (0, _text.length));
+        var x = origin.x + pos.x / (float) Pango.SCALE;
+        var y = origin.y + pos.y / (float) Pango.SCALE;
+        top = to_world ({ x, y });
+        bottom = to_world ({ x, y + pos.height / (float) Pango.SCALE });
+    }
+
+    public int index_at (Graphene.Point p) {
+        var origin = text_origin ();
+        var local = to_local (p);
+        int index, trailing;
+        layout.xy_to_index ((int) ((local.x - origin.x) * Pango.SCALE), (int) ((local.y - origin.y) * Pango.SCALE),
+                            out index, out trailing);
+        for (var i = 0; i < trailing && index < _text.length; i++) {
+            unichar c;
+            _text.get_next_char (ref index, out c);
+        }
+        return index;
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        if (_text == "")
+            return;
+        ensure_rendered (double.max (1, raster_scale));
+        painter.surface (rendered, bounds (), surface_key);
+    }
+
+    public override void resize (double sx, double sy) {
+        var size = (font_size * Math.sqrt (sx * sy)).clamp (MIN_FONT_SIZE, MAX_FONT_SIZE);
+        if (size == font_size)
+            return;
+        font_size = size;
+        changed ();
+    }
+
+    protected override void map_points (PointMap map) {
+        position = map (position);
+    }
+
+    protected override DrawingAction create_copy () {
+        return new TextAction (position, _text, options.copy (), font_size);
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        var o = (TextAction) other;
+        position = o.position;
+        font_size = o.font_size;
+        _text = o._text;
+    }
+}
+
+public class Gd.NumberStampAction : DrawingAction {
+    private const double MIN_SCALE = 0.2;
+    private const double MAX_SCALE = 20;
+
+    public Graphene.Point position;
+    public double scale = 1;
+    public int64 creation_time;
+
+    private int _number;
+    private Cairo.ImageSurface? digits;
+    private string digits_key = "";
+    private string surface_key = "";
+
+    public int number {
+        get { return _number; }
+        set {
+            if (_number == value)
+                return;
+            _number = value;
+            changed ();
+        }
+    }
+
+    public NumberStampAction (Graphene.Point position, int number, ToolOption options) {
+        Object (options: options);
+        this.position = position;
+        _number = number;
+        creation_time = get_monotonic_time ();
+    }
+
+    public override bool keeps_aspect {
+        get { return true; }
+    }
+
+    public override double render_scale {
+        get { return scale; }
+    }
+
+    private double radius {
+        get { return options.size * 2 * scale; }
+    }
+
+    public override Graphene.Rect bounds () {
+        var outline = Colors.has_visible_color (options.border_color) ? 2 : 0;
+        var r = (float) (radius + (outline + 1) * scale);
+        return Graphene.Rect ().init (position.x - r, position.y - r, 2 * r, 2 * r);
+    }
+
+    public override void paint (Painter painter, double raster_scale) {
+        var r = options.size * 2f;
+        var circle = Graphene.Rect ().init (position.x - r, position.y - r, 2 * r, 2 * r);
+        var ring = is_visible (options.border_color) && is_visible (options.fill_color);
+        painter.shape (ShapeKind.ELLIPSE, circle, options.fill_color, options.border_color, ring ? 2 : 0);
+
+        var size = (int) Math.ceil (2 * r);
+        var k = double.max (1, raster_scale);
+        var key = "%d|%s|%g".printf (_number, options.key (), k);
+        if (digits == null || digits_key != key) {
+            digits = new Cairo.ImageSurface (Cairo.Format.ARGB32, (int) Math.ceil (size * k), (int) Math.ceil (size * k));
+            var cr = new Cairo.Context (digits);
+            cr.scale (k, k);
+            var layout = Pango.cairo_create_layout (cr);
+            var desc = Pango.FontDescription.from_string ("Adwaita Sans Bold");
+            desc.set_absolute_size (r * 1.2 * Pango.SCALE);
+            layout.set_font_description (desc);
+            layout.set_text (_number.to_string (), -1);
+            Pango.Rectangle ink;
+            layout.get_pixel_extents (out ink, null);
+            cr.move_to (r - ink.x - ink.width / 2.0, r - ink.y - ink.height / 2.0);
+            Pango.cairo_layout_path (cr, layout);
+            var border = options.border_color;
+            if (is_visible (border)) {
+                cr.set_source_rgba (border.red, border.green, border.blue, border.alpha);
+                cr.set_line_width (4);
+                cr.stroke_preserve ();
+            }
+            var color = options.primary_color;
+            cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
+            cr.fill ();
+            digits.flush ();
+            digits_key = key;
+            surface_key = "number:%u:%u".printf (id, ++renders);
+        }
+        painter.surface (digits, Graphene.Rect ().init (position.x - r, position.y - r, size, size), surface_key);
+    }
+
+    protected override bool contains (Graphene.Point p) {
+        return Math.hypot (p.x - position.x, p.y - position.y) <= radius + 5;
+    }
+
+    public override void resize (double sx, double sy) {
+        var value = (scale * Math.sqrt (sx * sy)).clamp (MIN_SCALE, MAX_SCALE);
+        if (value == scale)
+            return;
+        scale = value;
+        changed ();
+    }
+
+    protected override void map_points (PointMap map) {
+        position = map (position);
+    }
+
+    protected override DrawingAction create_copy () {
+        var copy = new NumberStampAction (position, _number, options.copy ());
+        copy.scale = scale;
+        copy.creation_time = creation_time;
+        return copy;
+    }
+
+    protected override void copy_from (DrawingAction other) {
+        var o = (NumberStampAction) other;
+        position = o.position;
+        _number = o._number;
+        scale = o.scale;
+        creation_time = o.creation_time;
+    }
+}

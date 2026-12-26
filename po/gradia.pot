@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-28 15:35+0200\n"
+"POT-Creation-Date: 2026-12-25 21:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,19 +26,19 @@ msgstr ""
 msgid "Make your images ready for the world"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:10
+#: data/be.alexandervanhee.gradia.desktop.in.in:11
 msgid "Image;Gradient;Background;Screenshot;Edit;"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:15
+#: data/be.alexandervanhee.gradia.desktop.in.in:17
 msgid "New Window"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:20
+#: data/be.alexandervanhee.gradia.desktop.in.in:22
 msgid "Take Screenshot"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:25
+#: data/be.alexandervanhee.gradia.desktop.in.in:27
 msgid "Take Fullscreen Screenshot"
 msgstr ""
 
@@ -80,1100 +80,1190 @@ msgstr ""
 msgid "Alexander Vanhee"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:266
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:270
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
 msgid "Edited screenshot"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:274
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
 msgid "Startup view"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:278
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
 msgid "UI element showcase"
 msgstr ""
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:282
-#: data/ui/image_generator_window.blp:5 data/ui/image_sidebar.blp:224
-#: data/ui/welcome_page.blp:79
-#: gradia/ui/image_creation/source_image_generator.py:397
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
+#: src/image_generator_window.blp:5 src/source-image-generator.vala:78
+#: src/welcome_page.blp:44
 msgid "Source Snippets"
 msgstr ""
 
-#: data/ui/background_selector.blp:15
-msgid "None"
+#: src/app-constants.vala:26
+msgid "Red Flame"
 msgstr ""
 
-#: data/ui/background_selector.blp:20
-msgid "Solid"
+#: src/app-constants.vala:27
+msgid "Sunset Orange"
 msgstr ""
 
-#: data/ui/background_selector.blp:25
-msgid "Gradient"
+#: src/app-constants.vala:28
+msgid "Golden Hour"
 msgstr ""
 
-#: data/ui/background_selector.blp:30
-msgid "Image"
+#: src/app-constants.vala:29
+msgid "Mint Fresh"
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:5
+#: src/app-constants.vala:30
+msgid "Ocean Breeze"
+msgstr ""
+
+#: src/app-constants.vala:31
+msgid "Purple Dream"
+msgstr ""
+
+#: src/app-constants.vala:32
+msgid "Meadow"
+msgstr ""
+
+#: src/app-constants.vala:33
+msgid "Peach Sorbet"
+msgstr ""
+
+#: src/app-constants.vala:34
+msgid "Lagoon"
+msgstr ""
+
+#: src/app-constants.vala:35
+msgid "Berry"
+msgstr ""
+
+#: src/app-constants.vala:36
+msgid "Candy"
+msgstr ""
+
+#: src/app-constants.vala:37
+msgid "Ember"
+msgstr ""
+
+#: src/app-constants.vala:43
+msgid "PNG Image (*.png)"
+msgstr ""
+
+#: src/app-constants.vala:44
+msgid "JPEG Image (*.jpg)"
+msgstr ""
+
+#: src/app-constants.vala:45
+msgid "WebP Image (*.webp)"
+msgstr ""
+
+#: src/application.vala:16
+msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/aspect-ratio-button.vala:6
+msgid "Aspect Ratio"
+msgstr ""
+
+#: src/aspect-ratio-button.vala:18
+msgid "Free"
+msgstr ""
+
+#: src/aspect-ratio-button.vala:19
+msgid "Square"
+msgstr ""
+
+#: src/background-aspect-ratio-selector.vala:30
+msgid "_Aspect Ratio"
+msgstr ""
+
+#: src/background-aspect-ratio-selector.vala:94
+msgid "Custom Resolution"
+msgstr ""
+
+#: src/background-aspect-ratio-selector.vala:99
+msgid "Width"
+msgstr ""
+
+#: src/background-aspect-ratio-selector.vala:101
+msgid "Height"
+msgstr ""
+
+#: src/background-aspect-ratio-selector.vala:104
+msgid "Set"
+msgstr ""
+
+#: src/confirm_close_dialog.blp:5
 msgid "Close Gradia?"
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:6
+#: src/confirm_close_dialog.blp:6
 msgid "Are you sure you want to exit? All unsaved changes will be lost."
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:11
-#: gradia/ui/dialog/delete_screenshots_dialog.py:54
-#: gradia/ui/image_exporters.py:149 gradia/ui/window.py:479
+#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:435
 msgid "Cancel"
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:12 data/ui/ocr_dialog.blp:83
+#: src/confirm_close_dialog.blp:12 src/ocr_dialog.blp:94
 msgid "Copy"
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:13
+#: src/confirm_close_dialog.blp:13
 msgid "Close"
 msgstr ""
 
-#: data/ui/confirm_close_dialog.blp:20
+#: src/confirm_close_dialog.blp:20
 msgid "Don't Ask Again"
 msgstr ""
 
-#: data/ui/drawing_tools_group.blp:7
-msgid "Annotation Tools"
-msgstr ""
-
-#: data/ui/drawing_tools_group.blp:60 data/ui/drawing_tools_group.blp:75
-msgid "Fill"
-msgstr ""
-
-#: data/ui/drawing_tools_group.blp:82
-msgid "Border"
-msgstr ""
-
-#: data/ui/drawing_tools_group.blp:98
-msgid "Fill Color Picker"
-msgstr ""
-
-#: data/ui/drawing_tools_group.blp:105
-msgid "Outline Color Picker"
-msgstr ""
-
-#: data/ui/gradient_step_dialog.blp:7
-msgid "Edit Gradient Steps"
-msgstr ""
-
-#: data/ui/gradient_step_dialog.blp:35
-msgid "Gradient Steps"
-msgstr ""
-
-#: data/ui/gradient_step_dialog.blp:36
-msgid "You can add up to five steps"
-msgstr ""
-
-#: data/ui/gradient_step_dialog.blp:39
-msgid "Add Step"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:29
-msgid "Language"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:39
-msgid "Style"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:54
-msgid "Default"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:69
-msgid "Window Frame"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:74
-msgid "Add a window frame around the code"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:81
-msgid "Line Numbers"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:86
-msgid "Add a number before each new line of code"
-msgstr ""
-
-#: data/ui/image_generator_window.blp:113
-msgid "Export"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:17 data/ui/welcome_page.blp:60
-msgid "Open Image…"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:24 data/ui/welcome_page.blp:49
-msgid "Take a Screenshot…"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:31 data/ui/welcome_page.blp:24
-msgid "Main Menu"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:52
-msgid "Image Options"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:55
-msgid "Padding"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:67
-msgid "Corner Radius"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:83
-msgid "Shadow"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:103
-msgid "Auto Balance"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:108
-msgid "Rotation"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:117
-msgid "Rotate Anticlockwise"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:125
-msgid "Rotate Clockwise"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:136
-msgid "Current File"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:139
-msgid "Name"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:140 data/ui/image_sidebar.blp:146
-#: data/ui/image_sidebar.blp:165
-msgid "N/A"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:145
-msgid "Location"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:156
-msgid "Open Folder"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:164
-msgid "Modified image size"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:183
-msgid "Save As…"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:194
-msgid "Copy to Clipboard"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:204 gradia/ui/ui_parts.py:103
-msgid "Share Image"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:228
-msgid "Delete Taken Screenshot(s)"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:235 data/ui/preferences_window.blp:6
-#: data/ui/welcome_page.blp:85 gradia/ui/ui_parts.py:131
-msgid "Preferences"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:239 data/ui/welcome_page.blp:89
-#: gradia/ui/ui_parts.py:130
-msgid "Keyboard Shortcuts"
-msgstr ""
-
-#: data/ui/image_sidebar.blp:243 data/ui/welcome_page.blp:93
-msgid "About Gradia"
-msgstr ""
-
-#: data/ui/image_stack.blp:8 data/ui/welcome_page.blp:15
-msgid "Drop Image Here"
-msgstr ""
-
-#: data/ui/image_stack.blp:79
-msgid "Open Sidebar"
-msgstr ""
-
-#: data/ui/image_stack.blp:92
-msgid "Crop…"
-msgstr ""
-
-#: data/ui/image_stack.blp:105 data/ui/ocr_dialog.blp:5
-#: data/ui/ocr_dialog.blp:15 data/ui/preferences_window.blp:91
-msgid "Text Extraction"
-msgstr ""
-
-#: data/ui/image_stack.blp:118 gradia/ui/ui_parts.py:108
-msgid "Erase Selected"
-msgstr ""
-
-#: data/ui/image_stack.blp:136
-msgid "Reset Crop Selection"
-msgstr ""
-
-#: data/ui/image_stack.blp:165
-msgid "Confirm"
-msgstr ""
-
-#: data/ui/image_stack.blp:166
-msgid "Confirm Crop Selection"
-msgstr ""
-
-#: data/ui/image_stack.blp:205 gradia/ui/ui_parts.py:127
-msgid "Reset Zoom"
-msgstr ""
-
-#: data/ui/image_stack.blp:229 gradia/ui/ui_parts.py:126
-msgid "Zoom Out"
-msgstr ""
-
-#: data/ui/image_stack.blp:239 gradia/ui/ui_parts.py:125
-msgid "Zoom In"
-msgstr ""
-
-#: data/ui/image_stack.blp:255 gradia/ui/ui_parts.py:106
-msgid "Undo"
-msgstr ""
-
-#: data/ui/image_stack.blp:265 gradia/ui/ui_parts.py:107
-msgid "Redo"
-msgstr ""
-
-#: data/ui/image_stack.blp:275
-msgid "Clear All"
-msgstr ""
-
-#: data/ui/ocr_dialog.blp:16
-msgid "Crop image to adjust OCR area"
-msgstr ""
-
-#: data/ui/ocr_dialog.blp:22
-msgid "Select Language"
-msgstr ""
-
-#: data/ui/ocr_dialog.blp:52
-msgid "No Text Found"
-msgstr ""
-
-#: data/ui/ocr_dialog.blp:53
-msgid "Please make a new selection"
-msgstr ""
-
-#: data/ui/preferences/custom_provider_page.blp:6
-#: gradia/ui/preferences/provider_selection_window.py:132
-#: gradia/ui/provider_selection_window.py:133
+#: src/custom_provider_page.blp:6
 msgid "Custom Provider"
 msgstr ""
 
-#: data/ui/preferences/custom_provider_page.blp:13
-#: gradia/ui/image_exporters.py:148
+#: src/custom_provider_page.blp:13
 msgid "Save"
 msgstr ""
 
-#: data/ui/preferences/custom_provider_page.blp:36
-#: data/ui/preferences/provider_detail_page.blp:105
+#: src/custom_provider_page.blp:36 src/provider_detail_page.blp:105
 msgid "Upload Command"
 msgstr ""
 
-#: data/ui/preferences/custom_provider_page.blp:37
+#: src/custom_provider_page.blp:37
 msgid ""
 "Enter a custom command to upload files. Use $1 as a placeholder for the file "
 "path."
 msgstr ""
 
-#: data/ui/preferences/ocr_model_page.blp:5
-#: data/ui/preferences/ocr_model_page.blp:28 data/ui/preferences_window.blp:93
+#: src/dialogs.vala:20
+msgid "Make your images ready for all"
+msgstr ""
+
+#: src/dialogs.vala:30
+msgid "translator-credits"
+msgstr ""
+
+#: src/dialogs.vala:34
+msgid "Code and Design Borrowed from"
+msgstr ""
+
+#: src/dialogs.vala:41
+msgid "Image Sources"
+msgstr ""
+
+#: src/dialogs.vala:51
+msgid "No screenshots to delete"
+msgstr ""
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshot?"
+msgstr ""
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshots?"
+msgstr ""
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following file?"
+msgstr ""
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following files?"
+msgstr ""
+
+#: src/dialogs.vala:73
+msgid "Trash"
+msgstr ""
+
+#: src/dialogs.vala:78
+msgid "Screenshot moved to trash"
+msgstr ""
+
+#: src/dialogs.vala:78
+msgid "Screenshots moved to trash"
+msgstr ""
+
+#: src/drawing_tools_group.blp:7
+msgid "Annotation Tools"
+msgstr ""
+
+#: src/drawing_tools_group.blp:67 src/drawing_tools_group.blp:84
+msgid "Fill"
+msgstr ""
+
+#: src/drawing_tools_group.blp:91
+msgid "Border"
+msgstr ""
+
+#: src/drawing_tools_group.blp:109
+msgid "Fill Color Picker"
+msgstr ""
+
+#: src/drawing_tools_group.blp:116
+msgid "Outline Color Picker"
+msgstr ""
+
+#: src/gradia-daemon.c:77
+msgid "Take an Interactive Screenshot"
+msgstr ""
+
+#: src/gradia-daemon.c:79
+msgid "Take a Full Screen Screenshot"
+msgstr ""
+
+#: src/gradient-editor.vala:259
+#, c-format
+msgid "Color %d of %d"
+msgstr ""
+
+#: src/gradient_selector.blp:6
+msgid "Gradient Background"
+msgstr ""
+
+#: src/gradient_selector.blp:11
+msgid "Open Step Dialog"
+msgstr ""
+
+#: src/gradient_selector.blp:14
+msgid "Gradient Presets"
+msgstr ""
+
+#: src/gradient_selector.blp:34 src/gradient_selector.blp:88
+msgid "Angle"
+msgstr ""
+
+#: src/gradient_selector.blp:54
+msgid "Linear"
+msgstr ""
+
+#: src/gradient_selector.blp:60
+msgid "Radial"
+msgstr ""
+
+#: src/gradient_selector.blp:66
+msgid "Conic"
+msgstr ""
+
+#: src/gradient_selector.blp:72
+msgid "Mesh"
+msgstr ""
+
+#: src/gradient_selector.blp:113
+msgid "Remove Selected Color Step"
+msgstr ""
+
+#: src/gradient_selector.blp:127
+msgid "Gradient Colors"
+msgstr ""
+
+#: src/gradient_selector.blp:139 src/selectors.vala:122
+msgid "Edit Mesh Gradient"
+msgstr ""
+
+#: src/gradient_step_dialog.blp:8
+msgid "Edit Gradient Steps"
+msgstr ""
+
+#: src/gradient_step_dialog.blp:49
+msgid "Gradient Steps"
+msgstr ""
+
+#: src/gradient_step_dialog.blp:50
+msgid "You can add up to five steps"
+msgstr ""
+
+#: src/gradient_step_dialog.blp:54
+msgid "Add Step"
+msgstr ""
+
+#: src/image-exporters.vala:53
+msgid "Edit"
+msgstr ""
+
+#: src/image-exporters.vala:123
+msgid "Save Image As"
+msgstr ""
+
+#: src/image-exporters.vala:134
+msgid "Unsupported image file extension"
+msgstr ""
+
+#: src/image-exporters.vala:141
+msgid "Image Saved"
+msgstr ""
+
+#: src/image-exporters.vala:141 src/image_sidebar.blp:223
+msgid "Open Folder"
+msgstr ""
+
+#: src/image-exporters.vala:145
+msgid "Export Failed"
+msgstr ""
+
+#: src/image-exporters.vala:155 src/image-exporters.vala:240
+msgid "Image Copied"
+msgstr ""
+
+#: src/image-exporters.vala:158
+msgid "Failed to copy image to clipboard"
+msgstr ""
+
+#: src/image-exporters.vala:178
+msgid "Uploading…"
+msgstr ""
+
+#: src/image-exporters.vala:194
+msgid "Custom command failed: "
+msgstr ""
+
+#: src/image-exporters.vala:198
+msgid "Warning: "
+msgstr ""
+
+#: src/image-exporters.vala:201
+msgid "No output from command"
+msgstr ""
+
+#: src/image-exporters.vala:208
+msgid "Link generated successfully"
+msgstr ""
+
+#: src/image-exporters.vala:208
+msgid "Open Link"
+msgstr ""
+
+#: src/image-exporters.vala:212
+msgid "Result copied to clipboard"
+msgstr ""
+
+#: src/image-exporters.vala:215
+msgid "Failed to run custom export command"
+msgstr ""
+
+#: src/image-exporters.vala:240
+msgid "You can now paste it from the clipboard."
+msgstr ""
+
+#: src/image-exporters.vala:245
+msgid "Close Operation Failed"
+msgstr ""
+
+#: src/image-exporters.vala:245
+msgid "Failed to export image"
+msgstr ""
+
+#: src/image_generator_window.blp:35
+msgid "Language"
+msgstr ""
+
+#: src/image_generator_window.blp:50
+msgid "Style"
+msgstr ""
+
+#: src/image_generator_window.blp:72
+msgid "Default"
+msgstr ""
+
+#: src/image_generator_window.blp:93
+msgid "Window Frame"
+msgstr ""
+
+#: src/image_generator_window.blp:99
+msgid "Add a window frame around the code"
+msgstr ""
+
+#: src/image_generator_window.blp:108
+msgid "Line Numbers"
+msgstr ""
+
+#: src/image_generator_window.blp:114
+msgid "Add a number before each new line of code"
+msgstr ""
+
+#: src/image_generator_window.blp:145
+msgid "Export"
+msgstr ""
+
+#: src/image-loaders.vala:36
+#, c-format
+msgid "Failed to load image: %s"
+msgstr ""
+
+#: src/image-loaders.vala:54 src/image-loaders.vala:62
+#: src/image-loaders.vala:77
+msgid "Not a supported image format"
+msgstr ""
+
+#: src/image-loaders.vala:94
+msgid "URL is not a supported image format"
+msgstr ""
+
+#: src/image-loaders.vala:101
+msgid "Failed to load image from URL."
+msgstr ""
+
+#: src/image-loaders.vala:106
+msgid "Image Files"
+msgstr ""
+
+#: src/image-loaders.vala:116 src/image_sidebar.blp:60
+msgid "Add Image"
+msgstr ""
+
+#: src/image-loaders.vala:121
+msgid "Failed to add image"
+msgstr ""
+
+#: src/image-loaders.vala:127 src/image_sidebar.blp:17
+#: src/shortcuts-dialog.blp:9
+msgid "Open Image"
+msgstr ""
+
+#: src/image-loaders.vala:166
+msgid "Dropped Image From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/image-loaders.vala:183
+msgid "Pasted Image From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/image-loaders.vala:215
+msgid "Screenshot cancelled"
+msgstr ""
+
+#: src/image-loaders.vala:221
+msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/image-loaders.vala:230 src/image-loaders.vala:241
+msgid "Screenshot captured!"
+msgstr ""
+
+#: src/image-loaders.vala:233
+msgid "Failed to process screenshot"
+msgstr ""
+
+#: src/image-loaders.vala:250
+msgid "Source snippet Generated!"
+msgstr ""
+
+#: src/image_selector.blp:5
+msgid "Image Background"
+msgstr ""
+
+#: src/image_selector.blp:9
+msgid "Image Presets"
+msgstr ""
+
+#: src/image_selector.blp:13
+msgid "Select Image"
+msgstr ""
+
+#: src/image_selector.blp:42
+msgid "Select an Image"
+msgstr ""
+
+#: src/image_selector.blp:47
+msgid "Supported Image Formats"
+msgstr ""
+
+#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
+msgid "Take a Screenshot"
+msgstr ""
+
+#: src/image_sidebar.blp:31 src/welcome_page.blp:36
+msgid "Main Menu"
+msgstr ""
+
+#: src/image_sidebar.blp:54
+msgid "Image Options"
+msgstr ""
+
+#: src/image_sidebar.blp:69
+msgid "_Corner Radius"
+msgstr ""
+
+#: src/image_sidebar.blp:107
+msgid "_Shadow"
+msgstr ""
+
+#: src/image_sidebar.blp:142
+msgid "_Auto Balance"
+msgstr ""
+
+#: src/image_sidebar.blp:149
+msgid "Canvas Options"
+msgstr ""
+
+#: src/image_sidebar.blp:152
+msgid "_Padding"
+msgstr ""
+
+#: src/image_sidebar.blp:196
+msgid "Current File"
+msgstr ""
+
+#: src/image_sidebar.blp:199
+msgid "Name"
+msgstr ""
+
+#: src/image_sidebar.blp:200 src/image_sidebar.blp:210
+#: src/image_sidebar.blp:233
+msgid "N/A"
+msgstr ""
+
+#: src/image_sidebar.blp:208
+msgid "_Location"
+msgstr ""
+
+#: src/image_sidebar.blp:232
+msgid "Modified image size"
+msgstr ""
+
+#: src/image_sidebar.blp:253
+msgid "Save File"
+msgstr ""
+
+#: src/image_sidebar.blp:264
+msgid "Copy to Clipboard"
+msgstr ""
+
+#: src/image_sidebar.blp:274 src/shortcuts-dialog.blp:34
+msgid "Share Image"
+msgstr ""
+
+#: src/image_sidebar.blp:317
+msgid "_Source Snippets"
+msgstr ""
+
+#: src/image_sidebar.blp:322
+msgid "_Delete Taken Screenshot(s)"
+msgstr ""
+
+#: src/image_sidebar.blp:329 src/welcome_page.blp:102
+msgid "_Preferences"
+msgstr ""
+
+#: src/image_sidebar.blp:334 src/welcome_page.blp:107
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/image_sidebar.blp:339
+msgid "D_onate to Gradia"
+msgstr ""
+
+#: src/image_sidebar.blp:344 src/welcome_page.blp:117
+msgid "_About Gradia"
+msgstr ""
+
+#: src/image_stack.blp:8 src/welcome_page.blp:26
+msgid "Drop Image Here"
+msgstr ""
+
+#: src/image_stack.blp:28
+msgid "Back"
+msgstr ""
+
+#: src/image_stack.blp:96
+msgid "Open Sidebar"
+msgstr ""
+
+#: src/image_stack.blp:112
+msgid "Crop Image"
+msgstr ""
+
+#: src/image_stack.blp:128 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
+#: src/preferences_window.blp:119
+msgid "Text Extraction"
+msgstr ""
+
+#: src/image_stack.blp:144 src/shortcuts-dialog.blp:53
+msgid "Erase Selected"
+msgstr ""
+
+#: src/image_stack.blp:162
+msgid "Disable Crop"
+msgstr ""
+
+#: src/image_stack.blp:191
+msgid "Confirm"
+msgstr ""
+
+#: src/image_stack.blp:192
+msgid "Confirm Crop Selection"
+msgstr ""
+
+#: src/image_stack.blp:233 src/shortcuts-dialog.blp:136
+msgid "Reset Zoom"
+msgstr ""
+
+#: src/image_stack.blp:257 src/shortcuts-dialog.blp:131
+msgid "Zoom Out"
+msgstr ""
+
+#: src/image_stack.blp:267 src/shortcuts-dialog.blp:126
+msgid "Zoom In"
+msgstr ""
+
+#: src/image_stack.blp:283 src/shortcuts-dialog.blp:43
+msgid "Undo"
+msgstr ""
+
+#: src/image_stack.blp:293 src/shortcuts-dialog.blp:48
+msgid "Redo"
+msgstr ""
+
+#: src/image_stack.blp:303
+msgid "Clear All"
+msgstr ""
+
+#: src/loaded-image.vala:205
+msgid "Clipboard Image"
+msgstr ""
+
+#: src/loaded-image.vala:208 src/loaded-image.vala:228
+msgid "Screenshot"
+msgstr ""
+
+#: src/loaded-image.vala:210
+msgid "Generated Image"
+msgstr ""
+
+#: src/loaded-image.vala:225
+msgid "From clipboard"
+msgstr ""
+
+#: src/loaded-image.vala:230
+msgid "Source"
+msgstr ""
+
+#: src/mesh-gradient-dialog.vala:264
+msgid "Mesh Gradient"
+msgstr ""
+
+#: src/mesh-gradient-dialog.vala:289
+msgid "Remove Point"
+msgstr ""
+
+#: src/mesh-gradient-dialog.vala:295
+msgid "Point Color"
+msgstr ""
+
+#: src/mesh-gradient-dialog.vala:306
+msgid "Grain"
+msgstr ""
+
+#: src/mesh-gradient-dialog.vala:310
+msgid ""
+"Click to add a point, drag to move it and press Delete to remove it. Up to "
+"eight points."
+msgstr ""
+
+#: src/ocr_dialog.blp:16
+msgid "Crop image to adjust OCR area"
+msgstr ""
+
+#: src/ocr_dialog.blp:22
+msgid "Select Language"
+msgstr ""
+
+#: src/ocr_dialog.blp:57
+msgid "No Text Found"
+msgstr ""
+
+#: src/ocr_dialog.blp:58
+msgid "Please make a new selection"
+msgstr ""
+
+#: src/ocr-dialog.vala:48
+msgid "Delete Model"
+msgstr ""
+
+#: src/ocr-dialog.vala:63
+msgid "Download Model"
+msgstr ""
+
+#: src/ocr-dialog.vala:78
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr ""
+
+#: src/ocr-dialog.vala:83
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr ""
+
+#: src/ocr-dialog.vala:122
+msgid "OCR Language Models"
+msgstr ""
+
+#: src/ocr-dialog.vala:221
+msgid "Copied!"
+msgstr ""
+
+#: src/ocr_model_page.blp:5
 msgid "Language Models"
 msgstr ""
 
-#: data/ui/preferences/ocr_model_page.blp:29
-msgid "Using the correct language model can improve OCR accuracy."
+#: src/ocr_model_page.blp:21
+msgid "Search languages…"
 msgstr ""
 
-#: data/ui/preferences/provider_detail_page.blp:56
-#: gradia/overlay/drawing_actions.py:54 gradia/ui/ui_parts.py:109
+#: src/ocr_model_page.blp:50
+msgid ""
+"A Language Model is required to use the OCR feature.\n"
+"Using the correct language model improves OCR accuracy."
+msgstr ""
+
+#: src/ocr_model_page.blp:68
+msgid "No Results Found"
+msgstr ""
+
+#: src/ocr_model_page.blp:69
+msgid "Try a different search term"
+msgstr ""
+
+#: src/preferences_window.blp:7 src/shortcuts-dialog.blp:175
+msgid "Preferences"
+msgstr ""
+
+#: src/preferences_window.blp:11 src/shortcuts-dialog.blp:162
+msgid "General"
+msgstr ""
+
+#: src/preferences_window.blp:14
+msgid "Screenshots"
+msgstr ""
+
+#: src/preferences_window.blp:17
+msgid "_Global Screenshot Shortcut"
+msgstr ""
+
+#: src/preferences_window.blp:18
+msgid "You can change shortcuts in Settings"
+msgstr ""
+
+#: src/preferences_window.blp:23
+msgid "_Recent Directory"
+msgstr ""
+
+#: src/preferences_window.blp:25
+msgid "Used for home screen"
+msgstr ""
+
+#: src/preferences_window.blp:49
+msgid "_Save Format"
+msgstr ""
+
+#: src/preferences_window.blp:51
+msgid "Default format for saved screenshots"
+msgstr ""
+
+#: src/preferences_window.blp:56
+msgid "Closing"
+msgstr ""
+
+#: src/preferences_window.blp:59
+msgid "_When Exiting"
+msgstr ""
+
+#: src/preferences_window.blp:64
+msgid "_Overwrite Last Screenshot on Close"
+msgstr ""
+
+#: src/preferences_window.blp:66
+msgid "Replace it with the annotated version"
+msgstr ""
+
+#: src/preferences_window.blp:67
+msgid "Replace last screenshot file with annotated version on close"
+msgstr ""
+
+#: src/preferences_window.blp:72
+msgid "_Trash Screenshots on Close"
+msgstr ""
+
+#: src/preferences_window.blp:74
+msgid "Automatically move screenshots taken from within the app to trash"
+msgstr ""
+
+#: src/preferences_window.blp:75
+msgid "Trash screenshots on app close"
+msgstr ""
+
+#: src/preferences_window.blp:81
+msgid "Image Upload Providers"
+msgstr ""
+
+#: src/preferences_window.blp:82
+msgid "Connect to your favorite upload providers, or create a link yourself"
+msgstr ""
+
+#: src/preferences_window.blp:85
+msgid "_Provider"
+msgstr ""
+
+#: src/preferences_window.blp:96 src/preferences-window.vala:50
+msgid "None Selected"
+msgstr ""
+
+#: src/preferences_window.blp:110
+msgid "_Confirm on Upload"
+msgstr ""
+
+#: src/preferences_window.blp:112 src/preferences_window.blp:113
+msgid "Ask for confirmation before running the upload command"
+msgstr ""
+
+#: src/preferences_window.blp:123
+msgid "_Language Models"
+msgstr ""
+
+#: src/preferences_window.blp:125
+msgid "Download Models to improve per-language accuracy"
+msgstr ""
+
+#: src/preferences-window.vala:40
+msgid "Ask for Confirmation"
+msgstr ""
+
+#: src/preferences-window.vala:40
+msgid "Copy and Close "
+msgstr ""
+
+#: src/preferences-window.vala:40
+msgid "Close Instantly"
+msgstr ""
+
+#: src/preferences-window.vala:88
+msgid "Take screenshots with a keyboard shortcut"
+msgstr ""
+
+#: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
+#: src/tool-config.vala:45
 msgid "Select"
 msgstr ""
 
-#: data/ui/preferences/provider_detail_page.blp:63
+#: src/provider_detail_page.blp:63
 msgid "About"
 msgstr ""
 
-#: data/ui/preferences/provider_detail_page.blp:66
+#: src/provider_detail_page.blp:66
 msgid "Homepage"
 msgstr ""
 
-#: data/ui/preferences/provider_detail_page.blp:83
+#: src/provider_detail_page.blp:83
 msgid "Terms of Service"
 msgstr ""
 
-#: data/ui/preferences/provider_detail_page.blp:101
+#: src/provider_detail_page.blp:101
 msgid "Features"
 msgstr ""
 
-#: data/ui/preferences/provider_list_page.blp:5
+#: src/provider_list_page.blp:5
 msgid "Choose a Provider"
 msgstr ""
 
-#: data/ui/preferences/provider_list_page.blp:12
+#: src/provider_list_page.blp:12
 msgid "Loading"
 msgstr ""
 
-#: data/ui/preferences/provider_list_page.blp:26
-msgid "Error"
-msgstr ""
-
-#: data/ui/preferences/provider_list_page.blp:40
-msgid "An error occurred"
-msgstr ""
-
-#: data/ui/preferences/provider_list_page.blp:41
-msgid "Please try again later"
-msgstr ""
-
-#: data/ui/preferences/provider_list_page.blp:50
+#: src/provider_list_page.blp:26
 msgid "Providers"
 msgstr ""
 
-#: data/ui/preferences/provider_list_page.blp:57
+#: src/provider_list_page.blp:33
 msgid ""
 "Select a third party image upload provider. These have their own terms and "
 "conditions."
 msgstr ""
 
-#: data/ui/preferences/screenshot_guide_page.blp:6
-msgid "Screenshot Shortcut Guide"
+#: src/provider-pages.vala:72
+#, c-format
+msgid "Failed to load providers: %s"
 msgstr ""
 
-#: data/ui/preferences/screenshot_guide_page.blp:32
-msgid "Shortcut Setup Instructions"
+#: src/provider-pages.vala:103
+msgid "_Custom Provider"
 msgstr ""
 
-#: data/ui/preferences/screenshot_guide_page.blp:44
-msgid ""
-"If you'd like the app to <b>open automatically</b> after taking a "
-"screenshot, you can set up a custom keyboard shortcut:\n"
-"\n"
-"<b>Steps:</b>\n"
-"1. Go to <b>Settings</b> → <b>Keyboard</b> → <b>View and Customize "
-"Shortcuts</b> → <b>Custom Shortcuts</b>.\n"
-"2. Click the <b>+</b> button to create a new shortcut.\n"
-"3. Set the <b>Name</b> to something like <i>Open Gradia with Screenshot</"
-"i>.\n"
-"4. For the <b>Command</b>, copy one of the commands below:"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:59
-msgid "Interactive Screenshot"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:65
-msgid "Allows you to select an area to screenshot"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:75
-#: data/ui/preferences/screenshot_guide_page.blp:100
-#: data/ui/preferences/screenshot_guide_page.blp:137
-msgid "Copy to clipboard"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:84
-msgid "Full Screen Screenshot"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:90
-msgid "Takes a screenshot of all screens instantly"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:104
-msgid ""
-"5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> should "
-"be free by default)."
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:121
-msgid "Delayed Screenshot"
-msgstr ""
-
-#: data/ui/preferences/screenshot_guide_page.blp:127
-msgid "Delay the capture by a given duration (in milliseconds)."
-msgstr ""
-
-#: data/ui/preferences_window.blp:9 gradia/ui/ui_parts.py:129
-msgid "General"
-msgstr ""
-
-#: data/ui/preferences_window.blp:11
-msgid "Screenshots"
-msgstr ""
-
-#: data/ui/preferences_window.blp:14
-msgid "Recent Directory"
-msgstr ""
-
-#: data/ui/preferences_window.blp:15
-msgid "Used for home screen"
-msgstr ""
-
-#: data/ui/preferences_window.blp:35
-msgid "Screenshot Shortcut"
-msgstr ""
-
-#: data/ui/preferences_window.blp:39
-msgid "Save Options"
-msgstr ""
-
-#: data/ui/preferences_window.blp:41
-msgid "Image Format"
-msgstr ""
-
-#: data/ui/preferences_window.blp:42
-msgid "Default format for saved screenshots"
-msgstr ""
-
-#: data/ui/preferences_window.blp:46
-msgid "Closing"
-msgstr ""
-
-#: data/ui/preferences_window.blp:48
-msgid "When Exiting"
-msgstr ""
-
-#: data/ui/preferences_window.blp:51
-msgid "Overwrite last screenshot on close"
-msgstr ""
-
-#: data/ui/preferences_window.blp:52
-msgid "Replace it with the annotated version"
-msgstr ""
-
-#: data/ui/preferences_window.blp:53
-msgid "Replace last screenshot file with annotated version on close"
-msgstr ""
-
-#: data/ui/preferences_window.blp:57
-msgid "Trash Screenshots on Close"
-msgstr ""
-
-#: data/ui/preferences_window.blp:58
-msgid "Automatically move screenshots taken from within the app to trash"
-msgstr ""
-
-#: data/ui/preferences_window.blp:59
-msgid "Trash screenshots on app close"
-msgstr ""
-
-#: data/ui/preferences_window.blp:64
-msgid "Image Upload Providers"
-msgstr ""
-
-#: data/ui/preferences_window.blp:65
-msgid "Connect to your favorite upload providers, or create a link yourself"
-msgstr ""
-
-#: data/ui/preferences_window.blp:67
-msgid "Provider"
-msgstr ""
-
-#: data/ui/preferences_window.blp:75
-#: gradia/ui/preferences/preferences_window.py:78
-msgid "None Selected"
-msgstr ""
-
-#: data/ui/preferences_window.blp:84
-msgid "Confirm on Upload"
-msgstr ""
-
-#: data/ui/preferences_window.blp:85 data/ui/preferences_window.blp:86
-msgid "Ask for confirmation before running the upload command"
-msgstr ""
-
-#: data/ui/preferences_window.blp:94
-msgid "Download Models to improve per-language accuracy"
-msgstr ""
-
-#: data/ui/recent_picker.blp:24
-msgid "Screenshot Folder Not Found"
-msgstr ""
-
-#: data/ui/recent_picker.blp:31
-msgid "Please set it in the Preferences menu"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:6
-msgid "Gradient Background"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:11
-msgid "Open Step Dialog"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:14
-msgid "Gradient Presets…"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:50
-msgid "Linear"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:55
-msgid "Radial"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:60
-msgid "Conic"
-msgstr ""
-
-#: data/ui/selectors/gradient_selector.blp:103
-msgid "Remove Selected Color Step"
-msgstr ""
-
-#: data/ui/selectors/image_selector.blp:5
-msgid "Image Background"
-msgstr ""
-
-#: data/ui/selectors/image_selector.blp:9
-msgid "Image Presets…"
-msgstr ""
-
-#: data/ui/selectors/image_selector.blp:13
-msgid "Select Image"
-msgstr ""
-
-#: data/ui/selectors/image_selector.blp:42
-msgid "Select an Image"
-msgstr ""
-
-#: data/ui/selectors/image_selector.blp:47
-msgid "Supported Image Formats"
-msgstr ""
-
-#: data/ui/selectors/solid_selector.blp:5
-msgid "Solid Color Background"
-msgstr ""
-
-#: data/ui/welcome_page.blp:31
-msgid "Enhance an Image"
-msgstr ""
-
-#: data/ui/welcome_page.blp:32
-msgid "Drag and drop one here"
-msgstr ""
-
-#: gradia/app_constants.py:68
-msgid "PNG Image (*.png)"
-msgstr ""
-
-#: gradia/app_constants.py:75
-msgid "JPEG Image (*.jpg)"
-msgstr ""
-
-#: gradia/app_constants.py:82
-msgid "WebP Image (*.webp)"
-msgstr ""
-
-#: gradia/backend/tool_config.py:214 gradia/backend/tool_config.py:223
-#: gradia/backend/tool_config.py:334 gradia/graphics/solid.py:190
-#: gradia/ui/widget/quick_color_picker.py:24
-msgid "Red"
-msgstr ""
-
-#: gradia/backend/tool_config.py:215 gradia/backend/tool_config.py:224
-#: gradia/backend/tool_config.py:335 gradia/graphics/solid.py:193
-#: gradia/ui/widget/quick_color_picker.py:25
-msgid "Green"
-msgstr ""
-
-#: gradia/backend/tool_config.py:216 gradia/backend/tool_config.py:225
-#: gradia/backend/tool_config.py:336 gradia/graphics/solid.py:194
-#: gradia/ui/widget/quick_color_picker.py:26
-msgid "Blue"
-msgstr ""
-
-#: gradia/backend/tool_config.py:217 gradia/backend/tool_config.py:226
-#: gradia/backend/tool_config.py:337 gradia/graphics/solid.py:192
-#: gradia/ui/widget/quick_color_picker.py:27
-msgid "Yellow"
-msgstr ""
-
-#: gradia/backend/tool_config.py:218 gradia/backend/tool_config.py:228
-#: gradia/graphics/solid.py:201 gradia/ui/widget/quick_color_picker.py:28
-msgid "Black"
-msgstr ""
-
-#: gradia/backend/tool_config.py:219 gradia/backend/tool_config.py:227
-#: gradia/backend/tool_config.py:339 gradia/graphics/solid.py:200
-#: gradia/ui/widget/quick_color_picker.py:29
-msgid "White"
-msgstr ""
-
-#: gradia/backend/tool_config.py:229 gradia/graphics/solid.py:203
-#: gradia/ui/widget/quick_color_picker.py:33
-msgid "Transparent"
-msgstr ""
-
-#: gradia/backend/tool_config.py:338 gradia/graphics/solid.py:195
-msgid "Purple"
-msgstr ""
-
-#: gradia/backend/ocr.py:42
-msgid "English"
-msgstr ""
-
-#: gradia/backend/ocr.py:43
-msgid "Chinese Simplified"
-msgstr ""
-
-#: gradia/backend/ocr.py:44
-msgid "Chinese Traditional"
-msgstr ""
-
-#: gradia/backend/ocr.py:45
-msgid "Spanish"
-msgstr ""
-
-#: gradia/backend/ocr.py:46
-msgid "French"
-msgstr ""
-
-#: gradia/backend/ocr.py:47
-msgid "German"
-msgstr ""
-
-#: gradia/backend/ocr.py:48
-msgid "Japanese"
-msgstr ""
-
-#: gradia/backend/ocr.py:49
-msgid "Arabic"
-msgstr ""
-
-#: gradia/backend/ocr.py:50
-msgid "Russian"
-msgstr ""
-
-#: gradia/backend/ocr.py:51
-msgid "Portuguese"
-msgstr ""
-
-#: gradia/backend/ocr.py:52
-msgid "Italian"
-msgstr ""
-
-#: gradia/backend/ocr.py:53
-msgid "Korean"
-msgstr ""
-
-#: gradia/backend/ocr.py:54
-msgid "Hindi"
-msgstr ""
-
-#: gradia/backend/ocr.py:55
-msgid "Dutch"
-msgstr ""
-
-#: gradia/backend/ocr.py:56
-msgid "Turkish"
-msgstr ""
-
-#: gradia/backend/ocr.py:57
-msgid "Kazakh"
-msgstr ""
-
-#: gradia/backend/ocr.py:58
-msgid "Occitan"
-msgstr ""
-
-#: gradia/backend/ocr.py:59
-msgid "Polish"
-msgstr ""
-
-#: gradia/backend/ocr.py:60
-msgid "Ukrainian"
-msgstr ""
-
-#: gradia/backend/ocr.py:61
-msgid "Telugu"
-msgstr ""
-
-#: gradia/graphics/solid.py:130
-msgid "More Colors..."
-msgstr ""
-
-#: gradia/graphics/solid.py:191
-msgid "Orange"
-msgstr ""
-
-#: gradia/graphics/solid.py:196
-msgid "Pastel Pink"
-msgstr ""
-
-#: gradia/graphics/solid.py:197
-msgid "Pastel Yellow"
-msgstr ""
-
-#: gradia/graphics/solid.py:198
-msgid "Pastel Green"
-msgstr ""
-
-#: gradia/graphics/solid.py:199
-msgid "Pastel Cyan"
-msgstr ""
-
-#: gradia/graphics/solid.py:202
-msgid "Gray"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:48 gradia/ui/ui_parts.py:110
-msgid "Pen"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:49 gradia/ui/ui_parts.py:113
-msgid "Arrow"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:50 gradia/ui/ui_parts.py:112
-msgid "Line"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:51 gradia/ui/ui_parts.py:114
-msgid "Rectangle"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:52 gradia/ui/ui_parts.py:115
-msgid "Oval"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:53 gradia/ui/ui_parts.py:111
-msgid "Text"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:55 gradia/ui/ui_parts.py:116
-msgid "Highlighter"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:56 gradia/ui/ui_parts.py:117
-msgid "Censor"
-msgstr ""
-
-#: gradia/overlay/drawing_actions.py:57 gradia/ui/ui_parts.py:118
-msgid "Number"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:33
-msgid "No screenshots to delete"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:55
-msgid "Trash"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:87
-msgid "Trash Screenshot?"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:88
-msgid "Are you sure you want to trash the following file?"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:90
-msgid "Trash Screenshots?"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:91
-msgid "Are you sure you want to trash the following files?"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:101
-msgid "Screenshot moved to trash"
-msgstr ""
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:103
-msgid "Screenshots moved to trash"
-msgstr ""
-
-#: gradia/ui/dialog/ocr_dialog.py:118
-#: gradia/ui/preferences/preferences_window.py:150
-#: gradia/ui/preferences/preferences_window.py:243
-msgid "Copied!"
-msgstr ""
-
-#: gradia/ui/image_creation/source_image_generator.py:554
-msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:103
-msgid "Edit"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:106
-msgid "Enhanced Screenshot"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:145
-msgid "Save Image As"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:174
-msgid "Unsupported image file extension"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:183
-msgid "Image Saved"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:185
-msgid "Export Failed"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:252
-msgid "No processed image available"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:278 gradia/ui/image_exporters.py:460
-msgid "Image Copied"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:281 gradia/ui/image_exporters.py:288
-msgid "Failed to copy image to clipboard"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:302
-msgid "Link generated successfully"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:303
-msgid "Open Link"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:340
-msgid "Custom command failed: "
-msgstr ""
-
-#: gradia/ui/image_exporters.py:346
-msgid "Warning: "
-msgstr ""
-
-#: gradia/ui/image_exporters.py:357
-msgid "Result copied to clipboard"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:359
-msgid "No output from command"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:362
-msgid "Failed to run custom export command"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:408 gradia/ui/image_exporters.py:435
-msgid "Close Operation Failed"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:408 gradia/ui/image_exporters.py:435
-msgid "Failed to export image"
-msgstr ""
-
-#: gradia/ui/image_exporters.py:461
-msgid "You can now paste it from the clipboard."
-msgstr ""
-
-#: gradia/ui/image_loaders.py:87 gradia/ui/image_loaders.py:98
-#: gradia/ui/image_loaders.py:111
-msgid "Not a supported image format"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:122
-msgid "URL is not a supported image format"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:131
-msgid "Failed to load image from URL."
-msgstr ""
-
-#: gradia/ui/image_loaders.py:140
-msgid "Open Image"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:143
-msgid "Image Files"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:248 gradia/ui/image_loaders.py:263
-msgid "Failed to take screenshot"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:278
-msgid "Screenshot cancelled"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:293 gradia/ui/image_loaders.py:316
-msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:300 gradia/ui/image_loaders.py:323
-msgid "Screenshot captured!"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:307
-msgid "Failed to process screenshot"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:327
-msgid "Failed to load screenshot"
-msgstr ""
-
-#: gradia/ui/image_loaders.py:391
-msgid "Source snippet Generated!"
-msgstr ""
-
-#: gradia/ui/preferences/preferences_window.py:112
-msgid "Ask For Confirmation"
-msgstr ""
-
-#: gradia/ui/preferences/preferences_window.py:113
-msgid "Copy and Close "
-msgstr ""
-
-#: gradia/ui/preferences/preferences_window.py:114
-msgid "Close Instantly"
-msgstr ""
-
-#: gradia/ui/preferences/provider_selection_window.py:133
-#: gradia/ui/provider_selection_window.py:134
+#: src/provider-pages.vala:104
 msgid "Create your own custom upload command"
 msgstr ""
 
-#: gradia/ui/preferences/provider_selection_window.py:301
-#: gradia/ui/provider_selection_window.py:302
+#: src/provider-pages.vala:249
 msgid "Custom"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:32
-msgid "Make your images ready for all"
+#: src/quick-color-picker.vala:10 src/selectors.vala:19 src/tool-layout.vala:17
+#: src/tool-layout.vala:28 src/tool-layout.vala:79
+msgid "Red"
 msgstr ""
 
-#. Translators: This is a place to put your credits (formats: "Name https://example.com" or "Name <email@example.com>", no quotes) and is not meant to be translated literally.
-#: gradia/ui/ui_parts.py:45
-msgid "translator-credits"
+#: src/quick-color-picker.vala:11 src/selectors.vala:22 src/tool-layout.vala:18
+#: src/tool-layout.vala:29 src/tool-layout.vala:80
+msgid "Green"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:51
-msgid "Code and Design Borrowed from"
+#: src/quick-color-picker.vala:12 src/selectors.vala:23 src/tool-layout.vala:19
+#: src/tool-layout.vala:30 src/tool-layout.vala:81
+msgid "Blue"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:63
-msgid "Image Sources"
+#: src/quick-color-picker.vala:13 src/selectors.vala:21 src/tool-layout.vala:20
+#: src/tool-layout.vala:31 src/tool-layout.vala:82
+msgid "Yellow"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:98
-msgid "File Actions"
+#: src/quick-color-picker.vala:14 src/selectors.vala:30 src/tool-layout.vala:21
+#: src/tool-layout.vala:33
+msgid "Black"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:99
-msgid "Open File"
+#: src/quick-color-picker.vala:15 src/selectors.vala:29 src/tool-layout.vala:22
+#: src/tool-layout.vala:32 src/tool-layout.vala:84
+msgid "White"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:100
-msgid "Save to File"
+#: src/quick-color-picker.vala:18 src/selectors.vala:32 src/tool-layout.vala:34
+msgid "Transparent"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:101
-msgid "Copy Image to Clipboard"
+#: src/quick-color-picker.vala:23 src/selectors.vala:44
+msgid "More Colors"
 msgstr ""
 
-#: gradia/ui/ui_parts.py:102
-msgid "Paste From Clipboard"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:105
-msgid "Annotations"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:120
-msgid "Cropping"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:121
-msgid "Toggle Crop Mode"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:122
-msgid "Reset Crop"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:124
-msgid "Zooming"
-msgstr ""
-
-#: gradia/ui/ui_parts.py:132
-msgid "Open Source Snippets"
-msgstr ""
-
-#: gradia/ui/widget/aspect_ratio_button.py:26
-#: gradia/ui/widget/background_aspect_ratio_selector.py:52
-msgid "Aspect Ratio"
-msgstr ""
-
-#: gradia/ui/widget/aspect_ratio_button.py:38
-msgid "Free"
-msgstr ""
-
-#: gradia/ui/widget/aspect_ratio_button.py:39
-msgid "Square"
-msgstr ""
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:113
-msgid "Custom Ratio"
-msgstr ""
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:121
-msgid "Width"
-msgstr ""
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:137
-msgid "Height"
-msgstr ""
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:153
-msgid "Set"
-msgstr ""
-
-#: gradia/ui/widget/quick_color_picker.py:103
-msgid "More Colors…"
-msgstr ""
-
-#: gradia/ui/widget/quick_color_picker.py:108
+#: src/quick-color-picker.vala:31
 msgid "Choose Color"
 msgstr ""
 
-#: gradia/ui/window.py:476
+#: src/recent_picker.blp:27
+msgid "Screenshot Folder Not Found"
+msgstr ""
+
+#: src/recent_picker.blp:35
+msgid "Please set it in the Preferences menu"
+msgstr ""
+
+#: src/selectors.vala:20
+msgid "Orange"
+msgstr ""
+
+#: src/selectors.vala:24 src/tool-layout.vala:83
+msgid "Purple"
+msgstr ""
+
+#: src/selectors.vala:25
+msgid "Pastel Pink"
+msgstr ""
+
+#: src/selectors.vala:26
+msgid "Pastel Yellow"
+msgstr ""
+
+#: src/selectors.vala:27
+msgid "Pastel Green"
+msgstr ""
+
+#: src/selectors.vala:28
+msgid "Pastel Cyan"
+msgstr ""
+
+#: src/selectors.vala:31
+msgid "Gray"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:6
+msgid "File Actions"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:19
+msgid "Save to File"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:24
+msgid "Copy Image to Clipboard"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:29
+msgid "Paste From Clipboard"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:40
+msgid "Annotations"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:63 src/tool-config.vala:39
+msgid "Pen"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:68 src/tool-config.vala:44
+msgid "Text"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:73 src/tool-config.vala:41
+msgid "Line"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:78 src/tool-config.vala:40
+msgid "Arrow"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
+msgid "Rectangle"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:88 src/tool-config.vala:43
+msgid "Oval"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
+msgid "Highlighter"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:98 src/tool-config.vala:47
+msgid "Censor"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:103 src/tool-config.vala:48
+msgid "Number"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:109
+msgid "Cropping"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:112
+msgid "Toggle Crop Mode"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:117
+msgid "Reset Crop"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:123
+msgid "Zooming"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:141
+msgid "Pan Left"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:146
+msgid "Pan Right"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:151
+msgid "Pan Up"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:156
+msgid "Pan Down"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:165
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:170
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:180
+msgid "Open Source Snippets"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:185
+msgid "Delete Taken Screenshots"
+msgstr ""
+
+#: src/solid_selector.blp:5
+msgid "Solid Color Background"
+msgstr ""
+
+#: src/source-image-generator.vala:296
+msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/toggle-group.vala:31
+msgid "_None"
+msgstr ""
+
+#: src/toggle-group.vala:32
+msgid "_Solid"
+msgstr ""
+
+#: src/toggle-group.vala:33
+msgid "_Gradient"
+msgstr ""
+
+#: src/toggle-group.vala:34
+msgid "_Image"
+msgstr ""
+
+#: src/tool-config.vala:85
+msgid "Rainbow pen"
+msgstr ""
+
+#: src/tool-config.vala:86
+msgid "Neon pen"
+msgstr ""
+
+#: src/tool-config.vala:87
+msgid "Pepper pen"
+msgstr ""
+
+#: src/tool-config.vala:88
+msgid "Heart pen"
+msgstr ""
+
+#: src/tool-config.vala:89
+msgid "Sparkle pen"
+msgstr ""
+
+#: src/tool-config.vala:90
+msgid "Party pen"
+msgstr ""
+
+#: src/tool-config.vala:91
+msgid "Normal pen"
+msgstr ""
+
+#: src/welcome_page.blp:50
+msgid "Enhance an Image"
+msgstr ""
+
+#: src/welcome_page.blp:51
+msgid "Drag and drop one here"
+msgstr ""
+
+#: src/welcome_page.blp:69
+msgid "Take a Screenshot…"
+msgstr ""
+
+#: src/welcome_page.blp:82
+msgid "Open Image…"
+msgstr ""
+
+#: src/welcome_page.blp:112
+msgid "_D_onate to Gradia"
+msgstr ""
+
+#: src/window.vala:417
+msgid "Select Provider"
+msgstr ""
+
+#: src/window.vala:433
 msgid "Confirm Upload"
 msgstr ""
 
-#: gradia/ui/window.py:480
+#: src/window.vala:434
+#, c-format
+msgid "Are you sure you want to upload this image to %s?"
+msgstr ""
+
+#: src/window.vala:436
 msgid "Upload"
 msgstr ""
