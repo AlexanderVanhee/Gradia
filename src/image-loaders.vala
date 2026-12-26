@@ -129,8 +129,9 @@ public class Gd.ImportManager : Object {
     }
 
     public void take_screenshot () {
-        window.hide ();
-        Timeout.add (150, () => {
+        window.opacity = 0.01;
+        Timeout.add (50, () => {
+            window.hide ();
             do_take_screenshot.begin ();
             return Source.REMOVE;
         });
@@ -144,6 +145,7 @@ public class Gd.ImportManager : Object {
             warning ("Screenshot error: %s", e.message);
             window.show_notification (_("Screenshot cancelled"));
         }
+        window.opacity = 1;
         window.present ();
     }
 
