@@ -88,7 +88,7 @@ public class Gd.ToolLayout : Object {
         censor.has_scale = true;
 
         var number = make (NUMBER, "one-circle-symbolic", 4, 1);
-        number.shown_stack = "fill-border";
+        number.shown_stack = "fill";
         number.has_scale = number.has_primary_color = true;
         number.match_primary_to_secondary = true;
         number.primary_color_list = text_colors ();

@@ -72,30 +72,6 @@ template $GdDrawingToolsGroup: Box {
       }
 
       StackPage {
-        name: "fill-border";
-
-        child: Box {
-          spacing: 8;
-          homogeneous: true;
-          margin-top: 6;
-
-          $GdSimpleColorPicker fill_1 {
-            icon-name: "fill-symbolic";
-            text: _("Fill");
-            hexpand: true;
-            color-changed => $on_fill_color_changed();
-          }
-
-          $GdSimpleColorPicker outline_1 {
-            icon-name: "outline-color-symbolic";
-            text: _("Border");
-            hexpand: true;
-            color-changed => $on_outline_color_changed();
-          }
-        };
-      }
-
-      StackPage {
         name: "text";
 
         child: Box {

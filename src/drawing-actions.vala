@@ -973,6 +973,7 @@ public class Gd.NumberStampAction : DrawingAction {
     private const double MAX_SCALE = 20;
 
     public Graphene.Point position;
+    public Graphene.Point tail = { 0, 0 };
     public double scale = 1;
     public int64 creation_time;
 
@@ -980,6 +981,9 @@ public class Gd.NumberStampAction : DrawingAction {
     private Cairo.ImageSurface? digits;
     private string digits_key = "";
     private string surface_key = "";
+    private Cairo.ImageSurface? cone;
+    private string cone_key = "";
+    private string cone_surface_key = "";
 
     public int number {
         get { return _number; }
@@ -1010,20 +1014,60 @@ public class Gd.NumberStampAction : DrawingAction {
         get { return options.size * 2 * scale; }
     }
 
+    private bool has_tail {
+        get { return Math.hypotf (tail.x, tail.y) > options.size * 2.5f; }
+    }
+
+    private Graphene.Point tip {
+        get { return { position.x + (float) (tail.x * scale), position.y + (float) (tail.y * scale) }; }
+    }
+
+    public void point_to (Graphene.Point target) {
+        tail = { (float) ((target.x - position.x) / scale), (float) ((target.y - position.y) / scale) };
+        changed ();
+    }
+
     public override Graphene.Rect bounds () {
-        var outline = Colors.has_visible_color (options.border_color) ? 2 : 0;
-        var r = (float) (radius + (outline + 1) * scale);
-        return Graphene.Rect ().init (position.x - r, position.y - r, 2 * r, 2 * r);
+        var r = (float) (radius + scale);
+        var circle = Graphene.Rect ().init (position.x - r, position.y - r, 2 * r, 2 * r);
+        return has_tail ? circle.union (Geometry.rect_of_points ({ tip }, 1)) : circle;
+    }
+
+    private void paint_tail (Painter painter, Graphene.Point center, float r, double k) {
+        var direction = Math.atan2 (tail.y, tail.x);
+        var spread = Math.acos (r / Math.hypot (tail.x, tail.y));
+        Graphene.Point to = { center.x + tail.x, center.y + tail.y };
+        var area = Geometry.rect_of_points ({ to, { center.x - r, center.y - r }, { center.x + r, center.y + r } }, 1);
+        var color = options.fill_color;
+        var key = "%g|%g|%g|%s|%g".printf (tail.x, tail.y, r, color.to_string (), k);
+        if (cone == null || cone_key != key) {
+            cone = new Cairo.ImageSurface (Cairo.Format.ARGB32, (int) Math.ceil (area.get_width () * k), (int) Math.ceil (area.get_height () * k));
+            var cr = new Cairo.Context (cone);
+            cr.scale (k, k);
+            cr.translate (-area.get_x (), -area.get_y ());
+            cr.move_to (to.x, to.y);
+            cr.arc_negative (center.x, center.y, r, direction - spread, direction + spread);
+            cr.close_path ();
+            cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
+            cr.fill ();
+            cone.flush ();
+            cone_key = key;
+            cone_surface_key = "number-cone:%u:%u".printf (id, ++renders);
+        }
+        painter.surface (cone, area, cone_surface_key);
     }
 
     public override void paint (Painter painter, double raster_scale) {
+        var c = pivot ();
+        var center = Graphene.Point () { x = c.x + (float) ((position.x - c.x) / scale), y = c.y + (float) ((position.y - c.y) / scale) };
         var r = options.size * 2f;
-        var circle = Graphene.Rect ().init (position.x - r, position.y - r, 2 * r, 2 * r);
-        var ring = is_visible (options.border_color) && is_visible (options.fill_color);
-        painter.shape (ShapeKind.ELLIPSE, circle, options.fill_color, options.border_color, ring ? 2 : 0);
+        var k = double.max (1, raster_scale);
+        if (has_tail)
+            paint_tail (painter, center, r, k);
+        var circle = Graphene.Rect ().init (center.x - r, center.y - r, 2 * r, 2 * r);
+        painter.shape (ShapeKind.ELLIPSE, circle, options.fill_color, { 0, 0, 0, 0 }, 0);
 
         var size = (int) Math.ceil (2 * r);
-        var k = double.max (1, raster_scale);
         var key = "%d|%s|%g".printf (_number, options.key (), k);
         if (digits == null || digits_key != key) {
             digits = new Cairo.ImageSurface (Cairo.Format.ARGB32, (int) Math.ceil (size * k), (int) Math.ceil (size * k));
@@ -1038,12 +1082,6 @@ public class Gd.NumberStampAction : DrawingAction {
             layout.get_pixel_extents (out ink, null);
             cr.move_to (r - ink.x - ink.width / 2.0, r - ink.y - ink.height / 2.0);
             Pango.cairo_layout_path (cr, layout);
-            var border = options.border_color;
-            if (is_visible (border)) {
-                cr.set_source_rgba (border.red, border.green, border.blue, border.alpha);
-                cr.set_line_width (4);
-                cr.stroke_preserve ();
-            }
             var color = options.primary_color;
             cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
             cr.fill ();
@@ -1051,11 +1089,12 @@ public class Gd.NumberStampAction : DrawingAction {
             digits_key = key;
             surface_key = "number:%u:%u".printf (id, ++renders);
         }
-        painter.surface (digits, Graphene.Rect ().init (position.x - r, position.y - r, size, size), surface_key);
+        painter.surface (digits, Graphene.Rect ().init (center.x - r, center.y - r, size, size), surface_key);
     }
 
     protected override bool contains (Graphene.Point p) {
-        return Math.hypot (p.x - position.x, p.y - position.y) <= radius + 5;
+        return Math.hypot (p.x - position.x, p.y - position.y) <= radius + 5
+            || (has_tail && Geometry.segment_distance (p, position, tip) <= 5);
     }
 
     public override void resize (double sx, double sy) {
@@ -1072,6 +1111,7 @@ public class Gd.NumberStampAction : DrawingAction {
 
     protected override DrawingAction create_copy () {
         var copy = new NumberStampAction (position, _number, options.copy ());
+        copy.tail = tail;
         copy.scale = scale;
         copy.creation_time = creation_time;
         return copy;
@@ -1080,6 +1120,7 @@ public class Gd.NumberStampAction : DrawingAction {
     protected override void copy_from (DrawingAction other) {
         var o = (NumberStampAction) other;
         position = o.position;
+        tail = o.tail;
         _number = o._number;
         scale = o.scale;
         creation_time = o.creation_time;

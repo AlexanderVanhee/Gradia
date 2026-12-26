@@ -577,8 +577,6 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         if (mode == DrawingMode.TEXT && n_press == 1) {
             var hit = action_at (p) as TextAction;
             begin_editing (hit ?? new TextAction (p, "", options.copy (), font_size), x, y);
-        } else if (mode == DrawingMode.NUMBER && n_press == 1) {
-            add_action (new NumberStampAction (p, next_stamp_number (), options.copy ()));
         } else if (mode == DrawingMode.SELECT && n_press == 2 && handle_at (x, y) == Handle.TILT) {
             transform?.cancel ();
             transform = null;
@@ -595,7 +593,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     private void on_drag_begin (Gtk.GestureDrag gesture, double x, double y) {
         var mode = options.mode;
-        if (mode == DrawingMode.TEXT || mode == DrawingMode.NUMBER || editor.active)
+        if (mode == DrawingMode.TEXT || editor.active)
             return;
         if (mode != DrawingMode.SELECT && !is_point_in_image (x, y))
             return;
@@ -703,6 +701,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             var spotlight = new SpotlightAction (start_point, end_point, constrain, options);
             var box = spotlight.bounds ();
             return float.min (box.get_width (), box.get_height ()) >= MIN_SPOTLIGHT_SIZE ? spotlight : null;
+        case DrawingMode.NUMBER:
+            var stamp = new NumberStampAction (start_point, next_stamp_number (), options);
+            stamp.point_to (end_point);
+            return stamp;
         default:
             return null;
         }

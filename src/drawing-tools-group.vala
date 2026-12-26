@@ -5,9 +5,7 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
     [GtkChild] private unowned Gtk.Stack extra_stack;
     [GtkChild] private unowned Gtk.Revealer extra_stack_revealer;
     [GtkChild] private unowned SimpleColorPicker fill_0;
-    [GtkChild] private unowned SimpleColorPicker fill_1;
     [GtkChild] private unowned SimpleColorPicker fill_2;
-    [GtkChild] private unowned SimpleColorPicker outline_1;
     [GtkChild] private unowned SimpleColorPicker outline_2;
     [GtkChild] private unowned DrawingToolsGrid drawing_tools_grid;
     [GtkChild] private unowned FontDropdown font_dropdown;
@@ -85,18 +83,18 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
 
         foreach (var picker in fill_pickers ())
             picker.color = option.fill_color;
-        outline_1.color = outline_2.color = option.border_color;
+        outline_2.color = option.border_color;
         font_dropdown.font = option.font;
 
         updating_ui = false;
     }
 
     private SimpleColorPicker[] fill_pickers () {
-        return { fill_0, fill_1, fill_2 };
+        return { fill_0, fill_2 };
     }
 
     private SimpleColorPicker[] secondary_pickers () {
-        return { fill_0, fill_1, fill_2, outline_1, outline_2 };
+        return { fill_0, fill_2, outline_2 };
     }
 
     private bool on_scroll (Gtk.EventControllerScroll controller, double dx, double dy) {
@@ -149,7 +147,7 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
         if (option == null)
             return;
         option.border_color = color;
-        outline_1.color = outline_2.color = color;
+        outline_2.color = color;
         apply_changes ();
     }
 
@@ -181,7 +179,7 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
                     fill_picker.color = fill;
             }
             option.border_color = { 0, 0, 0, 0 };
-            outline_1.color = outline_2.color = option.border_color;
+            outline_2.color = option.border_color;
         }
 
         option.primary_color = color;
