@@ -1,5 +1,0 @@
--r requirements.txt
-
-pycairo
-pygobject
-pygobject-stubs

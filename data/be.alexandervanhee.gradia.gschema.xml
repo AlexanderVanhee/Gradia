@@ -69,6 +69,11 @@
       <summary>Whether to trash all taken screenshots from the current session on close.</summary>
     </key>
     <key name="exit-method" type="s">
+      <choices>
+        <choice value="confirm"/>
+        <choice value="copy"/>
+        <choice value="none"/>
+      </choices>
       <default>'confirm'</default>
       <summary>Method of how the app exists.</summary>
     </key>
@@ -113,6 +118,9 @@
     <key name="source-snippet-style-scheme" type="s">
       <default>'Adwaita'</default>
       <summary>Color scheme of the source snippet</summary>
+    </key>
+    <key name="run-in-background" type="b">
+      <default>false</default>
     </key>
     <key name="trained-data" type="s">
       <default>'eng'</default>

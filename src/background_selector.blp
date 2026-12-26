@@ -1,0 +1,62 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GdBackgroundSelector: Adw.Bin {
+  child: Gtk.Box container {
+    orientation: vertical;
+
+    Separator {
+      margin-bottom: 12;
+    }
+
+    FlowBox {
+      max-children-per-line: 4;
+      min-children-per-line: 2;
+      homogeneous: true;
+      row-spacing: 10;
+      column-spacing: 8;
+
+      ToggleButton {
+        label: _("_None");
+        use-underline: true;
+        action-name: "background.mode";
+        action-target: "'none'";
+      }
+
+      ToggleButton {
+        label: _("_Solid");
+        use-underline: true;
+        action-name: "background.mode";
+        action-target: "'solid'";
+      }
+
+      ToggleButton {
+        label: _("_Gradient");
+        use-underline: true;
+        action-name: "background.mode";
+        action-target: "'gradient'";
+      }
+
+      ToggleButton {
+        label: _("_Image");
+        use-underline: true;
+        action-name: "background.mode";
+        action-target: "'image'";
+      }
+    }
+
+    Revealer stack_revealer {
+      transition-type: slide_up;
+      transition-duration: 250;
+
+      Gtk.Stack stack {
+        margin-top: 12;
+        transition-type: crossfade;
+        transition-duration: 250;
+        hexpand: true;
+        valign: start;
+      }
+    }
+  };
+}
+
