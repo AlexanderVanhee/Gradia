@@ -134,6 +134,9 @@ main (void)
   free (sender);
 
   sd_bus_add_object_vtable (bus, NULL, DAEMON_PATH, DAEMON_NAME, vtable, NULL);
+  if (access ("/.flatpak-info", F_OK) != 0)
+    sd_bus_call_method (bus, PORTAL, PORTAL_PATH, "org.freedesktop.host.portal.Registry", "Register", NULL, NULL,
+                        "sa{sv}", APP_ID, 0);
   sd_bus_add_match (bus, NULL, match, on_response, NULL);
   sd_bus_match_signal (bus, NULL, PORTAL, PORTAL_PATH, SHORTCUTS, "Activated", on_activated, NULL);
   sd_bus_call_method (bus, PORTAL, PORTAL_PATH, SHORTCUTS, "CreateSession", NULL, NULL, "a{sv}", 2,
