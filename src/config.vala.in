@@ -1,0 +1,16 @@
+namespace Config {
+    public const string APP_ID = "@APP_ID@";
+    public const string ROOT_PATH = "@ROOT_PATH@";
+    public const string PKGDATA_DIR = "@PKGDATA_DIR@";
+    public const string DATA_DIR = "@DATA_DIR@";
+    public const string LOCALE_DIR = "@LOCALE_DIR@";
+    public const string GETTEXT_PACKAGE = "@GETTEXT_PACKAGE@";
+    public const string VERSION = "@VERSION@";
+    public const string RELEASE_VER = "@RELEASE_VER@";
+    public const string BUILD_TYPE = "@BUILD_TYPE@";
+    public const string PROJECT_URL = "@PROJECT_URL@";
+    public const string BUGTRACKER_URL = "@BUGTRACKER_URL@";
+    public const string HELP_URL = "@HELP_URL@";
+    public const bool OCR_ENABLED = @ENABLE_OCR@;
+    public const string OCR_DATADIR = "@OCR_DATADIR@";
+}

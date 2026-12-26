@@ -17,7 +17,7 @@
   <download-page rdf:resource="https://github.com/AlexanderVanhee/Gradia/releases" />
   <bug-database rdf:resource="https://github.com/AlexanderVanhee/Gradia/issues" />
 
-  <programming-language>Python</programming-language>
+  <programming-language>Vala</programming-language>
 
   <platform>GTK 4</platform>
   <platform>Libadwaita</platform>

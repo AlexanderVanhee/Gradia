@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/be/alexandervanhee/gradia/shaders">
+    <file alias="quad.vert">shaders/quad.vert</file>
+    <file alias="prelude.frag">shaders/prelude.frag</file>
+    <file alias="image.frag">shaders/image.frag</file>
+    <file alias="gradient.frag">shaders/gradient.frag</file>
+    <file alias="shadow.frag">shaders/shadow.frag</file>
+    <file alias="shape.frag">shaders/shape.frag</file>
+    <file alias="pixelate.frag">shaders/pixelate.frag</file>
+  </gresource>
+</gresources>
