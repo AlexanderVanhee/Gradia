@@ -506,6 +506,7 @@ public class Gd.CircleAction : BoxAction {
 
 public class Gd.CensorAction : BoxAction {
     public double block_scale;
+    public uint seed = Random.next_int ();
 
     public double block_size {
         get { return options.size * block_scale; }
@@ -517,18 +518,20 @@ public class Gd.CensorAction : BoxAction {
     }
 
     public override void paint (Painter painter, double raster_scale) {
-        painter.pixelate (bounds (), block_size);
+        painter.pixelate (bounds (), block_size, seed);
     }
 
     protected override DrawingAction create_copy () {
         var copy = new CensorAction (start, end, 1, options.copy ());
         copy.block_scale = block_scale;
+        copy.seed = seed;
         return copy;
     }
 
     protected override void copy_from (DrawingAction other) {
         base.copy_from (other);
         block_scale = ((CensorAction) other).block_scale;
+        seed = ((CensorAction) other).seed;
     }
 }
 

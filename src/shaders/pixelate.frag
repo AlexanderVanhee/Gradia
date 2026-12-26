@@ -3,8 +3,27 @@ uniform vec4 u_rect;
 uniform vec4 u_src;
 uniform vec2 u_blocks;
 uniform vec2 u_used;
+uniform int u_seed;
 
-const int SAMPLES = 8;
+const int GRID = 10;
+
+float hash(ivec2 cell) {
+    uint h = uint(cell.x) * 0x8da6b343u ^ uint(cell.y) * 0xd8163841u ^ uint(u_seed) * 0xcb1ab31fu;
+    h ^= h >> 16;
+    h *= 0x7feb352du;
+    h ^= h >> 15;
+    return float(h) / 4294967295.0;
+}
+
+float value_noise(vec2 p) {
+    ivec2 c = ivec2(floor(p));
+    vec2 f = smoothstep(0.0, 1.0, fract(p));
+    return mix(mix(hash(c), hash(c + ivec2(1, 0)), f.x), mix(hash(c + ivec2(0, 1)), hash(c + ivec2(1, 1)), f.x), f.y);
+}
+
+float luma(vec4 c) {
+    return dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+}
 
 void main() {
     vec2 local = (v_canvas - u_rect.xy) / u_rect.zw;
@@ -12,22 +31,38 @@ void main() {
         frag_color = vec4(0.0);
         return;
     }
-    vec2 cell_size = u_rect.zw / u_blocks;
-    vec2 cell_origin = u_rect.xy + min(floor(local * u_blocks), u_blocks - 1.0) * cell_size;
+
     ivec2 texels = ivec2(u_used);
     vec4 sum = vec4(0.0);
+    vec4 darkest = vec4(1.0);
+    vec4 lightest = vec4(0.0);
     float count = 0.0;
-
-    for (int y = 0; y < SAMPLES; y++) {
-        for (int x = 0; x < SAMPLES; x++) {
-            vec2 w = to_world(cell_origin + (vec2(x, y) + 0.5) / float(SAMPLES) * cell_size);
+    for (int y = 0; y < GRID; y++) {
+        for (int x = 0; x < GRID; x++) {
+            vec2 w = to_world(u_rect.xy + (vec2(x, y) + 0.5) / float(GRID) * u_rect.zw);
             if (any(lessThan(w, u_src.xy)) || any(greaterThanEqual(w, u_src.xy + u_src.zw)))
                 continue;
             vec2 uv = (w - u_src.xy) / u_src.zw;
-            sum += texelFetch(u_tex, clamp(ivec2(uv * vec2(texels)), ivec2(0), texels - 1), 0);
+            vec4 s = texelFetch(u_tex, clamp(ivec2(uv * vec2(texels)), ivec2(0), texels - 1), 0);
+            sum += s;
             count += 1.0;
+            if (luma(s) < luma(darkest))
+                darkest = s;
+            if (luma(s) > luma(lightest))
+                lightest = s;
         }
     }
-    vec4 color = count > 0.0 ? sum / count : vec4(0.0);
-    frag_color = color * clip_mask();
+    if (count == 0.0) {
+        frag_color = vec4(0.0);
+        return;
+    }
+
+    vec4 background = sum / count;
+    bool dark_text = luma(background) - luma(darkest) > luma(lightest) - luma(background);
+    vec4 foreground = dark_text ? darkest : lightest;
+
+    ivec2 cell = ivec2(min(floor(local * u_blocks), u_blocks - 1.0));
+    float noise = 0.5 * value_noise(vec2(cell) * 0.5) + 0.5 * hash(cell + 7919);
+    float band = cell.y % 3 == 2 ? 0.25 : 1.0;
+    frag_color = mix(background, foreground, (0.04 + 0.4 * noise) * band) * clip_mask();
 }
