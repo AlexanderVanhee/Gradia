@@ -207,6 +207,24 @@ public class Gd.ExportManager : Object {
         }
     }
 
+    public async bool copy_for_close () {
+        try {
+            copy_and_hold (yield render ());
+            return true;
+        } catch (Error e) {
+            window.show_notification (_("Failed to copy image to clipboard"));
+            warning ("Error copying to clipboard: %s", e.message);
+            return false;
+        }
+    }
+
+    private void copy_and_hold (Gdk.Texture texture) {
+        Misc.copy_texture_to_clipboard (texture);
+        SystemNotifier.send_notification (_("Image Copied"), _("You can now paste it from the clipboard."), "edit-copy-symbolic");
+        window.show_close_confirmation = false;
+        keep_clipboard_alive ();
+    }
+
     public async void close_handler (bool copy, bool save) {
         var image = window.image;
         if (!copy && (!save || !image.is_screenshot ()))
@@ -220,12 +238,8 @@ public class Gd.ExportManager : Object {
                 yield write (texture, image.file);
             }
 
-            if (copy) {
-                Misc.copy_texture_to_clipboard (texture);
-                SystemNotifier.send_notification (_("Image Copied"), _("You can now paste it from the clipboard."), "edit-copy-symbolic");
-                window.show_close_confirmation = false;
-                keep_clipboard_alive ();
-            }
+            if (copy)
+                copy_and_hold (texture);
         } catch (Error e) {
             SystemNotifier.send_notification (_("Close Operation Failed"), _("Failed to export image"), "dialog-error");
             warning ("Error in close handler: %s", e.message);

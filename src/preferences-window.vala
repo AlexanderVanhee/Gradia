@@ -5,6 +5,7 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
     [GtkChild] private unowned Adw.SwitchRow background_switch;
     [GtkChild] private unowned Adw.SwitchRow delete_screenshot_switch;
     [GtkChild] private unowned Adw.SwitchRow overwrite_screenshot_switch;
+    [GtkChild] private unowned Adw.SwitchRow close_after_copy_switch;
     [GtkChild] private unowned Adw.SwitchRow confirm_upload_switch;
     [GtkChild] private unowned Adw.ComboRow save_format_combo;
     [GtkChild] private unowned Gtk.Label provider_name;
@@ -67,6 +68,7 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
         settings.bind ("trash-screenshots-on-close", delete_screenshot_switch, "active");
         settings.bind ("show-export-confirm-dialog", confirm_upload_switch, "active");
         settings.bind ("overwrite-screenshot", overwrite_screenshot_switch, "active");
+        settings.bind ("close-after-copy", close_after_copy_switch, "active");
         settings.bind ("run-in-background", background_switch, "active");
         background_handler = background_switch.notify["active"].connect (() => request_background.begin (background_switch.active));
     }

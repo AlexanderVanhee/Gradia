@@ -179,12 +179,12 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         create_action ("cut-selection", () => drawing_overlay.cut_selection (), { "<Primary>x" }, true, null, true);
         create_action ("copy-selection", () => {
             if (!drawing_overlay.copy_selection () && ((SimpleAction) lookup_action ("copy")).get_enabled ())
-                export_manager.copy_to_clipboard ();
+                copy_image.begin ();
         }, { "<Primary>c" }, true, null, true);
 
         create_action ("open-folder", () => open_loaded_image_folder (), null, false);
         create_action ("save", () => export_manager.save_to_file.begin (), { "<Primary>s" }, false);
-        create_action ("copy", () => export_manager.copy_to_clipboard (), null, false);
+        create_action ("copy", () => copy_image.begin (), null, false);
         create_action ("command", () => request_upload (), { "<Primary>m" });
 
         create_action ("aspect-ratio-crop", (p) => image_bin.set_aspect_ratio (p.get_double ()), null, true, "d");
@@ -306,6 +306,19 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
             finalize_close (false);
         else if (response == "copy")
             finalize_close (true);
+    }
+
+    private async void copy_image () {
+        if (!Settings.get_default ().close_after_copy) {
+            export_manager.copy_to_clipboard ();
+            return;
+        }
+        var action = (SimpleAction) lookup_action ("copy");
+        action.set_enabled (false);
+        if (yield export_manager.copy_for_close ())
+            finalize_close (false);
+        else
+            action.set_enabled (true);
     }
 
     private void finalize_close (bool copy) {
