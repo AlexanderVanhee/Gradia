@@ -11,11 +11,6 @@ public class Gd.Misc {
         }
     }
 
-    public static string ascii_format (double value, string format) {
-        var buffer = new char[double.DTOSTR_BUF_SIZE];
-        return value.format (buffer, format);
-    }
-
     public static string timestamped_name (string pattern) {
         return new DateTime.now_local ().format (pattern);
     }

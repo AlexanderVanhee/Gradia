@@ -55,9 +55,8 @@ public class Gd.GradientPresetButton : BasePresetButton {
             if (gradient.is_mesh) {
                 bin.child = new MeshView (gradient) { corner_radius = 10 };
             } else {
-                var provider = new Gtk.CssProvider ();
-                provider.load_from_string (".preset-button { background-image: %s; }".printf (gradient.to_css ()));
-                bin.get_style_context ().add_provider (provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 3);
+                bin.child = new GradientView () { gradient = gradient };
+                bin.overflow = Gtk.Overflow.HIDDEN;
             }
             append_labeled (bin, gradient.name);
         }

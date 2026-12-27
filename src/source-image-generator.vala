@@ -39,6 +39,43 @@ public class Gd.ResizableContainer : Gtk.Box {
     }
 }
 
+public class Gd.SnippetTitleBar : Adw.Bin {
+    private Gdk.RGBA background;
+    private Gdk.RGBA line;
+    private bool colored = false;
+
+    public SnippetTitleBar (Gtk.Widget header_bar) {
+        header_bar.margin_bottom = 1;
+        child = header_bar;
+        add_css_class ("snippet-title-bar");
+    }
+
+    public void set_colors (Gdk.RGBA background, Gdk.RGBA foreground) {
+        clear_colors ();
+        colored = true;
+        this.background = background;
+        line = foreground;
+        line.alpha *= 0.1f;
+        var brightness = 0.299 * foreground.red + 0.587 * foreground.green + 0.114 * foreground.blue;
+        add_css_class (brightness > 0.5 ? "dark" : "light");
+    }
+
+    public void clear_colors () {
+        colored = false;
+        remove_css_class ("light");
+        remove_css_class ("dark");
+        queue_draw ();
+    }
+
+    public override void snapshot (Gtk.Snapshot snapshot) {
+        if (colored) {
+            snapshot.append_color (background, Graphene.Rect ().init (0, 0, get_width (), get_height ()));
+            snapshot.append_color (line, Graphene.Rect ().init (0, get_height () - 1, get_width (), 1));
+        }
+        base.snapshot (snapshot);
+    }
+}
+
 [GtkTemplate (ui = "/be/alexandervanhee/gradia/ui/image_generator_window.ui")]
 public class Gd.SourceImageGeneratorWindow : Adw.Window {
     private const string[] STYLE_SCHEMES = {
@@ -69,9 +106,8 @@ public class Gd.SourceImageGeneratorWindow : Adw.Window {
     private HashTable<string, GtkSource.StyleSchemePreview> previews = new HashTable<string, GtkSource.StyleSchemePreview> (str_hash, str_equal);
 
     private Gtk.Box? fake_window;
-    private Adw.HeaderBar? header_bar;
+    private SnippetTitleBar? title_bar;
     private Gtk.Entry? title_entry;
-    private Gtk.CssProvider? header_provider;
 
     public SourceImageGeneratorWindow (Gtk.Window parent) {
         Object (title: _("Source Snippets"), modal: true, transient_for: parent);
@@ -213,7 +249,7 @@ public class Gd.SourceImageGeneratorWindow : Adw.Window {
         fake_window = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         fake_window.add_css_class ("adw-window");
 
-        header_bar = new Adw.HeaderBar ();
+        var header_bar = new Adw.HeaderBar ();
         header_bar.add_css_class ("flat");
 
         title_entry = new Gtk.Entry () {
@@ -229,40 +265,36 @@ public class Gd.SourceImageGeneratorWindow : Adw.Window {
         var source_container = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
         source_container.append (source_view);
 
-        fake_window.append (header_bar);
+        title_bar = new SnippetTitleBar (header_bar);
+        fake_window.append (title_bar);
         fake_window.append (source_container);
         frame.child = fake_window;
         return frame;
     }
 
     private void update_header_colors (GtkSource.StyleScheme scheme) {
-        if (header_bar == null || title_entry == null)
+        if (title_bar == null || title_entry == null)
             return;
-        if (header_provider != null) {
-            header_bar.get_style_context ().remove_provider (header_provider);
-            title_entry.get_style_context ().remove_provider (header_provider);
-        }
 
-        var text_style = scheme.get_style ("text");
-        if (text_style == null)
-            return;
         string? background = null, foreground = null;
-        text_style.get ("background", out background, "foreground", out foreground);
-        if (background == null || foreground == null)
-            return;
-
-        header_provider = new Gtk.CssProvider ();
-        header_provider.load_from_string ("headerbar { background: %s; color: %s; border-bottom: 1px solid alpha(%s, 0.1); }"
-                                          .printf (background, foreground, foreground));
-        header_bar.get_style_context ().add_provider (header_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
-        title_entry.get_style_context ().add_provider (header_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+        scheme.get_style ("text")?.get ("background", out background, "foreground", out foreground);
+        var back = Gdk.RGBA ();
+        var fore = Gdk.RGBA ();
+        var attributes = new Pango.AttrList ();
+        if (background != null && foreground != null && back.parse (background) && fore.parse (foreground)) {
+            title_bar.set_colors (back, fore);
+            attributes.insert (Pango.attr_foreground_new ((uint16) (fore.red * 65535), (uint16) (fore.green * 65535),
+                                                          (uint16) (fore.blue * 65535)));
+        } else {
+            title_bar.clear_colors ();
+        }
+        title_entry.attributes = attributes;
     }
 
     private void destroy_fake_window () {
         fake_window = null;
-        header_bar = null;
+        title_bar = null;
         title_entry = null;
-        header_provider = null;
     }
 
     private void update_view_mode () {

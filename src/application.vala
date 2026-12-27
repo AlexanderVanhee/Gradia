@@ -58,6 +58,7 @@ public class Gd.App : Adw.Application {
         typeof (GradientStepDialogButton).ensure ();
         typeof (GradientPresetButton).ensure ();
         typeof (MeshView).ensure ();
+        typeof (GradientView).ensure ();
         typeof (ImagePresetButton).ensure ();
         typeof (AngleSelector).ensure ();
         typeof (ConfirmCloseDialog).ensure ();

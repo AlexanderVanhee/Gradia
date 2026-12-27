@@ -104,6 +104,30 @@ gradient-stop:focus-visible {
   border-radius: 10px;
 }
 
+.recent-gradient-0 {
+  background-image: linear-gradient(45deg, #f66151 0%, #ed333b 100%);
+}
+
+.recent-gradient-1 {
+  background-image: linear-gradient(45deg, #ff5f6d 0%, #ffc371 100%);
+}
+
+.recent-gradient-2 {
+  background-image: linear-gradient(135deg, #ffd200 0%, #f7971e 100%);
+}
+
+.recent-gradient-3 {
+  background-image: linear-gradient(135deg, #dfffcd 0%, #90f9c4 50%, #39f3bb 100%);
+}
+
+.recent-gradient-4 {
+  background-image: linear-gradient(135deg, #57e389 0%, #3584e4 100%);
+}
+
+.recent-gradient-5 {
+  background-image: linear-gradient(45deg, #23d4fd 0%, #3a98f0 50%, #b721ff 100%);
+}
+
 .recent-button:hover {
   filter: brightness(1.1);
 }
@@ -127,6 +151,22 @@ flowboxchild {
 
 frame.window-border {
   border: 0.5px solid rgba(0, 0, 0, 0.2);
+}
+
+.snippet-title-bar.light {
+  color: black;
+}
+
+.snippet-title-bar.light windowcontrols {
+  color: alpha(black, 0.7);
+}
+
+.snippet-title-bar.dark {
+  color: white;
+}
+
+.snippet-title-bar.dark windowcontrols {
+  color: alpha(white, 0.8);
 }
 
 .title-entry.no-highlights text selection {

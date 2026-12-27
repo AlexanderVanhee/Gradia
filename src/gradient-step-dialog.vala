@@ -33,7 +33,7 @@ public class Gd.GradientStepRow : Adw.ActionRow {
     private Gtk.SpinButton position_spinbutton;
     private Gtk.Button remove_button;
 
-    public signal void changed ();
+    public signal void step_changed ();
     public signal void remove_requested ();
 
     public GradientStepRow (double position, string color) {
@@ -43,12 +43,12 @@ public class Gd.GradientStepRow : Adw.ActionRow {
             rgba.alpha = 1;
             color_button.rgba = rgba;
         }
-        color_button.notify["rgba"].connect (() => changed ());
+        color_button.notify["rgba"].connect (() => step_changed ());
         add_prefix (color_button);
 
         var adjustment = new Gtk.Adjustment (position * 100, 0, 100, 1, 10, 0);
         position_spinbutton = new Gtk.SpinButton (adjustment, 1, 1);
-        position_spinbutton.value_changed.connect (() => changed ());
+        position_spinbutton.value_changed.connect (() => step_changed ());
 
         var position_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
         position_box.append (position_spinbutton);
@@ -67,7 +67,7 @@ public class Gd.GradientStepRow : Adw.ActionRow {
         return position_spinbutton.value / 100.0;
     }
 
-    public string get_color () {
+    public string get_color_string () {
         var value = Value (typeof (Gdk.RGBA));
         color_button.get_property ("rgba", ref value);
         return Colors.rgba_to_rgb_string (*((Gdk.RGBA*) value.get_boxed ()));
@@ -82,33 +82,35 @@ public class Gd.GradientStepRow : Adw.ActionRow {
 public class Gd.GradientStepDialog : Adw.Dialog {
     private const int MAX_STEPS = 5;
 
-    [GtkChild] private unowned Gtk.Box preview_box;
+    [GtkChild] private unowned GradientView preview;
     [GtkChild] private unowned Adw.PreferencesGroup steps_group;
     [GtkChild] private unowned Gtk.Button add_step_button;
 
     private Gradient? gradient = null;
-    private string initial_css = "";
+    private string initial_state = "";
     private Gee.ArrayList<GradientStepRow> step_rows = new Gee.ArrayList<GradientStepRow> ();
-    private Gtk.CssProvider preview_provider = new Gtk.CssProvider ();
 
     public signal void applied (Gradient gradient);
 
     construct {
-        preview_box.get_style_context ().add_provider (preview_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 5);
         add_step_button.clicked.connect (on_add_step_clicked);
         closed.connect (on_closed);
     }
 
     public void set_gradient (Gradient gradient) {
         this.gradient = gradient.copy ();
-        initial_css = gradient.to_css ();
+        initial_state = state_of (gradient);
         populate_steps ();
         update_preview ();
     }
 
+    private static string state_of (Gradient gradient) {
+        return new Gradient (gradient.mode, gradient.steps, gradient.angle).to_json ();
+    }
+
     private void add_row (double position, string color) {
         var row = new GradientStepRow (position, color);
-        row.changed.connect (on_step_changed);
+        row.step_changed.connect (on_step_changed);
         row.remove_requested.connect (() => {
             if (step_rows.size > 2) {
                 steps_group.remove (row);
@@ -138,7 +140,7 @@ public class Gd.GradientStepDialog : Adw.Dialog {
     private void on_step_changed () {
         GradientStep[] steps = {};
         foreach (var row in step_rows)
-            steps += GradientStep () { position = row.get_position (), color = row.get_color () };
+            steps += GradientStep () { position = row.get_position (), color = row.get_color_string () };
         sort_steps (steps);
         gradient = new Gradient (gradient.mode, steps, gradient.angle);
         update_preview ();
@@ -189,11 +191,11 @@ public class Gd.GradientStepDialog : Adw.Dialog {
 
     private void update_preview () {
         if (gradient != null)
-            preview_provider.load_from_string (".gradient-preview { background-image: %s; }".printf (gradient.to_css ()));
+            preview.gradient = gradient;
     }
 
     private void on_closed () {
-        if (gradient == null || gradient.to_css () == initial_css)
+        if (gradient == null || state_of (gradient) == initial_state)
             return;
         ensure_minimum_spacing ();
         applied (gradient);

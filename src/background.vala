@@ -196,24 +196,6 @@ public class Gd.Gradient : Object {
         b.end_object ();
         return Json.to_string (b.get_root (), false);
     }
-
-    public string to_css () {
-        var parts = new string[0];
-        foreach (var step in steps)
-            parts += "%s %s%%".printf (step.color, Misc.ascii_format (step.position * 100, "%.2f"));
-        var steps_str = string.joinv (", ", parts);
-
-        switch (mode) {
-        case "linear":
-            return "linear-gradient(%sdeg, %s)".printf (Misc.ascii_format (angle, "%.2f"), steps_str);
-        case "conic":
-            return "conic-gradient(from %sdeg, %s)".printf (Misc.ascii_format (angle, "%.2f"), steps_str);
-        case "radial":
-            return "radial-gradient(circle, %s)".printf (steps_str);
-        default:
-            return "";
-        }
-    }
 }
 
 public class Gd.GradientBackground : Background {

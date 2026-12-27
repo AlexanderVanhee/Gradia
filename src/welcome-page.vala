@@ -82,7 +82,6 @@ public class Gd.RecentPicker : Adw.Bin {
     private const string ATTRIBUTES = FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE + "," + FileAttribute.TIME_MODIFIED;
 
     private static string[]? folder_names = null;
-    private static bool styled = false;
 
     [GtkChild] private unowned Gtk.FlowBox item_grid;
     [GtkChild] private unowned Gtk.Box error_overlay;
@@ -98,7 +97,6 @@ public class Gd.RecentPicker : Adw.Bin {
     private Cancellable? loading = null;
 
     construct {
-        install_gradients ();
         for (var i = 0; i < MAX_RESULTS; i++) {
             cards[i] = new Adw.Bin ();
             cards[i].add_css_class ("card");
@@ -116,19 +114,6 @@ public class Gd.RecentPicker : Adw.Bin {
         notify["large"].connect (refresh);
         notify["folder"].connect (refresh);
         refresh ();
-    }
-
-    private static void install_gradients () {
-        if (styled)
-            return;
-        styled = true;
-        var gradients = AppConstants.predefined_gradients ();
-        var css = new StringBuilder ();
-        for (var i = 0; i < MAX_RESULTS; i++)
-            css.append_printf (".recent-button.recent-gradient-%d { background-image: %s; }\n", i, gradients[i % gradients.length].to_css ());
-        var provider = new Gtk.CssProvider ();
-        provider.load_from_string (css.str);
-        Gtk.StyleContext.add_provider_for_display (Gdk.Display.get_default (), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
     }
 
     private void refresh () {

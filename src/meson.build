@@ -23,6 +23,7 @@ gradia_sources = files(
   'gl/renderer.vala',
   'gradient-editor.vala',
   'gradient-step-dialog.vala',
+  'gradient-view.vala',
   'history.vala',
   'image-exporters.vala',
   'image-loaders.vala',

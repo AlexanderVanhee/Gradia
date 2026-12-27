@@ -134,7 +134,7 @@ public class Gd.QuickColorPicker : Gtk.Box {
         foreach (var entry in palette) {
             var button = new ColorSwatchButton (entry.color, entry.name);
             var picked = entry.color;
-            button.clicked.connect (() => pick (picked));
+            button.clicked.connect (() => pick_color (picked));
             append (button);
             buttons += button;
         }
@@ -152,7 +152,7 @@ public class Gd.QuickColorPicker : Gtk.Box {
         return palette[index].color;
     }
 
-    private void pick (Gdk.RGBA picked) {
+    private void pick_color (Gdk.RGBA picked) {
         color = picked;
         color_changed (picked);
     }
@@ -160,7 +160,7 @@ public class Gd.QuickColorPicker : Gtk.Box {
     private async void choose_custom () {
         var chosen = yield ColorPicker.choose_color (this, color, true);
         if (chosen != null)
-            pick (chosen);
+            pick_color (chosen);
     }
 
     private void update_selection () {
