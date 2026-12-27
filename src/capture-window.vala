@@ -487,9 +487,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         }
 
         var side = bars_side (selection);
-        var right = selection.x + selection.width - (side == BarsSide.INSIDE ? HANDLE_GAP : 0);
         var bottom = selection.y + selection.height;
-        var tx = (right - size.width).clamp (GAP, int.max (GAP, overlay.get_width () - size.width - GAP));
+        var tx = (selection.x + (selection.width - size.width) / 2).clamp (GAP, int.max (GAP, overlay.get_width () - size.width - GAP));
         var ty = side == BarsSide.BELOW ? bottom + HANDLE_GAP
                                         : (side == BarsSide.INSIDE ? bottom : selection.y) - HANDLE_GAP - size.height;
         allocation = bars_position = { tx, ty, size.width, size.height };
