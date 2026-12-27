@@ -73,11 +73,13 @@ on_response (sd_bus_message *m, void *data, sd_bus_error *error)
   if (sd_bus_message_read (m, "u", &response) < 0 || response != 0)
     return 0;
   if (strcmp (token, "gd_session") == 0 && (value = lookup (m, "session_handle")))
-    sd_bus_call_method (bus, PORTAL, PORTAL_PATH, SHORTCUTS, "BindShortcuts", NULL, NULL, "oa(sa{sv})sa{sv}", value, 2,
+    sd_bus_call_method (bus, PORTAL, PORTAL_PATH, SHORTCUTS, "BindShortcuts", NULL, NULL, "oa(sa{sv})sa{sv}", value, 3,
                         "screenshot", 2, "description", "s", _("Take an Interactive Screenshot"),
                         "preferred_trigger", "s", "<Control>Print",
                         "screenshot-full", 2, "description", "s", _("Take a Full Screen Screenshot"),
                         "preferred_trigger", "s", "<Control><Shift>Print",
+                        "screenshot-overlay", 2, "description", "s", _("Annotate the Screen"),
+                        "preferred_trigger", "s", "<Control><Alt>Print",
                         "", 1, "handle_token", "s", "gd_bind");
   return 0;
 }
@@ -85,7 +87,7 @@ on_response (sd_bus_message *m, void *data, sd_bus_error *error)
 static int
 on_activated (sd_bus_message *m, void *data, sd_bus_error *error)
 {
-  const char *session, *id, *token;
+  const char *session, *id, *token, *mode = "--screenshot=FULL";
   uint64_t timestamp;
 
   if (sd_bus_message_read (m, "ost", &session, &id, &timestamp) < 0 || fork () != 0)
@@ -93,7 +95,11 @@ on_activated (sd_bus_message *m, void *data, sd_bus_error *error)
   signal (SIGCHLD, SIG_DFL);
   if ((token = lookup (m, "activation_token")))
     setenv ("XDG_ACTIVATION_TOKEN", token, 1);
-  execl (BINDIR "/gradia", "gradia", strcmp (id, "screenshot") == 0 ? "--screenshot=INTERACTIVE" : "--screenshot=FULL", NULL);
+  if (strcmp (id, "screenshot") == 0)
+    mode = "--screenshot=INTERACTIVE";
+  else if (strcmp (id, "screenshot-overlay") == 0)
+    mode = "--screenshot=OVERLAY";
+  execl (BINDIR "/gradia", "gradia", mode, NULL);
   _exit (127);
 }
 
