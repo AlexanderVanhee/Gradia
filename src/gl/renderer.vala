@@ -75,7 +75,7 @@ public class Gd.Renderer : Object, Painter {
         gradient_program = new Program (header, "quad.vert", "gradient.frag");
         shadow_program = new Program (header, "quad.vert", "shadow.frag");
         shape_program = new Program (header, "quad.vert", "shape.frag");
-        pixelate_program = new Program (header, "quad.vert", "pixelate.frag");
+        pixelate_program = new Program (header, "pixelate.vert", "pixelate.frag");
 
         uint[] ids = { 0, 0 };
         GL.gen_vertex_arrays (1, ids);

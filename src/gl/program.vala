@@ -3,7 +3,7 @@ internal class Gd.Program {
     private HashTable<string, int> locations = new HashTable<string, int> (str_hash, str_equal);
 
     public Program (string header, string vertex, string fragment) throws Error {
-        var vs = compile (GL.VERTEX_SHADER, header + load (vertex));
+        var vs = compile (GL.VERTEX_SHADER, header + load ("prelude.vert") + load (vertex));
         var fs = compile (GL.FRAGMENT_SHADER, header + load ("prelude.frag") + load (fragment));
         id = GL.create_program ();
         GL.attach_shader (id, vs);
