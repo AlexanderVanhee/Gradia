@@ -3,7 +3,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private const int HANDLE_GAP = CropOverlay.HANDLE_SIZE / 2 + GAP;
     private const uint MAP_DELAY = 150;
     private const uint FADE_TIME = 200;
-    private const int COPY_SIZE = 60;
+    private const int COPY_SIZE = 48;
     private const int STYLE_WIDTH = 480;
 
     private CaptureSession session;

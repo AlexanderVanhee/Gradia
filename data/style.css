@@ -374,6 +374,10 @@ window.capture .toolbar.osd button {
     border-radius: 999px;
 }
 
+window.capture .toolbar.osd {
+    padding: 6px;
+}
+
 .capture-fade {
     transition: opacity 150ms ease-out;
 }
@@ -383,6 +387,6 @@ window.capture .toolbar.osd button {
 }
 
 window.capture .toolbar.capture-style {
-    padding-top: 11px;
-    padding-bottom: 11px;
+    padding-top: 5px;
+    padding-bottom: 5px;
 }
