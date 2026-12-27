@@ -1,10 +1,11 @@
 public class Gd.CaptureSession : Object {
     private const uint HIDE_DELAY = 100;
+    private const uint CAPTURE_MARGIN = 150;
 
     private static bool active = false;
 
-    public File file { get; construct; }
-    public Gdk.Texture screenshot { get; construct; }
+    public File? file { get; private set; }
+    public Gdk.Texture? screenshot { get; private set; }
     public Gtk.Window anchor { get; private set; }
     public CaptureWindow? selected { get; private set; }
     public ToolOptionsManager tool_manager { get; default = new ToolOptionsManager (); }
@@ -12,6 +13,9 @@ public class Gd.CaptureSession : Object {
 
     private GenericArray<CaptureWindow> windows = new GenericArray<CaptureWindow> ();
     private Gdk.Rectangle bounds;
+    private bool dismissed = false;
+
+    public signal void ready ();
 
     public static async void open (App app, string path) {
         var file = File.new_for_path (path);
@@ -21,17 +25,65 @@ public class Gd.CaptureSession : Object {
         }
         active = true;
         app.hold ();
-        try {
-            new CaptureSession (file, yield ImageIO.load_async (file)).present (app);
-        } catch (Error e) {
-            warning ("Failed to load screenshot: %s", e.message);
+        var session = new CaptureSession ();
+        if (yield session.load (file))
+            session.present (app);
+        else
             active = false;
-        }
         app.release ();
     }
 
-    private CaptureSession (File file, Gdk.Texture screenshot) {
-        Object (file: file, screenshot: screenshot);
+    public static void capture (App app, int delay) {
+        if (active)
+            return;
+        active = true;
+        app.hold ();
+        var session = new CaptureSession ();
+        Timeout.add (int.max (delay, 0), () => {
+            session.request.begin (app);
+            return Source.REMOVE;
+        });
+    }
+
+    private async void request (App app) {
+        var portal = new Xdp.Portal ();
+        Timeout.add (CAPTURE_MARGIN, () => {
+            if (!dismissed)
+                present (app);
+            return Source.REMOVE;
+        });
+        string? path = null;
+        try {
+            var uri = yield portal.take_screenshot (null, Xdp.ScreenshotFlags.NONE, null);
+            path = uri != null ? File.new_for_uri (uri).get_path () : null;
+        } catch (Error e) {
+            warning ("Screenshot failed: %s", e.message);
+        }
+        if (path != null && dismissed)
+            delete_file (File.new_for_path (path));
+        else if (path == null || !(yield load (File.new_for_path (path))))
+            abort ();
+        app.release ();
+    }
+
+    private async bool load (File file) {
+        try {
+            screenshot = yield ImageIO.load_async (file);
+            this.file = file;
+            ready ();
+            return true;
+        } catch (Error e) {
+            warning ("Failed to load screenshot: %s", e.message);
+            return false;
+        }
+    }
+
+    private void abort () {
+        dismissed = true;
+        if (anchor != null)
+            hide ();
+        else
+            active = false;
     }
 
     private void present (App app) {
@@ -86,7 +138,8 @@ public class Gd.CaptureSession : Object {
         if (busy)
             return;
         busy = true;
-        delete_file (file);
+        if (file != null)
+            delete_file (file);
         dismiss ();
     }
 
@@ -99,6 +152,7 @@ public class Gd.CaptureSession : Object {
     }
 
     public void dismiss () {
+        dismissed = true;
         var fading = windows.length;
         windows.foreach ((window) => window.fade_out.begin (() => {
             if (--fading == 0)

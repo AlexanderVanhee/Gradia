@@ -57,14 +57,14 @@ int main (string[] args) {
         }
     }
 
-    if (mode == "INTERACTIVE" || mode == "FULL" || mode == "OVERLAY") {
+    if (mode == "INTERACTIVE" || mode == "FULL") {
         var flags = mode == "INTERACTIVE" ? Xdp.ScreenshotFlags.INTERACTIVE : Xdp.ScreenshotFlags.NONE;
         var path = take_startup_screenshot (flags, delay);
         if (path == null) {
             printerr ("Screenshot was cancelled or failed. Exiting.\n");
             return 1;
         }
-        argv += (mode == "OVERLAY" ? "--overlay-file=" : "--screenshot-file=") + path;
+        argv += "--screenshot-file=" + path;
     }
 
     var stdin_image = Gd.App.read_image_from_stdin ();

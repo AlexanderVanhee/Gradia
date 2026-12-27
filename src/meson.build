@@ -36,7 +36,6 @@ gradia_sources = files(
   'line-preview.vala',
   'loaded-image.vala',
   'main.vala',
-  'map-mask.vala',
   'mesh-gradient-dialog.vala',
   'misc.vala',
   'ocr-dialog.vala',

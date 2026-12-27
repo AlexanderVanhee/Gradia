@@ -1,7 +1,7 @@
 public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private const int GAP = 8;
     private const int HANDLE_GAP = CropOverlay.HANDLE_SIZE / 2 + GAP;
-    private const uint MASK_DELAY = 100;
+    private const uint MAP_DELAY = 150;
     private const uint FADE_TIME = 200;
     private const int COPY_SIZE = 60;
     private const int STYLE_WIDTH = 480;
@@ -12,6 +12,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private Composition composition = new Composition () { frame_enabled = false, frame_progress = 0 };
 
     private Gtk.Overlay overlay = new Gtk.Overlay () { opacity = 0 };
+    private Adw.TimedAnimation? dim_fade;
+    private bool mapped = false;
     private Gtk.Picture picture = new Gtk.Picture () { content_fit = Gtk.ContentFit.FILL };
     private DrawingOverlay drawing = new DrawingOverlay () { can_target = false, lock_screenshot = true };
     private CropOverlay area = new CropOverlay () { freehand = true, interactive = true };
@@ -88,7 +90,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private bool canvas_requested = false;
 
     public CaptureWindow (App app, CaptureSession session, Gdk.Monitor monitor) {
-        Object (application: app, decorated: false, title: _("Take a Screenshot"), transient_for: session.anchor);
+        Object (application: app, decorated: false, title: _("Take a Screenshot"), transient_for: session.anchor,
+                default_width: 1, default_height: 1);
         this.session = session;
         this.monitor = monitor;
         add_css_class ("capture");
@@ -112,7 +115,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         ((Gtk.Widget) this).add_controller (keys);
 
         ((Gtk.Widget) this).realize.connect (on_realize);
-        fullscreen_on_monitor (monitor);
+        session.ready.connect (try_reveal);
     }
 
     private void build_toolbar () {
@@ -240,18 +243,38 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     }
 
     private void on_realize () {
-        var surface = get_surface ();
-        ulong handler = 0;
-        var clock = surface.get_frame_clock ();
-        handler = clock.after_paint.connect (() => {
-            if (surface.get_width () <= 1)
-                return;
-            clock.disconnect (handler);
-            Idle.add (() => {
-                reveal ();
-                return Source.REMOVE;
-            }, Priority.HIGH);
+        get_surface ().layout.connect ((width, height) => {
+            if (width > 1 && texture != null && overlay.opacity == 0)
+                show_content ();
         });
+        ulong handler = 0;
+        var clock = get_surface ().get_frame_clock ();
+        handler = clock.after_paint.connect (() => {
+            clock.disconnect (handler);
+            prewarm_renderer ();
+            Timeout.add (get_settings ().gtk_enable_animations ? MAP_DELAY : 0, () => {
+                mapped = true;
+                try_reveal ();
+                return Source.REMOVE;
+            });
+        });
+    }
+
+    private void prewarm_renderer () {
+        Gsk.RoundedRect shape = {};
+        shape.init_from_rect (Graphene.Rect ().init (0, 0, 64, 32), 16);
+        Gdk.RGBA edge = { 1, 1, 1, 0.1f };
+        var snapshot = new Gtk.Snapshot ();
+        snapshot.push_rounded_clip (shape);
+        snapshot.append_color ({ 0, 0, 0, 0.9f }, shape.bounds);
+        snapshot.pop ();
+        snapshot.append_border (shape, { 1, 1, 1, 1 }, { edge, edge, edge, edge });
+        get_renderer ().render_texture (snapshot.free_to_node (), null);
+    }
+
+    private void try_reveal () {
+        if (mapped && session.screenshot != null && texture == null)
+            reveal ();
     }
 
     private void reveal () {
@@ -259,15 +282,16 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return;
         texture = session.picture_of (monitor);
         picture.paintable = texture;
+        fullscreen_on_monitor (monitor);
+    }
 
-        var width = get_surface ().get_width ();
-        var height = get_surface ().get_height ();
-        var delay = MapMask.cover (this, texture, width, height) ? MASK_DELAY : 0;
-        Timeout.add (delay, () => {
-            overlay.opacity = 1;
-            update_toolbar ();
-            return Source.REMOVE;
-        });
+    private void show_content () {
+        overlay.opacity = 1;
+        dim_fade = new Adw.TimedAnimation (area, 0, 1, FADE_TIME, new Adw.PropertyAnimationTarget (area, "opacity")) {
+            easing = Adw.Easing.EASE_OUT_QUAD
+        };
+        dim_fade.play ();
+        update_toolbar ();
     }
 
     private void selected_pixels (out int x, out int y, out int width, out int height) {

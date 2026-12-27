@@ -144,6 +144,8 @@ public class Gd.App : Adw.Application {
         string[] files_to_open = {};
         string? screenshot_file = null;
         string? overlay_file = null;
+        var overlay = false;
+        var delay = 0;
         string? ocr_file = null;
         var pin = false;
 
@@ -157,6 +159,10 @@ public class Gd.App : Adw.Application {
                 screenshot_file = arg.substring ("--screenshot-file=".length);
             } else if (arg.has_prefix ("--overlay-file=")) {
                 overlay_file = arg.substring ("--overlay-file=".length);
+            } else if (arg.has_prefix ("--screenshot=")) {
+                overlay = arg.substring ("--screenshot=".length).strip ().up () == "OVERLAY";
+            } else if (arg.has_prefix ("--delay=")) {
+                int.try_parse (arg.substring ("--delay=".length), out delay);
             } else if (arg.has_prefix ("--ocr-file=")) {
                 ocr_file = arg.substring ("--ocr-file=".length);
             } else if (arg == "--pin") {
@@ -170,7 +176,9 @@ public class Gd.App : Adw.Application {
             }
         }
 
-        if (overlay_file != null) {
+        if (overlay) {
+            CaptureSession.capture (this, delay);
+        } else if (overlay_file != null) {
             CaptureSession.open.begin (this, overlay_file);
         } else if (ocr_file != null) {
             open_ocr_standalone (ocr_file);
