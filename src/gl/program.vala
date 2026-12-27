@@ -81,6 +81,7 @@ internal class Gd.Target {
     public int height;
     public int used_width;
     public int used_height;
+    public bool reusable;
     public int fd = -1;
     public uint32 fourcc;
     public uint64 modifier;

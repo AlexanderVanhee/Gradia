@@ -32,6 +32,8 @@ string? take_startup_screenshot (Xdp.ScreenshotFlags flags, int delay_ms) {
 }
 
 int main (string[] args) {
+    // Keeps glibc from raising the threshold, so freed image buffers go back to the system
+    Malloc.set_option (Malloc.MMAP_THRESHOLD, 1024 * 1024);
     Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.LOCALE_DIR);
     Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
     Intl.textdomain (Config.GETTEXT_PACKAGE);
