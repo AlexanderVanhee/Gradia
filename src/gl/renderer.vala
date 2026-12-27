@@ -9,6 +9,7 @@ public class Gd.Renderer : Object, Painter {
     private static Renderer? instance;
     private static Mutex released_lock;
     private static uint[] released;
+    private static bool reclaim_scheduled;
 
     private Gdk.GLContext context;
     private Program image_program;
@@ -728,13 +729,22 @@ public class Gd.Renderer : Object, Painter {
     private static void on_release (void* data) {
         released_lock.lock ();
         released += (uint) (ulong) data;
+        var schedule = !reclaim_scheduled;
+        reclaim_scheduled = true;
         released_lock.unlock ();
+        if (schedule)
+            Idle.add (() => {
+                instance.context.make_current ();
+                instance.reclaim ();
+                return Source.REMOVE;
+            });
     }
 
     private void reclaim () {
         released_lock.lock ();
         var ids = (owned) released;
         released = {};
+        reclaim_scheduled = false;
         released_lock.unlock ();
         foreach (var id in ids) {
             if (uploaded.remove (id)) {
