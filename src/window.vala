@@ -23,7 +23,14 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
 
     public Composition composition { get; private set; }
     public ImageStack image_bin { get; private set; }
-    public ImageSidebar sidebar { get; private set; }
+    private ImageSidebar? _sidebar;
+    public ImageSidebar sidebar {
+        get {
+            if (_sidebar == null)
+                setup_sidebar ();
+            return _sidebar;
+        }
+    }
     public ExportManager export_manager { get; private set; }
     public ImportManager import_manager { get; private set; }
     private WelcomePage? welcome_content;
@@ -64,13 +71,8 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         import_manager = new ImportManager (this);
 
         setup_image_stack ();
-        setup_sidebar ();
-        bind_composition ();
-
-        split_view.sidebar = sidebar;
         split_view.content = image_bin;
         image_bin.stack.hexpand = true;
-        sidebar.hexpand = false;
 
         close_request.connect (on_close_request);
     }
@@ -82,8 +84,10 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
     }
 
     private void setup_sidebar () {
-        sidebar = new ImageSidebar () { visible = false };
-        sidebar.set_size_request (SIDEBAR_WIDTH, -1);
+        _sidebar = new ImageSidebar () { visible = false, hexpand = false };
+        _sidebar.set_size_request (SIDEBAR_WIDTH, -1);
+        bind_composition ();
+        split_view.sidebar = _sidebar;
     }
 
     private void bind_composition () {
