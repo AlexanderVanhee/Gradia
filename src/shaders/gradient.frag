@@ -46,7 +46,7 @@ void main() {
     if (u_kind == 3) {
         vec4 c = mesh((v_canvas - u_rect.xy) / size);
         vec3 rgb = c.rgb / max(c.a, 1e-5);
-        float noise = hash12(gl_FragCoord.xy) - 0.5;
+        float noise = hash12(floor(v_canvas) + 0.5) - 0.5;
         float g = 0.5 + noise * 0.7 * u_grain;
         rgb = (1.0 - 2.0 * g) * rgb * rgb + 2.0 * g * rgb + noise / 255.0;
         frag_color = vec4(clamp(rgb, 0.0, 1.0) * c.a, c.a) * clip_mask();
