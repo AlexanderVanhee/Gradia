@@ -2,7 +2,8 @@ public class Gd.ZoomController : Gtk.Widget {
     public const double MIN_ZOOM = 0.25;
     public const double MAX_ZOOM = 5;
     private const uint ANIMATION_DURATION = 150;
-    private const double SCROLL_SPEED = 30;
+    private const double WHEEL_SCROLL_SPEED = 30;
+    private const double TOUCHPAD_SCROLL_SPEED = 2.5;
     private const double OVERPAN = 0.1;
 
     private double _zoom_level = 1;
@@ -152,10 +153,11 @@ public class Gd.ZoomController : Gtk.Widget {
         if (is_unzoomed ())
             return Gdk.EVENT_PROPAGATE;
 
+        var speed = controller.get_unit () == Gdk.ScrollUnit.SURFACE ? TOUCHPAD_SCROLL_SPEED : WHEEL_SCROLL_SPEED;
         if (shift)
-            set_view (_zoom_level, pan_x - dy * SCROLL_SPEED, pan_y - dx * SCROLL_SPEED);
+            set_view (_zoom_level, pan_x - dy * speed, pan_y - dx * speed);
         else
-            set_view (_zoom_level, pan_x - dx * SCROLL_SPEED, pan_y - dy * SCROLL_SPEED);
+            set_view (_zoom_level, pan_x - dx * speed, pan_y - dy * speed);
         return Gdk.EVENT_PROPAGATE;
     }
 
