@@ -29,6 +29,8 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/color-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/image-alt-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/arrow1-top-right-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/double-arrow-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/draw-line-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/clipboard-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/columns-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/edit-symbolic.svg</file>

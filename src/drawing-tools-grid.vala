@@ -72,6 +72,10 @@ public class Gd.DrawingToolsGrid : Gtk.Grid {
         select_tool (mode);
     }
 
+    public void set_tool_icon (DrawingMode mode, string icon_name) {
+        buttons[mode].icon_name = icon_name;
+    }
+
     public void set_secondary_highlight_tool (int mode) {
         foreach (var button in buttons) {
             button.add_css_class ("flat");

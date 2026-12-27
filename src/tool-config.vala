@@ -116,13 +116,11 @@ public enum Gd.LineStyle {
     ARROW,
     DOUBLE_ARROW;
 
-    public const LineStyle[] ALL = { LINE, ARROW, DOUBLE_ARROW };
-
-    public string label () {
+    public string icon_name () {
         switch (this) {
-        case LINE: return _("Line");
-        case DOUBLE_ARROW: return _("Double Arrow");
-        default: return _("Arrow");
+        case LINE: return "draw-line-symbolic";
+        case DOUBLE_ARROW: return "double-arrow-symbolic";
+        default: return "arrow1-top-right-symbolic";
         }
     }
 

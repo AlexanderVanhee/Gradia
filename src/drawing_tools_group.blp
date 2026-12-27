@@ -74,9 +74,29 @@ template $GdDrawingToolsGroup: Box {
       StackPage {
         name: "line";
 
-        child: $GdLineStyleDropdown line_style_dropdown {
+        child: DropDown line_style_dropdown {
           margin-top: 6;
-          notify::line-style => $on_line_style_changed();
+          notify::selected => $on_line_style_changed();
+
+          model: StringList {
+            strings [
+              _("Line"),
+              _("Arrow"),
+              _("Double Arrow"),
+            ]
+          };
+
+          factory: BuilderListItemFactory {
+            template ListItem {
+              accessible-label: bind template.item as <StringObject>.string;
+
+              child: $GdLinePreview {
+                line-style: bind template.position;
+                height-request: 20;
+                hexpand: true;
+              };
+            }
+          };
         };
       }
 
