@@ -88,6 +88,8 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
             } catch (FileError e) {
                 warning ("Could not update the background setting: %s", e.message);
             }
+            if (enabled)
+                yield request_screenshot_permission ();
             App.call_daemon (enabled ? "Ping" : "Quit");
             return;
         }
@@ -101,10 +103,23 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
         } catch (Error e) {
             warning ("Background request failed: %s", e.message);
         }
+        if (enabled)
+            yield request_screenshot_permission ();
         App.call_daemon (enabled ? "Ping" : "Quit");
         SignalHandler.block (background_switch, background_handler);
         background_switch.active = enabled;
         SignalHandler.unblock (background_switch, background_handler);
+    }
+
+    private async void request_screenshot_permission () {
+        try {
+            var uri = yield new Xdp.Portal ().take_screenshot (Xdp.parent_new_gtk ((Gtk.Window) get_root ()),
+                                                               Xdp.ScreenshotFlags.NONE, null);
+            if (uri != null)
+                yield File.new_for_uri (uri).delete_async (Priority.DEFAULT, null);
+        } catch (Error e) {
+            warning ("Screenshot permission request failed: %s", e.message);
+        }
     }
 
     [GtkCallback]
