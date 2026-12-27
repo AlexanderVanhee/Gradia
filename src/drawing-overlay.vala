@@ -311,6 +311,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     public void clear_drawing () {
         editor.cancel ();
         screenshot.key = "";
+        screenshot.set_image (null, null);
         actions.clear ();
         selection.clear ();
         history.clear ();
