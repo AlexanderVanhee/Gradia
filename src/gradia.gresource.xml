@@ -34,7 +34,6 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/edit-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/box-small-outline-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/circle-outline-thick-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/draw-line-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/text-insert2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/pointer-primary-click-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screenshooter-symbolic.svg</file>

@@ -345,7 +345,8 @@ public class Gd.HighlighterAction : StrokeAction {
     }
 }
 
-public abstract class Gd.SegmentAction : DrawingAction {
+public class Gd.ArrowAction : DrawingAction {
+    private const float HEAD_SIZE = 3 * 1.75f;
     private const int CURVE_STEPS = 32;
     private const float BEND_SNAP = 10;
 
@@ -353,7 +354,7 @@ public abstract class Gd.SegmentAction : DrawingAction {
     public Graphene.Point end;
     public Graphene.Point bend;
 
-    protected SegmentAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
+    public ArrowAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
         Object (options: options);
         this.start = start;
         this.end = constrain ? axis_aligned (start, end) : end;
@@ -366,7 +367,7 @@ public abstract class Gd.SegmentAction : DrawingAction {
         return { start.x, end.y };
     }
 
-    protected float line_width {
+    private float line_width {
         get { return options.size * 1.75f; }
     }
 
@@ -374,16 +375,18 @@ public abstract class Gd.SegmentAction : DrawingAction {
         get { return start.distance (bend, null, null) + bend.distance (end, null, null); }
     }
 
-    protected abstract float padding { get; }
+    private float padding {
+        get { return options.line_style == LineStyle.LINE ? line_width / 2 : options.size * HEAD_SIZE * 0.6f; }
+    }
 
-    protected Graphene.Point point_at (float t) {
+    private Graphene.Point point_at (float t) {
         var middle = Geometry.midpoint (start, end);
         var bulge = 4 * t * (1 - t);
         return { start.x + (end.x - start.x) * t + (bend.x - middle.x) * bulge,
                  start.y + (end.y - start.y) * t + (bend.y - middle.y) * bulge };
     }
 
-    protected Graphene.Point[] path () {
+    private Graphene.Point[] path () {
         if (bend.near (Geometry.midpoint (start, end), 0.01f))
             return { start, end };
         var points = new Graphene.Point[CURVE_STEPS + 1];
@@ -425,22 +428,10 @@ public abstract class Gd.SegmentAction : DrawingAction {
     }
 
     protected override void copy_from (DrawingAction other) {
-        var o = (SegmentAction) other;
+        var o = (ArrowAction) other;
         start = o.start;
         end = o.end;
         bend = o.bend;
-    }
-}
-
-public class Gd.ArrowAction : SegmentAction {
-    private const float HEAD_SIZE = 3 * 1.75f;
-
-    public ArrowAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
-        base (start, end, constrain, options);
-    }
-
-    protected override float padding {
-        get { return options.size * HEAD_SIZE * 0.6f; }
     }
 
     public override void paint (Painter painter, double raster_scale) {
@@ -448,36 +439,24 @@ public class Gd.ArrowAction : SegmentAction {
         if (distance < 2)
             return;
         var head = options.size * HEAD_SIZE * (distance / 120).clamp (0.3, 1.0);
-        var from = point_at (0.9f);
-        var direction = Math.atan2 (end.y - from.y, end.x - from.x);
-        Graphene.Point left = { (float) (end.x + head * Math.cos (direction + Math.PI - Math.PI / 6)),
-                                (float) (end.y + head * Math.sin (direction + Math.PI - Math.PI / 6)) };
-        Graphene.Point right = { (float) (end.x + head * Math.cos (direction + Math.PI + Math.PI / 6)),
-                                 (float) (end.y + head * Math.sin (direction + Math.PI + Math.PI / 6)) };
         painter.polyline (path (), options.primary_color, line_width);
-        painter.polyline ({ left, end, right }, options.primary_color, line_width);
+        if (options.line_style.has_end_head ())
+            paint_head (painter, end, point_at (0.9f), head);
+        if (options.line_style.has_start_head ())
+            paint_head (painter, start, point_at (0.1f), head);
+    }
+
+    private void paint_head (Painter painter, Graphene.Point tip, Graphene.Point from, double size) {
+        var direction = Math.atan2 (from.y - tip.y, from.x - tip.x);
+        Graphene.Point left = { (float) (tip.x + size * Math.cos (direction - Math.PI / 6)),
+                                (float) (tip.y + size * Math.sin (direction - Math.PI / 6)) };
+        Graphene.Point right = { (float) (tip.x + size * Math.cos (direction + Math.PI / 6)),
+                                 (float) (tip.y + size * Math.sin (direction + Math.PI / 6)) };
+        painter.polyline ({ left, tip, right }, options.primary_color, line_width);
     }
 
     protected override DrawingAction create_copy () {
         return new ArrowAction (start, end, false, options.copy ()) { bend = bend };
-    }
-}
-
-public class Gd.LineAction : SegmentAction {
-    public LineAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
-        base (start, end, constrain, options);
-    }
-
-    protected override float padding {
-        get { return line_width / 2; }
-    }
-
-    public override void paint (Painter painter, double raster_scale) {
-        painter.polyline (path (), options.primary_color, line_width);
-    }
-
-    protected override DrawingAction create_copy () {
-        return new LineAction (start, end, false, options.copy ()) { bend = bend };
     }
 }
 

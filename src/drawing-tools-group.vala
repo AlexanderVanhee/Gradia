@@ -9,6 +9,7 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
     [GtkChild] private unowned SimpleColorPicker outline_2;
     [GtkChild] private unowned DrawingToolsGrid drawing_tools_grid;
     [GtkChild] private unowned FontDropdown font_dropdown;
+    [GtkChild] private unowned LineStyleDropdown line_style_dropdown;
 
     private ToolOptionsManager tool_manager = new ToolOptionsManager ();
     private ToolLayout? current_tool_layout = null;
@@ -85,6 +86,7 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
             picker.color = option.fill_color;
         outline_2.color = option.border_color;
         font_dropdown.font = option.font;
+        line_style_dropdown.line_style = option.line_style;
 
         updating_ui = false;
     }
@@ -194,6 +196,17 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
         if (option == null)
             return;
         option.font = font_dropdown.font;
+        apply_changes ();
+    }
+
+    [GtkCallback]
+    private void on_line_style_changed () {
+        if (updating_ui)
+            return;
+        var option = active_tool_option ();
+        if (option == null)
+            return;
+        option.line_style = line_style_dropdown.line_style;
         apply_changes ();
     }
 

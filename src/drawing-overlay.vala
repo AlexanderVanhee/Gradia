@@ -496,10 +496,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private Graphene.Point? bend_knob () {
-        var segment = selection.single as SegmentAction;
-        if (segment == null || segment.length * units_scale () / ui_unit () < MIN_BEND_SPAN)
+        var arrow = selection.single as ArrowAction;
+        if (arrow == null || arrow.length * units_scale () / ui_unit () < MIN_BEND_SPAN)
             return null;
-        return units_to_widget (segment.to_world (segment.bend));
+        return units_to_widget (arrow.to_world (arrow.bend));
     }
 
     private Handle handle_at (double x, double y) {
@@ -700,8 +700,6 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             return pending_highlight (options);
         case DrawingMode.ARROW:
             return new ArrowAction (start_point, end_point, constrain, options);
-        case DrawingMode.LINE:
-            return new LineAction (start_point, end_point, constrain, options);
         case DrawingMode.SQUARE:
             return new RectAction (start_point, end_point, constrain, options);
         case DrawingMode.CIRCLE:

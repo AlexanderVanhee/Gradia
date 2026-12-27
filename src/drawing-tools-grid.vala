@@ -7,7 +7,7 @@ public class Gd.DrawingToolsGrid : Gtk.Grid {
 
     construct {
         row_spacing = 9;
-        column_spacing = 7;
+        column_spacing = 18;
         column_homogeneous = true;
         row_homogeneous = true;
 
@@ -26,16 +26,6 @@ public class Gd.DrawingToolsGrid : Gtk.Grid {
             buttons[mode] = button;
             attach (button, layout.column, layout.row, 1, 1);
         }
-
-        var stamp = new Gtk.Button.from_icon_name ("face-smile-big-symbolic") {
-            tooltip_text = _("Stamp"),
-            sensitive = false,
-            width_request = 40,
-            height_request = 40,
-            css_classes = { "flat", "circular" }
-        };
-        ((Gtk.Image) stamp.get_first_child ()).pixel_size = 18;
-        attach (stamp, 5, 0, 1, 1);
 
         ulong handler = 0;
         handler = realize.connect (() => {

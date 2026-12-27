@@ -59,10 +59,8 @@ public class Gd.ToolLayout : Object {
         text.primary_color_list = text_colors ();
         text.secondary_color_list = text_background_colors ();
 
-        var line = make (LINE, "draw-line-symbolic", 3, 0);
-        line.has_scale = line.has_primary_color = true;
-
-        var arrow = make (ARROW, "arrow1-top-right-symbolic", 4, 0);
+        var arrow = make (ARROW, "arrow1-top-right-symbolic", 3, 0);
+        arrow.shown_stack = "line";
         arrow.has_scale = arrow.has_primary_color = true;
 
         var square = make (SQUARE, "box-small-outline-symbolic", 0, 1);
@@ -73,7 +71,7 @@ public class Gd.ToolLayout : Object {
         circle.shown_stack = "fill";
         circle.has_scale = circle.has_primary_color = true;
 
-        var highlighter = make (HIGHLIGHTER, "marker-symbolic", 2, 1);
+        var highlighter = make (HIGHLIGHTER, "marker-symbolic", 4, 0);
         highlighter.has_primary_color = true;
         highlighter.primary_color_list = {
             { { 0.88f, 0.11f, 0.14f, 0.4f }, _("Red") },
@@ -84,19 +82,19 @@ public class Gd.ToolLayout : Object {
             { { 1.0f, 1.0f, 1.0f, 0.4f }, _("White") }
         };
 
-        var censor = make (CENSOR, "checkerboard-big-symbolic", 3, 1);
+        var censor = make (CENSOR, "checkerboard-big-symbolic", 2, 1);
         censor.has_scale = true;
 
-        var number = make (NUMBER, "one-circle-symbolic", 4, 1);
+        var number = make (NUMBER, "one-circle-symbolic", 3, 1);
         number.shown_stack = "fill";
         number.has_scale = number.has_primary_color = true;
         number.match_primary_to_secondary = true;
         number.primary_color_list = text_colors ();
         number.secondary_color_list = text_background_colors ();
 
-        var spotlight = make (SPOTLIGHT, "display-brightness-symbolic", 5, 1);
+        var spotlight = make (SPOTLIGHT, "display-brightness-symbolic", 4, 1);
 
-        all = { select, pen, text, line, arrow, square, circle, highlighter, censor, number, spotlight };
+        all = { select, pen, text, arrow, highlighter, square, circle, censor, number, spotlight };
         return all;
     }
 

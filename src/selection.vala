@@ -255,10 +255,10 @@ public class Gd.SelectionTransform : Object {
     }
 
     private void bend (Graphene.Point pointer) {
-        var segment = (SegmentAction) targets[0];
-        segment.restore (originals[0]);
-        var from = segment.to_world (segment.bend);
-        segment.bend_to ({ from.x + pointer.x - start.x, from.y + pointer.y - start.y });
+        var arrow = (ArrowAction) targets[0];
+        arrow.restore (originals[0]);
+        var from = arrow.to_world (arrow.bend);
+        arrow.bend_to ({ from.x + pointer.x - start.x, from.y + pointer.y - start.y });
         modified = true;
     }
 

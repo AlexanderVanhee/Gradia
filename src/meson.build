@@ -29,6 +29,7 @@ gradia_sources = files(
   'image-io.vala',
   'image-sidebar.vala',
   'image-stack.vala',
+  'line-style-dropdown.vala',
   'loaded-image.vala',
   'main.vala',
   'mesh-gradient-dialog.vala',
