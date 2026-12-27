@@ -6,6 +6,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private const float TILT_RADIUS = 16;
     private const float TILT_DOT_RADIUS = 5;
     private const float MIN_TILT_SPAN = 72;
+    private const float MIN_BEND_SPAN = 48;
     private const float MIN_EDGE_HANDLE_SPAN = 36;
     private const float PASTE_OFFSET = 24;
     private const float MIN_SPOTLIGHT_SIZE = 24;
@@ -494,11 +495,21 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return float.min (box.width, box.height) * (float) units_scale () / ui_unit () >= MIN_TILT_SPAN;
     }
 
+    private Graphene.Point? bend_knob () {
+        var arrow = selection.single as ArrowAction;
+        if (arrow == null || arrow.length * units_scale () / ui_unit () < MIN_BEND_SPAN)
+            return null;
+        return units_to_widget (arrow.to_world (arrow.bend));
+    }
+
     private Handle handle_at (double x, double y) {
         if (selection.is_empty || editor.active)
             return Handle.NONE;
         var box = selection.box ();
         var reach = HANDLE_HIT * ui_unit ();
+        var bend = bend_knob ();
+        if (bend != null && Math.hypot (bend.x - x, bend.y - y) <= reach)
+            return Handle.BEND;
         var knob = rotate_knob (all_to_widget (box.corners ()));
         if (Math.hypot (knob.x - x, knob.y - y) <= ROTATE_RADIUS * ui_unit ())
             return Handle.ROTATE;
@@ -689,8 +700,6 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             return pending_highlight (options);
         case DrawingMode.ARROW:
             return new ArrowAction (start_point, end_point, constrain, options);
-        case DrawingMode.LINE:
-            return new LineAction (start_point, end_point, constrain, options);
         case DrawingMode.SQUARE:
             return new RectAction (start_point, end_point, constrain, options);
         case DrawingMode.CIRCLE:
@@ -729,7 +738,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         if (editor.active && editor.text.hit (p))
             return "text";
         var handle = transform != null ? transform.handle : handle_at (x, y);
-        if (handle == Handle.ROTATE || handle == Handle.TILT)
+        if (handle == Handle.ROTATE || handle == Handle.TILT || handle == Handle.BEND)
             return transform != null ? "grabbing" : "grab";
         if (handle.is_resize ())
             return resize_cursor (handle, selection.box ().angle);
@@ -912,6 +921,9 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         foreach (var handle in visible_handles (box))
             snapshot_handle (snapshot, units_to_widget (box.handle_point (handle)), accent);
         snapshot_rotate_button (snapshot, knob, accent);
+        var bend = bend_knob ();
+        if (bend != null)
+            snapshot_handle (snapshot, bend, accent);
         if (tilt_knob_visible (box))
             snapshot_tilt_knob (snapshot, box, selection.single, accent);
     }

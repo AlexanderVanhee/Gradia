@@ -2,7 +2,6 @@ public enum Gd.DrawingMode {
     SELECT,
     PEN,
     TEXT,
-    LINE,
     ARROW,
     SQUARE,
     CIRCLE,
@@ -11,14 +10,13 @@ public enum Gd.DrawingMode {
     NUMBER,
     SPOTLIGHT;
 
-    public const DrawingMode[] ALL = { SELECT, PEN, TEXT, LINE, ARROW, SQUARE, CIRCLE, HIGHLIGHTER, CENSOR, NUMBER, SPOTLIGHT };
+    public const DrawingMode[] ALL = { SELECT, PEN, TEXT, ARROW, SQUARE, CIRCLE, HIGHLIGHTER, CENSOR, NUMBER, SPOTLIGHT };
 
     public string to_name () {
         switch (this) {
         case SELECT: return "SELECT";
         case PEN: return "PEN";
         case TEXT: return "TEXT";
-        case LINE: return "LINE";
         case ARROW: return "ARROW";
         case SQUARE: return "SQUARE";
         case CIRCLE: return "CIRCLE";
@@ -40,7 +38,6 @@ public enum Gd.DrawingMode {
         switch (this) {
         case PEN: return _("Pen");
         case ARROW: return _("Arrow");
-        case LINE: return _("Line");
         case SQUARE: return _("Rectangle");
         case CIRCLE: return _("Oval");
         case TEXT: return _("Text");
@@ -57,8 +54,7 @@ public enum Gd.DrawingMode {
         case SELECT: return { "0", "KP_0", "grave", "s" };
         case PEN: return { "1", "KP_1", "d", "p" };
         case TEXT: return { "2", "KP_2", "t" };
-        case LINE: return { "3", "KP_3", "l" };
-        case ARROW: return { "4", "KP_4", "a" };
+        case ARROW: return { "3", "KP_3", "4", "KP_4", "a", "l" };
         case SQUARE: return { "5", "KP_5", "r" };
         case CIRCLE: return { "6", "KP_6", "o" };
         case HIGHLIGHTER: return { "7", "KP_7", "h" };
@@ -115,6 +111,28 @@ public enum Gd.PenStyle {
     }
 }
 
+public enum Gd.LineStyle {
+    LINE,
+    ARROW,
+    DOUBLE_ARROW;
+
+    public string icon_name () {
+        switch (this) {
+        case LINE: return "draw-line-symbolic";
+        case DOUBLE_ARROW: return "double-arrow-symbolic";
+        default: return "arrow1-top-right-symbolic";
+        }
+    }
+
+    public bool has_end_head () {
+        return this != LINE;
+    }
+
+    public bool has_start_head () {
+        return this == DOUBLE_ARROW;
+    }
+}
+
 public class Gd.ToolOption : Object {
     public DrawingMode mode { get; set; }
     public int size { get; set; default = 14; }
@@ -123,6 +141,7 @@ public class Gd.ToolOption : Object {
     public Gdk.RGBA border_color { get; set; default = { 0, 0, 0, 0 }; }
     public string font { get; set; default = "Adwaita Sans"; }
     public PenStyle pen_style { get; set; }
+    public LineStyle line_style { get; set; default = LineStyle.ARROW; }
     public int corner_radius { get; set; }
     public int shadow_strength { get; set; }
     public bool auto_balance { get; set; }
@@ -139,6 +158,7 @@ public class Gd.ToolOption : Object {
         option.border_color = border_color;
         option.font = font;
         option.pen_style = pen_style;
+        option.line_style = line_style;
         option.corner_radius = corner_radius;
         option.shadow_strength = shadow_strength;
         option.auto_balance = auto_balance;
@@ -151,14 +171,15 @@ public class Gd.ToolOption : Object {
         fill_color = other.fill_color;
         border_color = other.border_color;
         font = other.font;
+        line_style = other.line_style;
         corner_radius = other.corner_radius;
         shadow_strength = other.shadow_strength;
         auto_balance = other.auto_balance;
     }
 
     public string key () {
-        return "%d|%s|%s|%s|%s|%d|%d|%d|%d".printf (size, primary_color.to_string (), fill_color.to_string (),
-                                                 border_color.to_string (), font, pen_style, corner_radius,
+        return "%d|%s|%s|%s|%s|%d|%d|%d|%d|%d".printf (size, primary_color.to_string (), fill_color.to_string (),
+                                                 border_color.to_string (), font, pen_style, line_style, corner_radius,
                                                  shadow_strength, (int) auto_balance);
     }
 
@@ -190,6 +211,7 @@ public class Gd.ToolOption : Object {
         add_color (b, "fill_color", fill_color);
         add_color (b, "border_color", border_color);
         b.set_member_name ("font").add_string_value (font);
+        b.set_member_name ("line_style").add_int_value (line_style);
         b.end_object ();
         return Json.to_string (b.get_root (), false);
     }
@@ -204,6 +226,7 @@ public class Gd.ToolOption : Object {
         option.fill_color = read_color (obj, "fill_color", { 0, 0, 0, 1 });
         option.border_color = read_color (obj, "border_color", { 0, 0, 0, 1 });
         option.font = obj.get_string_member_with_default ("font", "Adwaita Sans");
+        option.line_style = (LineStyle) obj.get_int_member_with_default ("line_style", LineStyle.ARROW).clamp (LineStyle.LINE, LineStyle.DOUBLE_ARROW);
         return option;
     }
 }

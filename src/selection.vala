@@ -3,6 +3,7 @@ public enum Gd.Handle {
     MOVE,
     ROTATE,
     TILT,
+    BEND,
     NORTH,
     NORTH_EAST,
     EAST,
@@ -198,6 +199,8 @@ public class Gd.SelectionTransform : Object {
             rotate (pointer, constrain);
         else if (handle == Handle.TILT)
             tilt (pointer, constrain);
+        else if (handle == Handle.BEND)
+            bend (pointer);
         else
             resize (pointer, constrain || lock_aspect);
     }
@@ -248,6 +251,14 @@ public class Gd.SelectionTransform : Object {
         targets[0].restore (original);
         targets[0].tilt_to (original.tilt_x + dy / reach * DrawingAction.MAX_TILT,
                             original.tilt_y + dx / reach * DrawingAction.MAX_TILT);
+        modified = true;
+    }
+
+    private void bend (Graphene.Point pointer) {
+        var arrow = (ArrowAction) targets[0];
+        arrow.restore (originals[0]);
+        var from = arrow.to_world (arrow.bend);
+        arrow.bend_to ({ from.x + pointer.x - start.x, from.y + pointer.y - start.y });
         modified = true;
     }
 

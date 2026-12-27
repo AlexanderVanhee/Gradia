@@ -47,6 +47,7 @@ public class Gd.App : Adw.Application {
         typeof (QuickColorPicker).ensure ();
         typeof (SimpleColorPicker).ensure ();
         typeof (FontDropdown).ensure ();
+        typeof (LinePreview).ensure ();
         typeof (AspectRatioButton).ensure ();
         typeof (AspectRatioSelector).ensure ();
         typeof (BackgroundSelector).ensure ();
