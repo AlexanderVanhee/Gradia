@@ -250,24 +250,30 @@ public class Gd.GradientBackground : Background {
 public class Gd.ImageBackground : Background {
     public string? file_path { get; private set; }
     public Gdk.Texture? texture { get; private set; }
+    private bool loading;
 
     public static string saved_image_path () {
         return Path.build_filename (Environment.get_user_cache_dir (), "gradia", "last_image.png");
     }
 
-    public ImageBackground (string? file_path = null) {
+    public ImageBackground () {
         DirUtils.create_with_parents (Path.get_dirname (saved_image_path ()), 0755);
+    }
 
-        var path = file_path;
-        if (path == null && FileUtils.test (saved_image_path (), FileTest.EXISTS))
+    public void ensure_loaded () {
+        if (texture != null || loading)
+            return;
+        string? path = null;
+        if (FileUtils.test (saved_image_path (), FileTest.EXISTS))
             path = saved_image_path ();
-        else if (path == null && AppConstants.PRESET_IMAGES.length > 0)
+        else if (AppConstants.PRESET_IMAGES.length > 0)
             path = AppConstants.PRESET_IMAGES[0];
         if (path != null)
             load_initial.begin (path);
     }
 
     private async void load_initial (string path) {
+        loading = true;
         var loaded = new ImageBackground.empty ();
         new Thread<void> ("load-background", () => {
             try {
@@ -278,6 +284,7 @@ public class Gd.ImageBackground : Background {
             Idle.add (load_initial.callback);
         });
         yield;
+        loading = false;
         if (texture != null || loaded.texture == null)
             return;
         file_path = loaded.file_path;

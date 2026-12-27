@@ -34,6 +34,7 @@ public class Gd.BackgroundSelector : Adw.Bin {
 
         solid.changed.connect (() => settings.solid_state = solid.to_json ());
         gradient.changed.connect (() => settings.gradient_state = gradient.to_json ());
+        image.changed.connect (update_current_background);
 
         stack.add_named (new SolidSelector (solid), "solid");
         stack.add_named (new GradientSelector (gradient), "gradient");
@@ -55,7 +56,9 @@ public class Gd.BackgroundSelector : Adw.Bin {
             current_background = gradient;
             break;
         case "image":
-            current_background = image;
+            image.ensure_loaded ();
+            if (image.texture != null)
+                current_background = image;
             break;
         default:
             current_background = null;

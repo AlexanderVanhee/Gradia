@@ -96,7 +96,11 @@ public class Gd.ImagePresetButton : BasePresetButton {
                 vexpand = true
             };
             bin.child = picture;
-            load_preset.begin (path, bin, picture);
+            ulong handler = 0;
+            handler = preset_popover.map.connect (() => {
+                preset_popover.disconnect (handler);
+                load_preset.begin (path, bin, picture);
+            });
             append_labeled (bin, image_label (path));
         }
     }
@@ -104,7 +108,8 @@ public class Gd.ImagePresetButton : BasePresetButton {
     private async void load_preset (string path, Adw.Bin bin, Gtk.Picture picture) {
         Gdk.Texture? texture = null;
         try {
-            texture = yield ImageIO.load_async (File.new_for_uri ("resource://" + path), 80, 60, picture);
+            var size = 80 * picture.scale_factor;
+            texture = yield ImageIO.load_async (File.new_for_uri ("resource://" + path), size, size, picture);
         } catch (Error e) {
             warning ("Error loading preset image %s: %s", path, e.message);
         }
