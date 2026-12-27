@@ -67,6 +67,12 @@ template $GdPreferencesWindow: Adw.PreferencesDialog {
         };
       }
 
+      Adw.SwitchRow close_after_copy_switch {
+        title: _("Close _After Copying");
+        use-underline: true;
+        subtitle: _("Close the window once the image is copied");
+      }
+
       Adw.SwitchRow overwrite_screenshot_switch {
         title: _("_Overwrite Last Screenshot on Close");
         use-underline: true;
