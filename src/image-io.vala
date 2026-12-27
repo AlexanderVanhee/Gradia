@@ -63,6 +63,16 @@ namespace Gd.ImageIO {
         return renderer.render_texture (snapshot.free_to_node (), bounds);
     }
 
+    public static Gdk.Texture thumbnail (Gdk.Texture texture, int size, Gsk.Renderer renderer) {
+        var scale = float.min (1, (float) size / int.max (texture.width, texture.height));
+        var width = float.max (1, Math.roundf (texture.width * scale));
+        var height = float.max (1, Math.roundf (texture.height * scale));
+        var bounds = Graphene.Rect ().init (Math.floorf ((size - width) / 2), Math.floorf ((size - height) / 2), width, height);
+        var snapshot = new Gtk.Snapshot ();
+        snapshot.append_scaled_texture (texture, Gsk.ScalingFilter.TRILINEAR, bounds);
+        return renderer.render_texture (snapshot.free_to_node (), Graphene.Rect ().init (0, 0, size, size));
+    }
+
     private static Gly.FrameRequest frame_request (Gly.Image image, int max_width, int max_height) {
         var request = new Gly.FrameRequest ();
         if (max_width > 0 && max_height > 0) {

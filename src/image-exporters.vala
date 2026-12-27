@@ -1,8 +1,8 @@
 [Compact]
 public class Gd.SystemNotifier {
-    public static void send_notification (string title, string body = "", string icon = "edit-copy-symbolic") {
+    public static void send_notification (string title, string body, Icon icon) {
         var notification = new Notification (title);
-        notification.set_icon (new ThemedIcon (icon));
+        notification.set_icon (icon);
         if (body != "")
             notification.set_body (body);
         Application.get_default ()?.send_notification ("screenshot-notification", notification);
@@ -10,6 +10,8 @@ public class Gd.SystemNotifier {
 }
 
 public class Gd.ExportManager : Object {
+    private const int NOTIFICATION_ICON_SIZE = 256;
+
     private weak MainWindow window;
 
     public ExportManager (MainWindow window) {
@@ -220,9 +222,18 @@ public class Gd.ExportManager : Object {
 
     private void copy_and_hold (Gdk.Texture texture) {
         Misc.copy_texture_to_clipboard (texture);
-        SystemNotifier.send_notification (_("Image Copied"), _("You can now paste it from the clipboard."), "edit-copy-symbolic");
+        SystemNotifier.send_notification (_("Image Copied"), _("You can now paste it from the clipboard."), thumbnail_icon (texture));
         window.show_close_confirmation = false;
         keep_clipboard_alive ();
+    }
+
+    private Icon thumbnail_icon (Gdk.Texture texture) {
+        try {
+            return new BytesIcon (ImageIO.encode (ImageIO.thumbnail (texture, NOTIFICATION_ICON_SIZE, window.get_renderer ())));
+        } catch (Error e) {
+            warning ("Failed to create notification thumbnail: %s", e.message);
+            return new ThemedIcon ("edit-copy-symbolic");
+        }
     }
 
     public async void close_handler (bool copy, bool save) {
@@ -241,7 +252,7 @@ public class Gd.ExportManager : Object {
             if (copy)
                 copy_and_hold (texture);
         } catch (Error e) {
-            SystemNotifier.send_notification (_("Close Operation Failed"), _("Failed to export image"), "dialog-error");
+            SystemNotifier.send_notification (_("Close Operation Failed"), _("Failed to export image"), new ThemedIcon ("dialog-error"));
             warning ("Error in close handler: %s", e.message);
         }
     }
