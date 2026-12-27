@@ -46,19 +46,19 @@ public class Gd.ColorSwatch : Gtk.Widget {
     }
 
     public override void snapshot (Gtk.Snapshot snapshot) {
-        var width = get_width ();
-        var height = get_height ();
-        var bounds = Graphene.Rect ().init (0, 0, width, height);
+        draw (snapshot, color, Graphene.Rect ().init (0, 0, get_width (), get_height ()), CHECKER_SIZE);
+    }
 
+    public static void draw (Gtk.Snapshot snapshot, Gdk.RGBA color, Graphene.Rect bounds, float checker) {
         var circle = Gsk.RoundedRect ();
-        circle.init_from_rect (bounds, float.min (width, height) / 2);
+        circle.init_from_rect (bounds, float.min (bounds.get_width (), bounds.get_height ()) / 2);
         snapshot.push_rounded_clip (circle);
 
         if (color.alpha < 1) {
             snapshot.append_color (CHECKER_DARK, bounds);
-            for (var y = 0; y * CHECKER_SIZE < height; y++)
-                for (var x = y % 2; x * CHECKER_SIZE < width; x += 2)
-                    snapshot.append_color (CHECKER_LIGHT, Graphene.Rect ().init (x * CHECKER_SIZE, y * CHECKER_SIZE, CHECKER_SIZE, CHECKER_SIZE));
+            for (var y = 0; y * checker < bounds.get_height (); y++)
+                for (var x = y % 2; x * checker < bounds.get_width (); x += 2)
+                    snapshot.append_color (CHECKER_LIGHT, Graphene.Rect ().init (bounds.get_x () + x * checker, bounds.get_y () + y * checker, checker, checker));
         }
         snapshot.append_color (color, bounds);
 

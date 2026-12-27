@@ -9,6 +9,7 @@ gradia_sources = files(
   'background-selector.vala',
   'background.vala',
   'capture-session.vala',
+  'capture-style-controls.vala',
   'capture-window.vala',
   'colors.vala',
   'composition.vala',

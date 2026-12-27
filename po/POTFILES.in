@@ -8,6 +8,7 @@ src/aspect-ratio-button.vala
 src/background-aspect-ratio-selector.vala
 src/background_selector.blp
 src/capture-session.vala
+src/capture-style-controls.vala
 src/capture-window.vala
 src/confirm_close_dialog.blp
 src/custom_provider_page.blp
