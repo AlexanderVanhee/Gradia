@@ -180,7 +180,7 @@ public abstract class Gd.DrawingAction : Object {
         changed ();
     }
 
-    private Graphene.Rect control_rect () {
+    protected virtual Graphene.Rect control_rect () {
         float x0 = float.MAX, y0 = float.MAX, x1 = -float.MAX, y1 = -float.MAX;
         map_points ((p) => {
             x0 = float.min (x0, p.x);
@@ -346,13 +346,18 @@ public class Gd.HighlighterAction : StrokeAction {
 }
 
 public abstract class Gd.SegmentAction : DrawingAction {
+    private const int CURVE_STEPS = 32;
+    private const float BEND_SNAP = 10;
+
     public Graphene.Point start;
     public Graphene.Point end;
+    public Graphene.Point bend;
 
     protected SegmentAction (Graphene.Point start, Graphene.Point end, bool constrain, ToolOption options) {
         Object (options: options);
         this.start = start;
         this.end = constrain ? axis_aligned (start, end) : end;
+        bend = Geometry.midpoint (this.start, this.end);
     }
 
     private static Graphene.Point axis_aligned (Graphene.Point start, Graphene.Point end) {
@@ -366,28 +371,64 @@ public abstract class Gd.SegmentAction : DrawingAction {
     }
 
     public double length {
-        get { return Math.hypot (end.x - start.x, end.y - start.y); }
+        get { return start.distance (bend, null, null) + bend.distance (end, null, null); }
     }
 
     protected abstract float padding { get; }
 
+    protected Graphene.Point point_at (float t) {
+        var middle = Geometry.midpoint (start, end);
+        var bulge = 4 * t * (1 - t);
+        return { start.x + (end.x - start.x) * t + (bend.x - middle.x) * bulge,
+                 start.y + (end.y - start.y) * t + (bend.y - middle.y) * bulge };
+    }
+
+    protected Graphene.Point[] path () {
+        if (bend.near (Geometry.midpoint (start, end), 0.01f))
+            return { start, end };
+        var points = new Graphene.Point[CURVE_STEPS + 1];
+        for (var i = 0; i <= CURVE_STEPS; i++)
+            points[i] = point_at ((float) i / CURVE_STEPS);
+        return points;
+    }
+
+    public void bend_to (Graphene.Point p) {
+        var anchor = to_world (start);
+        bend = to_local (p);
+        if (Geometry.segment_distance (bend, start, end) < BEND_SNAP)
+            bend = Geometry.midpoint (start, end);
+        var moved = to_world (start);
+        translate (anchor.x - moved.x, anchor.y - moved.y);
+        changed ();
+    }
+
     public override Graphene.Rect bounds () {
-        return Geometry.rect_of_points ({ start, end }, padding);
+        return Geometry.rect_of_points (path (), padding);
+    }
+
+    protected override Graphene.Rect control_rect () {
+        return Geometry.rect_of_points (path ());
     }
 
     protected override bool contains (Graphene.Point p) {
-        return Geometry.segment_distance (p, start, end) < 5 + line_width;
+        var points = path ();
+        for (var i = 1; i < points.length; i++)
+            if (Geometry.segment_distance (p, points[i - 1], points[i]) < 5 + line_width)
+                return true;
+        return false;
     }
 
     protected override void map_points (PointMap map) {
         start = map (start);
         end = map (end);
+        bend = map (bend);
     }
 
     protected override void copy_from (DrawingAction other) {
         var o = (SegmentAction) other;
         start = o.start;
         end = o.end;
+        bend = o.bend;
     }
 }
 
@@ -407,17 +448,18 @@ public class Gd.ArrowAction : SegmentAction {
         if (distance < 2)
             return;
         var head = options.size * HEAD_SIZE * (distance / 120).clamp (0.3, 1.0);
-        var direction = Math.atan2 (end.y - start.y, end.x - start.x);
+        var from = point_at (0.9f);
+        var direction = Math.atan2 (end.y - from.y, end.x - from.x);
         Graphene.Point left = { (float) (end.x + head * Math.cos (direction + Math.PI - Math.PI / 6)),
                                 (float) (end.y + head * Math.sin (direction + Math.PI - Math.PI / 6)) };
         Graphene.Point right = { (float) (end.x + head * Math.cos (direction + Math.PI + Math.PI / 6)),
                                  (float) (end.y + head * Math.sin (direction + Math.PI + Math.PI / 6)) };
-        painter.polyline ({ start, end }, options.primary_color, line_width);
+        painter.polyline (path (), options.primary_color, line_width);
         painter.polyline ({ left, end, right }, options.primary_color, line_width);
     }
 
     protected override DrawingAction create_copy () {
-        return new ArrowAction (start, end, false, options.copy ());
+        return new ArrowAction (start, end, false, options.copy ()) { bend = bend };
     }
 }
 
@@ -431,11 +473,11 @@ public class Gd.LineAction : SegmentAction {
     }
 
     public override void paint (Painter painter, double raster_scale) {
-        painter.polyline ({ start, end }, options.primary_color, line_width);
+        painter.polyline (path (), options.primary_color, line_width);
     }
 
     protected override DrawingAction create_copy () {
-        return new LineAction (start, end, false, options.copy ());
+        return new LineAction (start, end, false, options.copy ()) { bend = bend };
     }
 }
 
