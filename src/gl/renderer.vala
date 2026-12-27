@@ -169,6 +169,10 @@ public class Gd.Renderer : Object, Painter {
         }
         set_transform (Affine.identity ());
         evict_surfaces ();
+        if (!preview) {
+            base_layer.destroy ();
+            base_layer = null;
+        }
     }
 
     private Gdk.Texture render_internal (Document document, double scale, Graphene.Rect? region, bool preview,
@@ -715,6 +719,7 @@ public class Gd.Renderer : Object, Painter {
                     dmabuf_enabled = false;
             }
         }
+        target.reusable = bucket;
         target.used_width = w;
         target.used_height = h;
         return target;
@@ -742,6 +747,10 @@ public class Gd.Renderer : Object, Painter {
             Target target;
             if (!handed_out.steal_extended (id, null, out target))
                 continue;
+            if (!target.reusable) {
+                target.destroy ();
+                continue;
+            }
             pool.add (target);
             while (pool.length > POOL_LIMIT)
                 pool.steal_index (0).destroy ();
