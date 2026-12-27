@@ -346,7 +346,7 @@ public class Gd.HighlighterAction : StrokeAction {
 }
 
 public class Gd.ArrowAction : DrawingAction {
-    private const float HEAD_SIZE = 3 * 1.75f;
+    private const float HEAD_SIZE = 3;
     private const int CURVE_STEPS = 32;
     private const float BEND_SNAP = 10;
 
@@ -368,7 +368,7 @@ public class Gd.ArrowAction : DrawingAction {
     }
 
     private float line_width {
-        get { return options.size * 1.75f; }
+        get { return options.size; }
     }
 
     public double length {
