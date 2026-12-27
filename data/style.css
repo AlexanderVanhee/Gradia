@@ -366,7 +366,8 @@ window.capture .osd {
     background-clip: border-box;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 10px 20px;
+    font-weight: 600;
 }
 
 window.capture .toolbar.osd,
