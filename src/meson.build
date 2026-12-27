@@ -139,7 +139,7 @@ gradia_deps += [
   declare_dependency(include_directories: include_directories('gl'), link_with: static_library('gd-vk',
     'gl/vk-modifiers.c', dependencies: [dependency('glib-2.0'), dependency('vulkan')])),
 ]
-foreach vapi : ['epoxy', 'epoxy-egl', 'gbm', 'gd-vk']
+foreach vapi : ['epoxy', 'epoxy-egl', 'gbm', 'gd-vk', 'malloc']
   gradia_deps += meson.get_compiler('vala').find_library(vapi, dirs: meson.current_source_dir() / 'vapi')
 endforeach
 
