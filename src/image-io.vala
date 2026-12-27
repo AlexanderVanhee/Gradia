@@ -73,6 +73,16 @@ namespace Gd.ImageIO {
         return renderer.render_texture (snapshot.free_to_node (), Graphene.Rect ().init (0, 0, size, size));
     }
 
+    public static Gdk.Texture crop (Gdk.Texture texture, int x, int y, int width, int height) {
+        var pixels = new PixelBuffer (texture);
+        unowned uint8[] source = pixels.bytes.get_data ();
+        var row = width * 4;
+        var data = new uint8[(size_t) row * height];
+        for (var i = 0; i < height; i++)
+            Memory.copy (&data[(size_t) i * row], &source[(y + i) * pixels.stride + x * 4], row);
+        return new Gdk.MemoryTexture (width, height, Gdk.MemoryFormat.R8G8B8A8, new Bytes.take ((owned) data), row);
+    }
+
     private static Gly.FrameRequest frame_request (Gly.Image image, int max_width, int max_height) {
         var request = new Gly.FrameRequest ();
         if (max_width > 0 && max_height > 0) {

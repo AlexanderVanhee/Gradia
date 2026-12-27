@@ -348,3 +348,41 @@ angle-selector:focus-visible {
   padding-right: 4px;
   min-width: 0;
 }
+
+window.capture {
+    background: rgba(0, 0, 0, 0.004);
+}
+
+window.capture .osd {
+    color: #ffffff;
+    background-color: #2e2e33;
+    background-clip: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.capture-label {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.9);
+    background-clip: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 6px 12px;
+}
+
+window.capture .toolbar.osd,
+window.capture .toolbar.osd button {
+    border-radius: 999px;
+}
+
+.capture-fade {
+    transition: opacity 150ms ease-out;
+}
+
+.capture-fade.hidden {
+    opacity: 0;
+}
+
+window.capture .toolbar.capture-style {
+    padding-top: 11px;
+    padding-bottom: 11px;
+}

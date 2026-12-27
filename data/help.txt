@@ -8,6 +8,7 @@ Options:
                                 MODE can be:
                                   INTERACTIVE (default) - Interactive screenshot
                                   FULL - Full screen screenshot
+                                  OVERLAY - Select an area on top of the screen
   --delay=MILLISECONDS          Delay before taking screenshot (in milliseconds)
 
 Arguments:

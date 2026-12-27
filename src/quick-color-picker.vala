@@ -146,12 +146,6 @@ public class Gd.QuickColorPicker : Gtk.Box {
         update_selection ();
     }
 
-    public Gdk.RGBA? palette_color (int index) {
-        if (index < 0 || index >= palette.length)
-            return null;
-        return palette[index].color;
-    }
-
     private void pick_color (Gdk.RGBA picked) {
         color = picked;
         color_changed (picked);
@@ -241,10 +235,6 @@ public class Gd.SimpleColorPicker : Gtk.Button {
 
     public void set_color_list (NamedColor[]? colors) {
         swatches.set_color_list (colors ?? ColorPicker.base_colors (true));
-    }
-
-    public Gdk.RGBA? palette_color (int index) {
-        return swatches.palette_color (index);
     }
 
     private static bool is_set (Binding binding, Value from, ref Value to) {

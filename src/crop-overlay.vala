@@ -1,6 +1,10 @@
 public class Gd.CropOverlay : Gtk.Widget {
     private const float GRAB = 15;
+    private const float INNER_GRAB = 6;
     private const double MIN_SIZE = 16;
+    private const Gdk.RGBA DIM = { 0.2f, 0.2f, 0.2f, 0.6f };
+    public const Gdk.RGBA SHELL_DIM = { 0, 0, 0, 0.5f };
+    public const int HANDLE_SIZE = 24;
     private const uint LEFT = 1;
     private const uint TOP = 2;
     private const uint RIGHT = 4;
@@ -9,6 +13,11 @@ public class Gd.CropOverlay : Gtk.Widget {
 
     public bool interactive { get; set; default = false; }
     public double aspect_ratio { get; set; default = 0.0; }
+    public bool freehand { get; set; default = false; }
+    public bool handles_only { get; set; default = false; }
+    public bool dragging { get; private set; default = false; }
+
+    public signal void changed ();
 
     private Gtk.Picture? picture;
     private double x = 0;
@@ -20,11 +29,21 @@ public class Gd.CropOverlay : Gtk.Widget {
     private double sw;
     private double sh;
     private uint grabbed = 0;
+    private bool drawing = false;
+    private bool drawn = false;
 
     construct {
         var drag = new Gtk.GestureDrag ();
         drag.drag_begin.connect ((gesture, px, py) => {
             grabbed = edges_at (px, py);
+            drawing = freehand && grabbed == 0;
+            if (drawing) {
+                var img = image ();
+                sx = ((px - img.get_x ()) / img.get_width ()).clamp (0, 1);
+                sy = ((py - img.get_y ()) / img.get_height ()).clamp (0, 1);
+                gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+                return;
+            }
             if (grabbed == 0)
                 return;
             sx = x;
@@ -34,7 +53,12 @@ public class Gd.CropOverlay : Gtk.Widget {
             gesture.set_state (Gtk.EventSequenceState.CLAIMED);
         });
         drag.drag_update.connect (on_drag_update);
-        drag.drag_end.connect (() => grabbed = 0);
+        drag.drag_end.connect (() => {
+            grabbed = 0;
+            drawing = false;
+            dragging = false;
+            changed ();
+        });
         add_controller (drag);
 
         var motion = new Gtk.EventControllerMotion ();
@@ -50,6 +74,18 @@ public class Gd.CropOverlay : Gtk.Widget {
             queue_draw ();
         });
         notify["aspect-ratio"].connect (() => fit (w, h, x + w / 2, y + h / 2, 0));
+    }
+
+    public override bool contains (double px, double py) {
+        if (!handles_only)
+            return base.contains (px, py);
+        var edges = edges_at (px, py);
+        if (edges == 0 || edges == MOVE)
+            return false;
+        var c = crop ();
+        var dx = double.min ((px - c.get_x ()).abs (), (px - c.get_x () - c.get_width ()).abs ());
+        var dy = double.min ((py - c.get_y ()).abs (), (py - c.get_y () - c.get_height ()).abs ());
+        return Math.hypot (dx, dy) <= HANDLE_SIZE / 2 || !c.inset_r (INNER_GRAB, INNER_GRAB).contains_point ({ (float) px, (float) py });
     }
 
     public void set_picture_reference (Gtk.Picture picture) {
@@ -69,7 +105,7 @@ public class Gd.CropOverlay : Gtk.Widget {
     }
 
     public bool has_crop () {
-        return w != 1 || h != 1;
+        return freehand ? drawn : w != 1 || h != 1;
     }
 
     public void set_crop_rectangle (double x, double y, double width, double height) {
@@ -77,7 +113,16 @@ public class Gd.CropOverlay : Gtk.Widget {
         this.y = y;
         w = width;
         h = height;
+        drawn = true;
         clamp ();
+    }
+
+    public void clear () {
+        x = y = 0;
+        w = h = 1;
+        drawn = false;
+        queue_draw ();
+        changed ();
     }
 
     private Graphene.Rect image () {
@@ -115,10 +160,19 @@ public class Gd.CropOverlay : Gtk.Widget {
         x = x.clamp (0, 1 - w);
         y = y.clamp (0, 1 - h);
         queue_draw ();
+        changed ();
     }
 
     private void on_drag_update (double ox, double oy) {
         var img = image ();
+        if (drawing) {
+            var ex = (sx + ox / img.get_width ()).clamp (0, 1);
+            var ey = (sy + oy / img.get_height ()).clamp (0, 1);
+            dragging = true;
+            set_crop_rectangle (double.min (sx, ex), double.min (sy, ey), (ex - sx).abs (), (ey - sy).abs ());
+            return;
+        }
+        dragging = grabbed != 0;
         if (grabbed == 0 || img.get_width () <= 0 || img.get_height () <= 0)
             return;
         var dx = ox / img.get_width ();
@@ -135,7 +189,7 @@ public class Gd.CropOverlay : Gtk.Widget {
     }
 
     private uint edges_at (double px, double py) {
-        if (!interactive || picture?.paintable == null)
+        if (!interactive || picture?.paintable == null || (freehand && !drawn))
             return 0;
         var c = crop ();
         float l = c.get_x (), t = c.get_y (), r = l + c.get_width (), b = t + c.get_height ();
@@ -161,8 +215,13 @@ public class Gd.CropOverlay : Gtk.Widget {
     }
 
     public override void snapshot (Gtk.Snapshot snapshot) {
-        if (picture?.paintable == null || !has_crop ())
+        if (picture?.paintable == null)
             return;
+        if (!has_crop ()) {
+            if (freehand)
+                snapshot.append_color (SHELL_DIM, image ());
+            return;
+        }
         var s = (float) get_scale_factor ();
         var img = image ();
         var c = crop ();
@@ -171,13 +230,13 @@ public class Gd.CropOverlay : Gtk.Widget {
         float l = snap (c.get_x (), s), t = snap (c.get_y (), s);
         float r = snap (c.get_x () + c.get_width (), s), b = snap (c.get_y () + c.get_height (), s);
 
-        Gdk.RGBA dim = { 0.2f, 0.2f, 0.2f, 0.6f };
+        var dim = freehand ? SHELL_DIM : DIM;
         rect (snapshot, dim, x0, y0, x1 - x0, t - y0);
         rect (snapshot, dim, x0, b, x1 - x0, y1 - b);
         rect (snapshot, dim, x0, t, l - x0, b - t);
         rect (snapshot, dim, r, t, x1 - r, b - t);
 
-        Gdk.RGBA border = { 1, 1, 1, interactive ? 0.8f : 0.5f };
+        Gdk.RGBA border = { 1, 1, 1, freehand ? 1 : interactive ? 0.8f : 0.5f };
         rect (snapshot, border, l, t - 1, r - l, 2);
         rect (snapshot, border, l, b - 1, r - l, 2);
         rect (snapshot, border, l - 1, t, 2, b - t);
@@ -185,14 +244,30 @@ public class Gd.CropOverlay : Gtk.Widget {
         if (!interactive)
             return;
 
-        const float LW = 4, LL = 25;
         Gdk.RGBA white = { 1, 1, 1, 1 };
+        if (freehand) {
+            foreach (var x in new float[] { l, r })
+                foreach (var y in new float[] { t, b })
+                    round_handle (snapshot, white, x, y);
+            return;
+        }
+
+        const float LW = 4, LL = 25;
         for (var i = 0; i < 4; i++) {
             bool right = i == 1 || i == 2, bottom = i >= 2;
             float fx = right ? r : l, fy = bottom ? b : t;
             rect (snapshot, white, right ? fx - LL : fx - LW, bottom ? fy : fy - LW, LL + LW, LW);
             rect (snapshot, white, right ? fx : fx - LW, bottom ? fy - LL : fy - LW, LW, LL + LW);
         }
+    }
+
+    private static void round_handle (Gtk.Snapshot snapshot, Gdk.RGBA color, float x, float y) {
+        const float R = HANDLE_SIZE / 2;
+        var circle = Gsk.RoundedRect ().init_from_rect (Graphene.Rect ().init (x - R, y - R, HANDLE_SIZE, HANDLE_SIZE), R);
+        snapshot.append_outset_shadow (circle, { 0, 0, 0, 0.2f }, 0, 1, 2, 3);
+        snapshot.push_rounded_clip (circle);
+        snapshot.append_color (color, circle.bounds);
+        snapshot.pop ();
     }
 
     private static float snap (float v, float s) {
