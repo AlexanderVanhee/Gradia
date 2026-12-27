@@ -164,8 +164,12 @@ public class Gd.LoadedImage : Object {
         return yield prepare (new LoadedImage (file, file.get_basename (), origin), null);
     }
 
-    public static async LoadedImage from_texture (Gdk.Texture texture, ImageOrigin origin, string name = "") throws Error {
-        return yield prepare (new LoadedImage (null, name, origin), texture);
+    public static async LoadedImage from_texture (Gdk.Texture texture, ImageOrigin origin, string name = "",
+                                                  double unit_scale = 0) throws Error {
+        var image = yield prepare (new LoadedImage (null, name, origin), texture);
+        if (unit_scale > 0)
+            image.unit_scale = unit_scale;
+        return image;
     }
 
     private static async LoadedImage prepare (LoadedImage image, Gdk.Texture? decoded) throws Error {

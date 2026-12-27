@@ -4,6 +4,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private const uint MAP_DELAY = 150;
     private const uint FADE_TIME = 200;
     private const int COPY_SIZE = 48;
+    private const double UNIT_SIZE = 0.5;
+    private const int MAX_SIZE = 50;
     private const int SCALE_WIDTH = 172;
     private const int MIN_SCALE_WIDTH = 80;
     private const int CHAR_WIDTH = 9;
@@ -99,7 +101,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private class StylePage : Gtk.Box {
         private QuickColorPicker colors = new QuickColorPicker () { can_focus = false };
-        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, 3, 25, 1) { width_request = SCALE_WIDTH, focusable = false };
+        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, 3, MAX_SIZE, 1) { width_request = SCALE_WIDTH, focusable = false };
         private CaptureFontButton? font;
         private Gtk.Widget[] controls = {};
         private string[] properties = {};
@@ -352,7 +354,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return;
         canvas_requested = true;
         try {
-            composition.load (yield LoadedImage.from_texture (texture, ImageOrigin.SCREENSHOT));
+            var unit_scale = (double) texture.width / monitor.geometry.width * UNIT_SIZE;
+            composition.load (yield LoadedImage.from_texture (texture, ImageOrigin.SCREENSHOT, "", unit_scale));
             picture.paintable = composition;
             tools.sensitive = true;
         } catch (Error e) {
