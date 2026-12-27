@@ -587,8 +587,12 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         grab_focus ();
 
         if (mode == DrawingMode.TEXT && n_press == 1) {
-            var hit = action_at (p) as TextAction;
-            begin_editing (hit ?? new TextAction (p, "", options.copy (), font_size), x, y);
+            var text = action_at (p) as TextAction;
+            if (text == null) {
+                text = new TextAction (p, "", options.copy (), font_size);
+                text.move_pivot_to (p);
+            }
+            begin_editing (text, x, y);
         } else if (mode == DrawingMode.SELECT && n_press == 2 && handle_at (x, y) == Handle.TILT) {
             transform?.cancel ();
             transform = null;
