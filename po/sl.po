@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-28 17:25+0000\n"
-"PO-Revision-Date: 2026-12-29 00:23+0100\n"
+"PO-Revision-Date: 2026-12-29 00:32+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -27,9 +27,8 @@ msgid "Gradia"
 msgstr "Gradia"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:3
-#, fuzzy
 msgid "Make your images ready for the world"
-msgstr "Pripravite se na pospešitev tipkanja!"
+msgstr "Pripravite svoje slike za svet"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:11
 #, fuzzy
@@ -54,13 +53,12 @@ msgid "Annotate your screenshots"
 msgstr "pripomni"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:15
-#, fuzzy
 msgid ""
 "Gradia helps you get your screenshots ready for sharing, whether quickly "
 "with friends or colleagues, or professionally with the entire world."
 msgstr ""
 "Gradia vam pomaga pripraviti posnetke zaslona za deljenje, pa naj bo to "
-"hitro s prijatelji ali sodelavci ali pa profesionalno s celim svetom."
+"hitro s prijatelji oz. sodelavci ali pa profesionalno s celim svetom."
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:16
 msgid "Key features:"
@@ -289,9 +287,8 @@ msgstr ""
 "pot do datoteke uporabite $1."
 
 #: src/dialogs.vala:20
-#, fuzzy
 msgid "Make your images ready for all"
-msgstr "Pripravite se na pospešitev tipkanja!"
+msgstr "Poskrbite, da bodo vaše slike primerne za vse"
 
 #: src/dialogs.vala:30
 msgid "translator-credits"
@@ -336,7 +333,6 @@ msgstr ""
 "»%s« v smeti?"
 
 #: src/dialogs.vala:73
-#, fuzzy
 msgid "Trash"
 msgstr "Smeti"
 
@@ -351,9 +347,8 @@ msgid "Screenshots moved to trash"
 msgstr "»%s«: premaknjeno v koš"
 
 #: src/drawing_tools_group.blp:7
-#, fuzzy
 msgid "Annotation Tools"
-msgstr "Pripomba"
+msgstr "Orodja za animacijo"
 
 #: src/drawing_tools_group.blp:67
 #, fuzzy
@@ -374,14 +369,12 @@ msgid "Double Arrow"
 msgstr "Dvojna puščica"
 
 #: src/drawing_tools_group.blp:114
-#, fuzzy
 msgid "Fill Color Picker"
-msgstr "Izbirnik barv"
+msgstr "Izbirnik barv polnila"
 
 #: src/drawing_tools_group.blp:121
-#, fuzzy
 msgid "Outline Color Picker"
-msgstr "Izbirnik barv"
+msgstr "Izbirnik barve orisa"
 
 #: src/gradia-daemon.c:77
 #, fuzzy
@@ -446,28 +439,24 @@ msgid "Gradient Colors"
 msgstr "Barve preliva"
 
 #: src/gradient_selector.blp:139 src/selectors.vala:122
-#, fuzzy
 msgid "Edit Mesh Gradient"
-msgstr "Mreževinast preliv"
+msgstr "Uredi mreževinast preliv"
 
 #: src/gradient_step_dialog.blp:8
-#, fuzzy
 msgid "Edit Gradient Steps"
-msgstr "Koraki preliva"
+msgstr "Uredi korake preliva"
 
 #: src/gradient_step_dialog.blp:45
 msgid "Gradient Steps"
 msgstr "Koraki preliva"
 
 #: src/gradient_step_dialog.blp:46
-#, fuzzy
 msgid "You can add up to five steps"
-msgstr "Lahko dodate plasti in jih dodate na časovnico."
+msgstr "Lahko dodate največ pet korakov"
 
 #: src/gradient_step_dialog.blp:50
-#, fuzzy
 msgid "Add Step"
-msgstr "Vstopi"
+msgstr "Dodaj korak"
 
 #: src/image-exporters.vala:68
 msgid "Edit"
@@ -478,9 +467,8 @@ msgid "Save Image As"
 msgstr "Shrani sliko kot"
 
 #: src/image-exporters.vala:109
-#, fuzzy
 msgid "Image Saved"
-msgstr "Slika je shranjena kot %s"
+msgstr "Slika je shranjena"
 
 #: src/image-exporters.vala:109
 #, fuzzy
@@ -533,9 +521,8 @@ msgid "Open Link"
 msgstr "Odpri povezavo"
 
 #: src/image-exporters.vala:202
-#, fuzzy
 msgid "Result copied to clipboard"
-msgstr "Kopirano v odložišče"
+msgstr "Rezultat je kopiran v odložišče"
 
 #: src/image-exporters.vala:205
 #, fuzzy
@@ -572,15 +559,12 @@ msgstr "Privzeto"
 #: src/image_generator_window.blp:93
 #, fuzzy
 msgid "Window Frame"
-msgstr ""
-"Boljša integracija s temnim načinom Windows, nastavitev okenskega okvirja na "
-"temno, ko je to omogočeno ([hrošč 477266](https://bugs.kde.org/show_bug.cgi?"
-"id=477266))."
+msgstr "Okvir okna"
 
 #: src/image_generator_window.blp:99
 #, fuzzy
 msgid "Add a window frame around the code"
-msgstr "Odpri okvir v _novem oknu"
+msgstr "Dodaj okvir okna okoli kode"
 
 #: src/image_generator_window.blp:108
 msgid "Line Numbers"
@@ -1000,7 +984,6 @@ msgid "_When Exiting"
 msgstr "_Ob izhodu"
 
 #: src/preferences_window.blp:63
-#, fuzzy
 msgid "Ask for Confirmation"
 msgstr "Zahtevaj potrditev"
 
