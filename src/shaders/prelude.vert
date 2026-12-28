@@ -1,5 +1,6 @@
 in vec2 a_pos;
 in vec4 a_seg;
+in vec4 a_span;
 uniform vec4 u_view;
 uniform vec4 u_rect;
 uniform float u_pad;
@@ -11,6 +12,7 @@ out vec2 v_canvas;
 out vec3 v_world_h;
 out vec2 v_uv;
 out vec4 v_seg;
+flat out vec4 v_span;
 flat out int v_index;
 
 vec2 to_world(vec2 p) {
@@ -30,6 +32,7 @@ void place_quad() {
     v_canvas = r.xy + a_pos * r.zw;
     v_uv = (v_canvas - u_rect.xy) / u_rect.zw;
     v_seg = a_seg;
+    v_span = a_span;
     v_index = gl_InstanceID;
     vec3 p = vec3(v_canvas, 1.0);
     float w = max(dot(u_xf2, p), 1e-4);

@@ -201,14 +201,16 @@ public abstract class Gd.DrawingAction : Object {
 }
 
 public class Gd.StrokeAction : DrawingAction {
+    private const float HIT_MARGIN = 4;
+
     private static Gdk.Texture? pepper_texture;
     private static HashTable<string, Cairo.ImageSurface>? emoji_surfaces;
 
     private delegate void StampFunc (Graphene.Rect rect, int index);
 
-    public Graphene.Point[] points;
+    public StrokePoint[] points;
 
-    public StrokeAction (Graphene.Point[] points, ToolOption options) {
+    public StrokeAction (StrokePoint[] points, ToolOption options) {
         Object (options: options);
         this.points = points;
     }
@@ -217,8 +219,20 @@ public class Gd.StrokeAction : DrawingAction {
         get { return options.pen_style.width (options.size); }
     }
 
+    private float radius (StrokePoint p) {
+        return stroke_width / 2 * (options.pen_style.follows_pressure () ? p.width : 1);
+    }
+
     public override Graphene.Rect bounds () {
-        return Geometry.rect_of_points (points, stroke_width / 2);
+        float x0 = float.MAX, y0 = float.MAX, x1 = -float.MAX, y1 = -float.MAX;
+        foreach (var p in points) {
+            var r = radius (p);
+            x0 = float.min (x0, p.at.x - r);
+            y0 = float.min (y0, p.at.y - r);
+            x1 = float.max (x1, p.at.x + r);
+            y1 = float.max (y1, p.at.y + r);
+        }
+        return Graphene.Rect ().init (x0, y0, x1 - x0, y1 - y0);
     }
 
     public override void paint (Painter painter, double raster_scale) {
@@ -266,10 +280,10 @@ public class Gd.StrokeAction : DrawingAction {
         var walked = 0f;
         var prev = points[0];
         foreach (var p in points) {
-            var step = (float) Math.hypot (p.x - prev.x, p.y - prev.y);
+            var step = prev.distance (p);
             for (; next <= walked + step; next += w) {
-                var t = step > 0 ? (next - walked) / step : 0f;
-                func (Graphene.Rect ().init (prev.x + (p.x - prev.x) * t - w / 2, prev.y + (p.y - prev.y) * t - h / 2, w, h), index++);
+                var center = prev.mix (p, step > 0 ? (next - walked) / step : 0).at;
+                func (Graphene.Rect ().init (center.x - w / 2, center.y - h / 2, w, h), index++);
             }
             walked += step;
             prev = p;
@@ -299,18 +313,18 @@ public class Gd.StrokeAction : DrawingAction {
     }
 
     protected override bool contains (Graphene.Point p) {
-        var tolerance = stroke_width / 2 + 4;
-        if (points.length == 1)
-            return Math.hypot (p.x - points[0].x, p.y - points[0].y) <= tolerance;
-        for (var i = 0; i + 1 < points.length; i++)
-            if (Geometry.segment_distance (p, points[i], points[i + 1]) <= tolerance)
+        var prev = points[0];
+        foreach (var next in points) {
+            if (Geometry.segment_distance (p, prev.at, next.at) <= float.max (radius (prev), radius (next)) + HIT_MARGIN)
                 return true;
+            prev = next;
+        }
         return false;
     }
 
     protected override void map_points (PointMap map) {
         for (var i = 0; i < points.length; i++)
-            points[i] = map (points[i]);
+            points[i].at = map (points[i].at);
     }
 
     protected override DrawingAction create_copy () {
@@ -323,8 +337,8 @@ public class Gd.StrokeAction : DrawingAction {
 }
 
 public class Gd.HighlighterAction : StrokeAction {
-    public HighlighterAction (Graphene.Point[] points, ToolOption options, bool straight = false) {
-        base (straight && points.length >= 2 ? new Graphene.Point[] { points[0], { points[points.length - 1].x, points[0].y } } : points,
+    public HighlighterAction (StrokePoint[] points, ToolOption options, bool straight = false) {
+        base (straight && points.length >= 2 ? new StrokePoint[] { points[0], { { points[points.length - 1].at.x, points[0].at.y }, 1 } } : points,
               options);
     }
 
@@ -439,7 +453,7 @@ public class Gd.ArrowAction : DrawingAction {
         if (distance < 2)
             return;
         var head = options.size * HEAD_SIZE * (distance / 120).clamp (0.3, 1.0);
-        painter.polyline (path (), options.primary_color, line_width);
+        painter.polyline (StrokePoint.even (path ()), options.primary_color, line_width);
         if (options.line_style.has_end_head ())
             paint_head (painter, end, point_at (0.9f), head);
         if (options.line_style.has_start_head ())
@@ -452,7 +466,7 @@ public class Gd.ArrowAction : DrawingAction {
                                 (float) (tip.y + size * Math.sin (direction - Math.PI / 6)) };
         Graphene.Point right = { (float) (tip.x + size * Math.cos (direction + Math.PI / 6)),
                                  (float) (tip.y + size * Math.sin (direction + Math.PI / 6)) };
-        painter.polyline ({ left, tip, right }, options.primary_color, line_width);
+        painter.polyline (StrokePoint.even ({ left, tip, right }), options.primary_color, line_width);
     }
 
     protected override DrawingAction create_copy () {

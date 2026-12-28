@@ -101,6 +101,10 @@ public enum Gd.PenStyle {
         }
     }
 
+    public bool follows_pressure () {
+        return this < PEPPER;
+    }
+
     public float width (float size) {
         switch (this) {
         case NORMAL:

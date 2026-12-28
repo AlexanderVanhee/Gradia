@@ -71,7 +71,7 @@ public struct Gd.Projection {
 public interface Gd.Painter : Object {
     public abstract void set_transform (Affine transform, Projection? projection = null);
     public abstract void shape (ShapeKind kind, Graphene.Rect rect, Gdk.RGBA fill, Gdk.RGBA stroke, float stroke_width, float radius = 0);
-    public abstract void polyline (Graphene.Point[] points, Gdk.RGBA color, float width, bool butt_caps = false, bool rainbow = false);
+    public abstract void polyline (StrokePoint[] points, Gdk.RGBA color, float width, bool butt_caps = false, bool rainbow = false);
     public abstract void gradient (Graphene.Rect rect, GradientKind kind, double angle, ColorStop[] stops);
     public abstract void mesh_gradient (Graphene.Rect rect, MeshPoint[] points, double grain);
     public abstract void texture (Gdk.Texture texture, Graphene.Rect dest, bool cover);

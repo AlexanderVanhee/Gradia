@@ -10,7 +10,7 @@ internal class Gd.Program {
         GL.attach_shader (id, fs);
         GL.bind_attrib_location (id, 0, "a_pos");
         GL.bind_attrib_location (id, 1, "a_seg");
-        GL.bind_attrib_location (id, 2, "a_color");
+        GL.bind_attrib_location (id, 2, "a_span");
         GL.link_program (id);
         GL.delete_shader (vs);
         GL.delete_shader (fs);

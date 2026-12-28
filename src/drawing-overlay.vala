@@ -1,4 +1,8 @@
 public class Gd.DrawingOverlay : Gtk.Widget {
+    private const float STROKE_SPACING = 2;
+    private const float ERASER_SPACING = 4;
+    private const float MIN_STROKE_WIDTH = 0.15f;
+    private const double PRESSURE_CURVE = 0.7;
     private const float HANDLE_RADIUS = 7;
     private const float HANDLE_HIT = 10;
     private const float ROTATE_OFFSET = 30;
@@ -45,7 +49,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     private bool is_drawing;
     private bool constrain;
-    private Graphene.Point[] current_stroke = {};
+    private StrokePoint[] current_stroke = {};
     private Graphene.Point start_point;
     private Graphene.Point end_point;
 
@@ -56,6 +60,11 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private Selection selection = new Selection ();
     private SelectionTransform? transform;
 
+    private bool erasing;
+    private bool eraser_held;
+    private bool stylus_down;
+    private Graphene.Point eraser_point;
+    private Gee.HashSet<DrawingAction> under_eraser = new Gee.HashSet<DrawingAction> ();
     private bool marquee_active;
     private Graphene.Point marquee_start;
     private Graphene.Point marquee_end;
@@ -70,6 +79,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     construct {
         focusable = true;
         history = new History (actions, screenshot);
+
+        var stylus = new Gtk.EventControllerLegacy () { propagation_phase = Gtk.PropagationPhase.CAPTURE };
+        stylus.event.connect (on_stylus_event);
+        add_controller (stylus);
 
         var click = new Gtk.GestureClick () { button = Gdk.BUTTON_PRIMARY };
         click.pressed.connect (on_click);
@@ -258,18 +271,112 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return Graphene.Rect ().init (area.get_x (), area.get_y () + top / sy, area.get_width (), (bottom - top) / sy);
     }
 
+    private float screen_pixel () {
+        return (float) (ui_unit () / units_scale ());
+    }
+
+    private StrokePoint stroke_point (Gtk.Gesture gesture, Graphene.Point p) {
+        double pressure = 0;
+        var event = gesture.get_current_event ();
+        var tool = event?.get_device_tool ();
+        if (options.mode != DrawingMode.PEN || tool == null || !(Gdk.AxisFlags.PRESSURE in tool.axes)
+            || !event.get_axis (Gdk.AxisUse.PRESSURE, out pressure))
+            return { p, 1 };
+        return { p, MIN_STROKE_WIDTH + (1 - MIN_STROKE_WIDTH) * (float) Math.pow (pressure, PRESSURE_CURVE) };
+    }
+
+    private void extend_stroke (StrokePoint p) {
+        var last = current_stroke.length - 1;
+        if (last > 0 && current_stroke[last].distance (current_stroke[last - 1]) < STROKE_SPACING * screen_pixel ()) {
+            p.width = float.max (p.width, current_stroke[last].width);
+            current_stroke[last] = p;
+        } else {
+            current_stroke += p;
+        }
+    }
+
+    private bool on_stylus_event (Gdk.Event event) {
+        var tool = event.get_device_tool ();
+        if (tool == null)
+            return Gdk.EVENT_PROPAGATE;
+        var type = event.get_event_type ();
+        var button = (event as Gdk.ButtonEvent)?.get_button () ?? 0;
+        var eraser = tool.tool_type == Gdk.DeviceToolType.ERASER;
+        var p = event_point (event);
+
+        if (button == Gdk.BUTTON_PRIMARY)
+            stylus_down = type == Gdk.EventType.BUTTON_PRESS;
+        else if (button == Gdk.BUTTON_SECONDARY)
+            eraser_held = type == Gdk.EventType.BUTTON_PRESS;
+        else if (type == Gdk.EventType.PROXIMITY_OUT)
+            stylus_down = eraser_held = false;
+
+        if (stylus_down && (erasing || eraser || eraser_held))
+            erase_to (p);
+        else if (erasing)
+            end_erasing ();
+        return Gdk.EVENT_PROPAGATE;
+    }
+
+    private Graphene.Point event_point (Gdk.Event event) {
+        double x, y, offset_x, offset_y;
+        event.get_position (out x, out y);
+        var native = get_native ();
+        native.get_surface_transform (out offset_x, out offset_y);
+        Graphene.Point p;
+        native.compute_point (this, { (float) (x - offset_x), (float) (y - offset_y) }, out p);
+        return widget_to_units (p.x, p.y);
+    }
+
+    private void erase_to (Graphene.Point p) {
+        if (!erasing) {
+            grab_focus ();
+            reset_for_mode ();
+            selection.clear ();
+            history.flush ();
+            erasing = true;
+            eraser_point = p;
+            under_eraser.clear ();
+        }
+        var steps = float.max (1, Math.ceilf (eraser_point.distance (p, null, null) / (ERASER_SPACING * screen_pixel ())));
+        for (var i = 1; i <= steps; i++)
+            erase_at (eraser_point.interpolate (p, i / steps));
+        eraser_point = p;
+        queue_draw ();
+    }
+
+    private void erase_at (Graphene.Point p) {
+        var covered = new Gee.HashSet<DrawingAction> ();
+        DrawingAction? target = null;
+        foreach (var action in actions) {
+            if (!action.hit (p))
+                continue;
+            covered.add (action);
+            if (!under_eraser.contains (action))
+                target = action;
+        }
+        under_eraser = covered;
+        actions.remove (target);
+    }
+
+    private void end_erasing () {
+        erasing = false;
+        history.flush ();
+        queue_draw ();
+    }
+
     private HighlighterAction? pending_highlight (ToolOption options) {
         if (current_stroke.length < 2)
             return null;
         if (text_line == null) {
             options.size = HIGHLIGHTER_SIZE;
-            return new HighlighterAction (current_stroke, options, constrain);
+            return new HighlighterAction (StrokePath.smooth (current_stroke, screen_pixel ()), options, constrain);
         }
         if (start_point.x == end_point.x)
             return null;
         var y = text_line.get_y () + text_line.get_height () / 2;
         options.size = int.max (1, (int) Math.ceilf (text_line.get_height () / 2));
-        return new HighlighterAction ({ { start_point.x, y }, { end_point.x, y } }, options);
+        return new HighlighterAction (StrokePoint.even ({ { start_point.x, y }, { end_point.x, y } }), options);
     }
 
     private void add_action (DrawingAction action) {
@@ -574,6 +681,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private void on_click (Gtk.GestureClick gesture, int n_press, double x, double y) {
+        if (erasing)
+            return;
         var mode = options.mode;
         var p = widget_to_units (x, y);
 
@@ -614,9 +723,9 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     private void on_drag_begin (Gtk.GestureDrag gesture, double x, double y) {
         var mode = options.mode;
-        if (mode == DrawingMode.TEXT || editor.active)
-            return;
         if (!is_current_event (gesture, Gdk.EventType.BUTTON_PRESS, Gdk.EventType.TOUCH_BEGIN))
+            return;
+        if (erasing || mode == DrawingMode.TEXT || editor.active)
             return;
         if (mode != DrawingMode.SELECT && !is_point_in_image (x, y))
             return;
@@ -632,7 +741,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
         text_line = mode == DrawingMode.HIGHLIGHTER ? find_text_line (p) : null;
         is_drawing = true;
-        current_stroke = { p };
+        current_stroke = { stroke_point (gesture, p) };
         start_point = p;
         end_point = p;
     }
@@ -675,7 +784,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         } else if (transform != null) {
             transform.update (p, constrain, selection.locks_aspect);
         } else if (is_drawing) {
-            current_stroke += p;
+            extend_stroke (stroke_point (gesture, p));
             end_point = p;
         } else {
             return;
@@ -708,7 +817,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var options = this.options.copy ();
         switch (options.mode) {
         case DrawingMode.PEN:
-            return current_stroke.length > 0 ? new StrokeAction (current_stroke, options) : null;
+            return new StrokeAction (StrokePath.smooth (current_stroke, screen_pixel ()), options);
         case DrawingMode.HIGHLIGHTER:
             return pending_highlight (options);
         case DrawingMode.ARROW:

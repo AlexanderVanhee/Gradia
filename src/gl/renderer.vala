@@ -1,4 +1,5 @@
 public class Gd.Renderer : Object, Painter {
+    private const int SEGMENT_FLOATS = 8;
     private const int POOL_LIMIT = 6;
     private const int BUCKET = 256;
     private const Gdk.MemoryFormat FORMAT = Gdk.MemoryFormat.R8G8B8A8_PREMULTIPLIED;
@@ -89,8 +90,11 @@ public class Gd.Renderer : Object, Painter {
         GL.enable_vertex_attrib_array (0);
         segment_vbo = ids[1];
         GL.bind_buffer (GL.ARRAY_BUFFER, segment_vbo);
-        GL.vertex_attrib_pointer (1, 4, GL.FLOAT, GL.FALSE, 0, null);
+        var stride = SEGMENT_FLOATS * (int) sizeof (float);
+        GL.vertex_attrib_pointer (1, 4, GL.FLOAT, GL.FALSE, stride, null);
         GL.vertex_attrib_divisor (1, 1);
+        GL.vertex_attrib_pointer (2, 4, GL.FLOAT, GL.FALSE, stride, (void*) (4 * sizeof (float)));
+        GL.vertex_attrib_divisor (2, 1);
 
         GL.bind_vertex_array (vao);
     }
@@ -273,6 +277,7 @@ public class Gd.Renderer : Object, Painter {
         GL.uniform3f (p.loc ("u_xf1"), transform.b, transform.d, transform.ty);
         GL.uniform3f (p.loc ("u_xf2"), projection.x, projection.y, projection.w);
         GL.disable_vertex_attrib_array (1);
+        GL.disable_vertex_attrib_array (2);
         GL.vertex_attrib4f (1, 0, 0, 0, 0);
     }
 
@@ -316,7 +321,7 @@ public class Gd.Renderer : Object, Painter {
         draw ();
     }
 
-    public void polyline (Graphene.Point[] points, Gdk.RGBA color, float width, bool butt_caps = false, bool rainbow = false) {
+    public void polyline (StrokePoint[] points, Gdk.RGBA color, float width, bool butt_caps = false, bool rainbow = false) {
         if (points.length == 0)
             return;
         var translucent = color.alpha < 1 && highlight_depth == 0;
@@ -324,14 +329,21 @@ public class Gd.Renderer : Object, Painter {
             begin_highlight ();
 
         var count = int.max (1, points.length - 1);
-        var segs = new float[count * 4];
+        var segs = new float[count * SEGMENT_FLOATS];
+        var travel = 0f;
         for (var i = 0; i < count; i++) {
             var a = points[i];
             var b = points[int.min (i + 1, points.length - 1)];
-            segs[i * 4] = a.x;
-            segs[i * 4 + 1] = a.y;
-            segs[i * 4 + 2] = b.x;
-            segs[i * 4 + 3] = b.y;
+            var offset = i * SEGMENT_FLOATS;
+            segs[offset] = a.at.x;
+            segs[offset + 1] = a.at.y;
+            segs[offset + 2] = b.at.x;
+            segs[offset + 3] = b.at.y;
+            segs[offset + 4] = travel;
+            segs[offset + 5] = a.width;
+            travel += a.distance (b);
+            segs[offset + 6] = travel;
+            segs[offset + 7] = b.width;
         }
         begin (shape_program, Graphene.Rect ().init (0, 0, 1, 1), width / 2 + 1);
         shape_program.set_int ("u_instanced", 1);
@@ -343,10 +355,10 @@ public class Gd.Renderer : Object, Painter {
             var n = points.length;
             var start = cap_span (points, 0, 1, width);
             var end = cap_span (points, n - 1, -1, width);
-            var a = points[0];
-            var b = points[n - 1];
-            var s = cap_direction (points[int.min (start, n - 1)], a);
-            var e = cap_direction (b, points[int.max (n - 1 - end, 0)]);
+            var a = points[0].at;
+            var b = points[n - 1].at;
+            var s = cap_direction (points[int.min (start, n - 1)].at, a);
+            var e = cap_direction (b, points[int.max (n - 1 - end, 0)].at);
             shape_program.set_int ("u_cap_start", start);
             shape_program.set_int ("u_cap_end", end);
             GL.uniform4f (shape_program.loc ("u_cap0"), a.x, a.y, s.x, s.y);
@@ -357,17 +369,18 @@ public class Gd.Renderer : Object, Painter {
         GL.bind_buffer (GL.ARRAY_BUFFER, segment_vbo);
         GL.buffer_data (GL.ARRAY_BUFFER, segs.length * (ssize_t) sizeof (float), segs, GL.STREAM_DRAW);
         GL.enable_vertex_attrib_array (1);
+        GL.enable_vertex_attrib_array (2);
         GL.draw_arrays_instanced (GL.TRIANGLE_STRIP, 0, 4, count);
 
         if (translucent)
             end_highlight ();
     }
 
-    private static int cap_span (Graphene.Point[] points, int from, int step, float width) {
+    private static int cap_span (StrokePoint[] points, int from, int step, float width) {
         var n = points.length;
         var steps = 1;
         for (var i = from + step; i >= 0 && i < n; i += step) {
-            if (points[i].distance (points[from], null, null) >= width)
+            if (points[i].distance (points[from]) >= width)
                 return steps;
             steps++;
         }
