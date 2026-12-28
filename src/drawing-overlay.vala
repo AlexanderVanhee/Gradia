@@ -205,6 +205,11 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return (controller.get_current_event_state () & mask) != 0;
     }
 
+    private static bool is_current_event (Gtk.EventController controller, Gdk.EventType first, Gdk.EventType second) {
+        var type = controller.get_current_event ()?.get_event_type ();
+        return type == first || type == second;
+    }
+
     public void set_drawing_mode (DrawingMode mode) {
         var option = options.copy ();
         option.mode = mode;
@@ -611,6 +616,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var mode = options.mode;
         if (mode == DrawingMode.TEXT || editor.active)
             return;
+        if (!is_current_event (gesture, Gdk.EventType.BUTTON_PRESS, Gdk.EventType.TOUCH_BEGIN))
+            return;
         if (mode != DrawingMode.SELECT && !is_point_in_image (x, y))
             return;
 
@@ -688,7 +695,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         } else if (is_drawing) {
             constrain = has_modifier (gesture, Gdk.ModifierType.SHIFT_MASK);
             is_drawing = false;
-            var action = pending_action ();
+            var interrupted = is_current_event (gesture, Gdk.EventType.TOUCH_BEGIN, Gdk.EventType.TOUCH_CANCEL);
+            var action = interrupted ? null : pending_action ();
             if (action != null)
                 add_action (action);
             current_stroke = {};
@@ -700,7 +708,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var options = this.options.copy ();
         switch (options.mode) {
         case DrawingMode.PEN:
-            return current_stroke.length >= 2 ? new StrokeAction (current_stroke, options) : null;
+            return current_stroke.length > 0 ? new StrokeAction (current_stroke, options) : null;
         case DrawingMode.HIGHLIGHTER:
             return pending_highlight (options);
         case DrawingMode.ARROW:

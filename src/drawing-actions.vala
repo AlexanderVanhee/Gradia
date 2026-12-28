@@ -222,7 +222,7 @@ public class Gd.StrokeAction : DrawingAction {
     }
 
     public override void paint (Painter painter, double raster_scale) {
-        if (points.length < 2)
+        if (points.length == 0)
             return;
         var color = options.primary_color;
         switch (options.pen_style) {
