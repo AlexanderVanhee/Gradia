@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-28 17:25+0000\n"
-"PO-Revision-Date: 2026-12-29 00:32+0100\n"
+"PO-Revision-Date: 2026-12-29 00:41+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -103,9 +103,8 @@ msgid "Edited screenshot"
 msgstr "Urejeno"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
-#, fuzzy
 msgid "Startup view"
-msgstr "Ob zagonu"
+msgstr "Pogled ob zagonu"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
 #, fuzzy
@@ -195,7 +194,6 @@ msgid "Free"
 msgstr "Prosto"
 
 #: src/aspect-ratio-button.vala:19
-#, fuzzy
 msgid "Square"
 msgstr "Kvadrat"
 
@@ -227,7 +225,7 @@ msgstr "_Brez"
 #: src/background_selector.blp:27
 #, fuzzy
 msgid "_Solid"
-msgstr "polno"
+msgstr "_Polno"
 
 #: src/background_selector.blp:34
 msgid "_Gradient"
@@ -240,10 +238,9 @@ msgstr "_Slika"
 #: src/confirm_close_dialog.blp:5
 #, fuzzy
 msgid "Close Gradia?"
-msgstr "Zapri"
+msgstr "Ali želite zapreti Gradio?"
 
 #: src/confirm_close_dialog.blp:6
-#, fuzzy
 msgid "Are you sure you want to exit? All unsaved changes will be lost."
 msgstr ""
 "Ali ste prepričani, da želite zapreti program? Vse neshranjene spremembe "
@@ -299,9 +296,8 @@ msgid "Code and Design Borrowed from"
 msgstr "Koda in oblikovanje sposojena pri"
 
 #: src/dialogs.vala:41
-#, fuzzy
 msgid "Image Sources"
-msgstr "Viri"
+msgstr "Viri slik"
 
 #: src/dialogs.vala:51
 #, fuzzy
@@ -498,9 +494,8 @@ msgid "Uploading…"
 msgstr "Poteka pošiljanje …"
 
 #: src/image-exporters.vala:184
-#, fuzzy
 msgid "Custom command failed: "
-msgstr "Ukaz po meri"
+msgstr "Ukaz po meri je spodletel:"
 
 #: src/image-exporters.vala:188
 msgid "Warning: "
@@ -657,7 +652,7 @@ msgstr "Možnosti slike"
 #: src/image_sidebar.blp:69
 #, fuzzy
 msgid "_Corner Radius"
-msgstr "Radij vogala"
+msgstr "Polmer vogala"
 
 #: src/image_sidebar.blp:107
 msgid "_Shadow"
@@ -766,26 +761,23 @@ msgstr "Obreži sliko"
 #: src/preferences_window.blp:132
 #, fuzzy
 msgid "Text Extraction"
-msgstr "Izlušči gibanje"
+msgstr "Izlušči besedilo"
 
 #: src/image_stack.blp:140 src/shortcuts-dialog.blp:53
-#, fuzzy
 msgid "Erase Selected"
-msgstr "Izbrišite vodilo. S tem boste izbrisali vsa izbrana vodila."
+msgstr "Izbriši izbrano"
 
 #: src/image_stack.blp:158
-#, fuzzy
 msgid "Disable Crop"
-msgstr "Obreži"
+msgstr "Onemogoči obrezavo"
 
 #: src/image_stack.blp:187
 msgid "Confirm"
 msgstr "Potrdi"
 
 #: src/image_stack.blp:188
-#, fuzzy
 msgid "Confirm Crop Selection"
-msgstr "Kliknite za potrditev izbire pisave."
+msgstr "Potrdi izbor obrezave"
 
 #: src/image_stack.blp:229 src/shortcuts-dialog.blp:136
 msgid "Reset Zoom"
@@ -994,7 +986,7 @@ msgstr "Kopiraj in zapri"
 #: src/preferences_window.blp:65
 #, fuzzy
 msgid "Close Instantly"
-msgstr "Zapri"
+msgstr "Zapri nemudoma"
 
 #: src/preferences_window.blp:71
 msgid "Close _After Copying"
@@ -1243,9 +1235,8 @@ msgid "Copy Image to Clipboard"
 msgstr "Kopiraj sliko v odložišče"
 
 #: src/shortcuts-dialog.blp:29
-#, fuzzy
 msgid "Paste From Clipboard"
-msgstr "Prilepi iz odložišča v terminal"
+msgstr "Prilepi iz odložišča"
 
 #: src/shortcuts-dialog.blp:40
 msgid "Annotations"
@@ -1266,19 +1257,17 @@ msgstr "Pravokotnik"
 #: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
 #, fuzzy
 msgid "Oval"
-msgstr "Določi okroglo/ovalno področje"
+msgstr "Okroglo/ovalno"
 
 #: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
-#, fuzzy
 msgid "Smart Highlighter"
-msgstr "_Poudarjalnik"
+msgstr "Pametni poudarjalnik"
 
 #: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
 msgid "Censor"
 msgstr "Cenzor"
 
 #: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
-#, fuzzy
 msgid "Number"
 msgstr "Število"
 
@@ -1331,7 +1320,6 @@ msgid "Toggle Sidebar"
 msgstr "Preklopi stransko vrstico"
 
 #: src/shortcuts-dialog.blp:170
-#, fuzzy
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovne bližnjice"
 
@@ -1353,12 +1341,12 @@ msgstr "Polna barva:"
 #: src/tool-config.vala:85
 #, fuzzy
 msgid "Rainbow pen"
-msgstr "Mavrica"
+msgstr "Mavrično pisalo"
 
 #: src/tool-config.vala:86
 #, fuzzy
 msgid "Neon pen"
-msgstr "_Neon ..."
+msgstr "Neonsko pisalo"
 
 #: src/tool-config.vala:87
 #, fuzzy
@@ -1368,7 +1356,7 @@ msgstr "Dialoški oblački: paprika in korenje"
 #: src/tool-config.vala:88
 #, fuzzy
 msgid "Heart pen"
-msgstr "Srce"
+msgstr "Srčno pisalo"
 
 #: src/tool-config.vala:89
 #, fuzzy
