@@ -1,5 +1,6 @@
 public abstract class Gd.DrawingAction : Object {
     public const double MAX_TILT = Math.PI / 6;
+    protected const float HIT_MARGIN = 4;
     private const double PERSPECTIVE_DEPTH = 2.5;
 
     private static uint next_id;
@@ -201,8 +202,6 @@ public abstract class Gd.DrawingAction : Object {
 }
 
 public class Gd.StrokeAction : DrawingAction {
-    private const float HIT_MARGIN = 4;
-
     private static Gdk.Texture? pepper_texture;
     private static HashTable<string, Cairo.ImageSurface>? emoji_surfaces;
 
@@ -493,12 +492,6 @@ public abstract class Gd.BoxAction : DrawingAction {
         return Geometry.rect_of_points ({ start, end });
     }
 
-    protected void paint_shape (Painter painter, ShapeKind kind) {
-        var box = bounds ().inset_r (options.size / 2f, options.size / 2f);
-        if (box.get_width () > 0 && box.get_height () > 0)
-            painter.shape (kind, box, options.fill_color, options.primary_color, options.size);
-    }
-
     protected override void map_points (PointMap map) {
         start = map (start);
         end = map (end);
@@ -511,13 +504,36 @@ public abstract class Gd.BoxAction : DrawingAction {
     }
 }
 
-public class Gd.RectAction : BoxAction {
-    public RectAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+public abstract class Gd.ShapeAction : BoxAction {
+    private ShapeKind kind;
+
+    protected ShapeAction (ShapeKind kind, Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
         base (start, end, square, options);
+        this.kind = kind;
     }
 
     public override void paint (Painter painter, double raster_scale) {
-        paint_shape (painter, ShapeKind.RECTANGLE);
+        var box = bounds ().inset_r (options.size / 2f, options.size / 2f);
+        if (box.get_width () > 0 && box.get_height () > 0)
+            painter.shape (kind, box, options.fill_color, options.primary_color, options.size);
+    }
+
+    protected override bool contains (Graphene.Point p) {
+        return covers (p, -HIT_MARGIN) && (is_visible (options.fill_color) || !covers (p, options.size + HIT_MARGIN));
+    }
+
+    private bool covers (Graphene.Point p, float inset) {
+        var box = bounds ().inset_r (inset, inset);
+        var center = Geometry.center (box);
+        var x = (p.x - center.x) / box.get_width () * 2;
+        var y = (p.y - center.y) / box.get_height () * 2;
+        return kind == ShapeKind.ELLIPSE ? x * x + y * y <= 1 : x.abs () <= 1 && y.abs () <= 1;
+    }
+}
+
+public class Gd.RectAction : ShapeAction {
+    public RectAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
+        base (ShapeKind.RECTANGLE, start, end, square, options);
     }
 
     protected override DrawingAction create_copy () {
@@ -525,13 +541,9 @@ public class Gd.RectAction : BoxAction {
     }
 }
 
-public class Gd.CircleAction : BoxAction {
+public class Gd.CircleAction : ShapeAction {
     public CircleAction (Graphene.Point start, Graphene.Point end, bool square, ToolOption options) {
-        base (start, end, square, options);
-    }
-
-    public override void paint (Painter painter, double raster_scale) {
-        paint_shape (painter, ShapeKind.ELLIPSE);
+        base (ShapeKind.ELLIPSE, start, end, square, options);
     }
 
     protected override DrawingAction create_copy () {

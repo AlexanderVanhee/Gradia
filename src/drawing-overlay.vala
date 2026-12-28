@@ -574,6 +574,11 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return !selection.is_empty && selection.box ().contains (p, (float) (HANDLE_HIT * ui_unit () / units_scale ()));
     }
 
+    private bool grabs_selection (Graphene.Point p, DrawingAction? hit) {
+        return selection_hit (p) && (hit == null || selection.contains (hit)
+            || (selection.single != null && (hit == screenshot || selection.single.hit (p))));
+    }
+
     private Graphene.Point rotate_knob (Graphene.Point[] corners) {
         var top = Geometry.midpoint (corners[0], corners[1]);
         var dx = corners[1].x - corners[0].x;
@@ -765,7 +770,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             return;
         }
 
-        if (selection_hit (p) && (hit == null || selection.single != null || selection.contains (hit))) {
+        if (grabs_selection (p, hit)) {
             start_transform (Handle.MOVE, p);
         } else if (hit != null) {
             selection.set_single (hit);
@@ -864,9 +869,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             return transform != null ? "grabbing" : "grab";
         if (handle.is_resize ())
             return resize_cursor (handle, selection.box ().angle);
-        if (handle == Handle.MOVE || selection_hit (p))
+        var hit = action_at (p);
+        if (handle == Handle.MOVE || grabs_selection (p, hit))
             return "move";
-        return action_at (p) != null ? "pointer" : "default";
+        return hit != null ? "pointer" : "default";
     }
 
     private int text_index_at (double x, double y) {
