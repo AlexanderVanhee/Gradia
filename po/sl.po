@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-28 17:25+0000\n"
-"PO-Revision-Date: 2026-12-29 00:41+0100\n"
+"PO-Revision-Date: 2026-12-29 09:22+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -27,13 +27,13 @@ msgid "Gradia"
 msgstr "Gradia"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:3
+#, fuzzy
 msgid "Make your images ready for the world"
-msgstr "Pripravite svoje slike za svet"
+msgstr "Pripravite se na pospešitev tipkanja!"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:11
-#, fuzzy
 msgid "Image;Gradient;Background;Screenshot;Edit;"
-msgstr "Slika;Prehod;Ozadje;Posnetek zaslona;Uredi;"
+msgstr "slika;preliv;ozadje;posnetek zaslona;uredi;urejanje;"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:17
 msgid "New Window"
@@ -48,9 +48,8 @@ msgid "Take Fullscreen Screenshot"
 msgstr "Zajemi celozaslonsko sliko"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:12
-#, fuzzy
 msgid "Annotate your screenshots"
-msgstr "pripomni"
+msgstr "Opremite svoje posnetke zaslona z opombami"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:15
 msgid ""
@@ -71,24 +70,20 @@ msgstr ""
 "Deset načinov označevanja, vključno z besedilom, puščico in zameglitvijo"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:19
-#, fuzzy
 msgid "Optional image and gradient backgrounds"
-msgstr "Prel_iv slike ..."
+msgstr "Izbirna ozadja s slikami in barvnimi prehodi"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:20
-#, fuzzy
 msgid "Image settings like shadow, padding, and auto-balance"
-msgstr "Nastavitve slike, kot so senca, razmik in samodejno uravnoteženje"
+msgstr "Nastavitve slike, kot so senca, blazinjenje in samodejno usklajevanje"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:21
-#, fuzzy
 msgid "Quick upload flow to easily share images via services like Imgur"
 msgstr ""
 "Hitri postopek nalaganja za enostavno deljenje slik prek storitev, kot je "
 "Imgur"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:22
-#, fuzzy
 msgid "Convert code snippets into clean high-resolution images"
 msgstr "Pretvorite odlomke kode v čiste slike z visoko ločljivostjo"
 
@@ -98,9 +93,8 @@ msgstr "Alexander Vanhee"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
-#, fuzzy
 msgid "Edited screenshot"
-msgstr "Urejeno"
+msgstr "Urejeni posnetek zaslona"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
 msgid "Startup view"
@@ -214,7 +208,6 @@ msgid "Height"
 msgstr "Višina"
 
 #: src/background-aspect-ratio-selector.vala:104
-#, fuzzy
 msgid "Set"
 msgstr "Določi"
 
@@ -275,17 +268,17 @@ msgid "Upload Command"
 msgstr "Ukaz za prenos na strežnik"
 
 #: src/custom_provider_page.blp:38
-#, fuzzy
 msgid ""
 "Enter a custom command to upload files. Use $1 as a placeholder for the file "
 "path."
 msgstr ""
-"Vnesite lastno ukazno vrstico za nalaganje datotek. Kot nadomestni znak za "
-"pot do datoteke uporabite $1."
+"Vnesite svoj ukaz za nalaganje datotek. Kot nadomestni niz za pot do "
+"datoteke uporabite $1."
 
 #: src/dialogs.vala:20
+#, fuzzy
 msgid "Make your images ready for all"
-msgstr "Poskrbite, da bodo vaše slike primerne za vse"
+msgstr "Pripravite se na pospešitev tipkanja!"
 
 #: src/dialogs.vala:30
 msgid "translator-credits"
@@ -347,7 +340,6 @@ msgid "Annotation Tools"
 msgstr "Orodja za animacijo"
 
 #: src/drawing_tools_group.blp:67
-#, fuzzy
 msgid "Fill"
 msgstr "Polnilo"
 
@@ -407,19 +399,16 @@ msgid "Angle"
 msgstr "Kot"
 
 #: src/gradient_selector.blp:54
-#, fuzzy
 msgid "Linear"
-msgstr "Linearna"
+msgstr "Linearno"
 
 #: src/gradient_selector.blp:60
-#, fuzzy
 msgid "Radial"
 msgstr "Radialno"
 
 #: src/gradient_selector.blp:66
-#, fuzzy
 msgid "Conic"
-msgstr "Dovoli konične Bezierjeve krivulje"
+msgstr "Konično"
 
 #: src/gradient_selector.blp:72
 msgid "Mesh"
@@ -467,7 +456,6 @@ msgid "Image Saved"
 msgstr "Slika je shranjena"
 
 #: src/image-exporters.vala:109
-#, fuzzy
 msgid "Show in Files"
 msgstr "Pokaži v Datotekah"
 
@@ -504,12 +492,11 @@ msgstr "Opozorilo: "
 #: src/image-exporters.vala:191
 #, fuzzy
 msgid "No output from command"
-msgstr "izhod ukaza"
+msgstr "Brez izhoda ukaza"
 
 #: src/image-exporters.vala:198
-#, fuzzy
 msgid "Link generated successfully"
-msgstr "Predogledi prehodov so bili uspešno izdelani."
+msgstr "Povezava je bila uspešno izdelana."
 
 #: src/image-exporters.vala:198
 msgid "Open Link"
@@ -530,14 +517,12 @@ msgid "You can now paste it from the clipboard."
 msgstr "Prilepiti je mogoče sliko iz odložišča."
 
 #: src/image-exporters.vala:255
-#, fuzzy
 msgid "Close Operation Failed"
-msgstr "Dejanje ni uspelo"
+msgstr "Dejanje zapiranja ni uspelo"
 
 #: src/image-exporters.vala:255
-#, fuzzy
 msgid "Failed to export image"
-msgstr "Izvoz ni uspel"
+msgstr "Izvoz slike ni uspel"
 
 #: src/image_generator_window.blp:35
 msgid "Language"
@@ -554,12 +539,15 @@ msgstr "Privzeto"
 #: src/image_generator_window.blp:93
 #, fuzzy
 msgid "Window Frame"
-msgstr "Okvir okna"
+msgstr ""
+"Boljša integracija s temnim načinom Windows, nastavitev okenskega okvirja na "
+"temno, ko je to omogočeno ([hrošč 477266](https://bugs.kde.org/show_bug.cgi?"
+"id=477266))."
 
 #: src/image_generator_window.blp:99
 #, fuzzy
 msgid "Add a window frame around the code"
-msgstr "Dodaj okvir okna okoli kode"
+msgstr "Odpri okvir v _novem oknu"
 
 #: src/image_generator_window.blp:108
 msgid "Line Numbers"
@@ -650,9 +638,8 @@ msgid "Image Options"
 msgstr "Možnosti slike"
 
 #: src/image_sidebar.blp:69
-#, fuzzy
 msgid "_Corner Radius"
-msgstr "Polmer vogala"
+msgstr "Radij _oglišča"
 
 #: src/image_sidebar.blp:107
 msgid "_Shadow"
@@ -759,7 +746,6 @@ msgstr "Obreži sliko"
 
 #: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
 #: src/preferences_window.blp:132
-#, fuzzy
 msgid "Text Extraction"
 msgstr "Izlušči besedilo"
 
@@ -820,7 +806,6 @@ msgid "From clipboard"
 msgstr "Z odložišča"
 
 #: src/loaded-image.vala:247
-#, fuzzy
 msgid "Source"
 msgstr "Vir"
 
@@ -963,9 +948,8 @@ msgid "_Save Format"
 msgstr "Oblika zapisa za shranjevanje"
 
 #: src/preferences_window.blp:50
-#, fuzzy
 msgid "Default format for saved screenshots"
-msgstr "Posnetki zaslona"
+msgstr "Privzeta oblika za shranjene posnetke zaslona"
 
 #: src/preferences_window.blp:55
 msgid "Closing"
@@ -1077,7 +1061,6 @@ msgstr "Dovolite programom, da naredijo posnetke zaslona?"
 
 #: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
 #: src/tool-config.vala:44
-#, fuzzy
 msgid "Select"
 msgstr "Izberite"
 
@@ -1128,7 +1111,6 @@ msgid "_Custom Provider"
 msgstr "Ponudnik po _meri"
 
 #: src/provider-pages.vala:90
-#, fuzzy
 msgid "Create your own custom upload command"
 msgstr "Ustvarite svoj lasten ukaz za nalaganje"
 
@@ -1179,9 +1161,8 @@ msgid "More Colors…"
 msgstr "Več barv …"
 
 #: src/recent_picker.blp:27
-#, fuzzy
 msgid "Screenshot Folder Not Found"
-msgstr "Zaslonske slike ni mogoče najti"
+msgstr "Zaslonske slike mape ni mogoče najti"
 
 #: src/recent_picker.blp:35
 #, fuzzy
@@ -1257,7 +1238,7 @@ msgstr "Pravokotnik"
 #: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
 #, fuzzy
 msgid "Oval"
-msgstr "Okroglo/ovalno"
+msgstr "Določi okroglo/ovalno področje"
 
 #: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
 msgid "Smart Highlighter"
@@ -1279,17 +1260,15 @@ msgstr "Elipsoidni usmerjeni reflektor"
 #: src/shortcuts-dialog.blp:109
 #, fuzzy
 msgid "Cropping"
-msgstr "brez porezave, vendar bo na robovih prazna površina"
+msgstr "Obrezovanje"
 
 #: src/shortcuts-dialog.blp:112
-#, fuzzy
 msgid "Toggle Crop Mode"
-msgstr "Navpični način obrezovanja"
+msgstr "Preklopi način obrezovanja"
 
 #: src/shortcuts-dialog.blp:117
-#, fuzzy
 msgid "Reset Crop"
-msgstr "Obreži"
+msgstr "Ponastavi obrezovanje"
 
 #: src/shortcuts-dialog.blp:123
 msgid "Zooming"
@@ -1320,6 +1299,7 @@ msgid "Toggle Sidebar"
 msgstr "Preklopi stransko vrstico"
 
 #: src/shortcuts-dialog.blp:170
+#, fuzzy
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovne bližnjice"
 
@@ -1351,17 +1331,17 @@ msgstr "Neonsko pisalo"
 #: src/tool-config.vala:87
 #, fuzzy
 msgid "Pepper pen"
-msgstr "Dialoški oblački: paprika in korenje"
+msgstr "Paprično pisalo"
 
 #: src/tool-config.vala:88
 #, fuzzy
 msgid "Heart pen"
-msgstr "Srčno pisalo"
+msgstr "Srčasto pisalo"
 
 #: src/tool-config.vala:89
 #, fuzzy
 msgid "Sparkle pen"
-msgstr "_Zablešči ..."
+msgstr "Bleščavo pisalo"
 
 #: src/tool-config.vala:90
 #, fuzzy
@@ -1371,7 +1351,7 @@ msgstr "Pero"
 #: src/tool-config.vala:91
 #, fuzzy
 msgid "Normal pen"
-msgstr "Navadno"
+msgstr "Navadno pero"
 
 #: src/welcome_page.blp:48
 #, fuzzy
