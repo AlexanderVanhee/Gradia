@@ -5,6 +5,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private const uint FADE_TIME = 200;
     private const int COPY_SIZE = 48;
     private const double UNIT_SIZE = 0.5;
+    private const int MIN_SIZE = 3;
     private const int MAX_SIZE = 50;
     private const int SCALE_WIDTH = 172;
     private const int MIN_SCALE_WIDTH = 80;
@@ -145,7 +146,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private class StylePage : Gtk.Box {
         private QuickColorPicker colors = new QuickColorPicker () { can_focus = false };
-        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, 3, MAX_SIZE, 1) { width_request = SCALE_WIDTH, focusable = false };
+        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, MIN_SIZE, MAX_SIZE, 1) { width_request = SCALE_WIDTH, focusable = false };
         private CaptureFontButton? font;
         private Gtk.Widget[] controls = {};
         private string[] properties = {};
@@ -263,6 +264,10 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         var keys = new Gtk.EventControllerKey () { propagation_phase = Gtk.PropagationPhase.CAPTURE };
         keys.key_pressed.connect (on_key);
         ((Gtk.Widget) this).add_controller (keys);
+
+        var scroll = new Gtk.EventControllerScroll (Gtk.EventControllerScrollFlags.VERTICAL | Gtk.EventControllerScrollFlags.DISCRETE);
+        scroll.scroll.connect (on_scroll);
+        drawing.add_controller (scroll);
 
         ((Gtk.Widget) this).realize.connect (on_realize);
         session.ready.connect (try_reveal);
@@ -384,6 +389,14 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         selected_option = selected;
         var active = active_option ();
         show_style (active != null ? ToolLayout.for_mode (active.mode) : null);
+    }
+
+    private bool on_scroll (double dx, double dy) {
+        var option = active_option ();
+        if (option == null || !ToolLayout.for_mode (option.mode).has_scale)
+            return Gdk.EVENT_PROPAGATE;
+        option.size = (option.size - (int) dy).clamp (MIN_SIZE, MAX_SIZE);
+        return Gdk.EVENT_STOP;
     }
 
     private void apply_option () {
