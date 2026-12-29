@@ -310,6 +310,10 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             style_pages.set_visible_child_full (name, style_bar.can_target ? Gtk.StackTransitionType.CROSSFADE : Gtk.StackTransitionType.NONE);
         }
         set_shown (style_bar, shown);
+        place_bars ();
+    }
+
+    private void place_bars () {
         if (area.has_crop () && !area.dragging)
             bars.style_above = bars_side (selection_rect ()) != BarsSide.BELOW;
         overlay.queue_allocate ();
@@ -394,12 +398,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     }
 
     private void try_reveal () {
-        if (mapped && session.screenshot != null && texture == null)
-            reveal ();
-    }
-
-    private void reveal () {
-        if (get_surface () == null)
+        if (!mapped || session.screenshot == null || texture != null || get_surface () == null)
             return;
         texture = session.picture_of (monitor);
         picture.paintable = texture;
@@ -408,11 +407,15 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private void show_content () {
         overlay.opacity = 1;
-        dim_fade = new Adw.TimedAnimation (area, 0, 1, FADE_TIME, new Adw.PropertyAnimationTarget (area, "opacity")) {
-            easing = Adw.Easing.EASE_OUT_QUAD
-        };
+        dim_fade = fade_in (area);
         dim_fade.play ();
         update_toolbar ();
+    }
+
+    private static Adw.TimedAnimation fade_in (Gtk.Widget widget) {
+        return new Adw.TimedAnimation (widget, 0, 1, FADE_TIME, new Adw.PropertyAnimationTarget (widget, "opacity")) {
+            easing = Adw.Easing.EASE_OUT_QUAD
+        };
     }
 
     private void selected_pixels (out int x, out int y, out int width, out int height) {
@@ -449,9 +452,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         int x, y, width, height;
         selected_pixels (out x, out y, out width, out height);
         size_label.label = "%d×%d".printf (width, height);
-        if (!area.dragging)
-            bars.style_above = bars_side (selection_rect ()) != BarsSide.BELOW;
-        overlay.queue_allocate ();
+        place_bars ();
     }
 
     private Gdk.Rectangle selection_rect () {
@@ -547,9 +548,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return;
         var screen = new Gtk.Picture.for_paintable (texture) { content_fit = Gtk.ContentFit.FILL, opacity = 0 };
         overlay.add_overlay (screen);
-        var fade = new Adw.TimedAnimation (screen, 0, 1, FADE_TIME, new Adw.PropertyAnimationTarget (screen, "opacity")) {
-            easing = Adw.Easing.EASE_OUT_QUAD
-        };
+        var fade = fade_in (screen);
         Idle.add (fade_out.callback);
         yield;
         fade.done.connect (() => fade_out.callback ());

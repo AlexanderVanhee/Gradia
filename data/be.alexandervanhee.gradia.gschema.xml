@@ -129,6 +129,11 @@
     </key>
     <key name="run-in-background" type="b">
       <default>false</default>
+      <summary>Whether the global screenshot shortcuts are enabled</summary>
+    </key>
+    <key name="overlay-shortcut" type="b">
+      <default>false</default>
+      <summary>Whether the global shortcut for the screenshot overlay is enabled</summary>
     </key>
     <key name="trained-data" type="s">
       <default>'eng'</default>

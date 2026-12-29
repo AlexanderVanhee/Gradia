@@ -17,22 +17,6 @@ public class Gd.CaptureSession : Object {
 
     public signal void ready ();
 
-    public static async void open (App app, string path) {
-        var file = File.new_for_path (path);
-        if (active) {
-            delete_file (file);
-            return;
-        }
-        active = true;
-        app.hold ();
-        var session = new CaptureSession ();
-        if (yield session.load (file))
-            session.present (app);
-        else
-            active = false;
-        app.release ();
-    }
-
     public static void capture (App app, int delay) {
         if (active)
             return;

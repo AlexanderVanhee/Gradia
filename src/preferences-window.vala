@@ -3,6 +3,7 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
     private const string[] EXIT_METHODS = { "confirm", "copy", "none" };
 
     [GtkChild] private unowned Adw.SwitchRow background_switch;
+    [GtkChild] private unowned Adw.SwitchRow overlay_switch;
     [GtkChild] private unowned Adw.SwitchRow delete_screenshot_switch;
     [GtkChild] private unowned Adw.SwitchRow overwrite_screenshot_switch;
     [GtkChild] private unowned Adw.SwitchRow close_after_copy_switch;
@@ -13,8 +14,6 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
     [GtkChild] private unowned Gtk.Label folder_label;
 
     public bool ocr_enabled { get; default = Config.OCR_ENABLED; }
-
-    private ulong background_handler;
 
     construct {
         var settings = Settings.get_default ();
@@ -70,10 +69,22 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
         settings.bind ("overwrite-screenshot", overwrite_screenshot_switch, "active");
         settings.bind ("close-after-copy", close_after_copy_switch, "active");
         settings.bind ("run-in-background", background_switch, "active");
-        background_handler = background_switch.notify["active"].connect (() => request_background.begin (background_switch.active));
+        settings.bind ("overlay-shortcut", overlay_switch, "active");
+        background_switch.notify["active"].connect (() => update_shortcuts.begin (background_switch.active));
+        overlay_switch.notify["active"].connect (() => update_shortcuts.begin (overlay_switch.active));
     }
 
-    private async void request_background (bool enabled) {
+    private async void update_shortcuts (bool switched_on) {
+        if (!yield request_background ())
+            background_switch.active = overlay_switch.active = false;
+        else if (switched_on)
+            yield request_screenshot_permission ();
+        yield App.update_daemon ();
+    }
+
+    private async bool request_background () {
+        var command = App.daemon_command ();
+        var enabled = command.length > 1;
         var snap_data = Environment.get_variable ("SNAP_USER_DATA");
         if (snap_data != null) {
             var dir = Path.build_filename (snap_data, ".config", "autostart");
@@ -81,34 +92,27 @@ public class Gd.PreferencesWindow : Adw.PreferencesDialog {
             try {
                 if (enabled) {
                     DirUtils.create_with_parents (dir, 0755);
-                    FileUtils.set_contents (file, "[Desktop Entry]\nType=Application\nName=Gradia\nExec=gradia-daemon\n");
+                    FileUtils.set_contents (file, "[Desktop Entry]\nType=Application\nName=Gradia\nExec=%s\n".printf (string.joinv (" ", command)));
                 } else {
                     FileUtils.remove (file);
                 }
             } catch (FileError e) {
                 warning ("Could not update the background setting: %s", e.message);
             }
-            if (enabled)
-                yield request_screenshot_permission ();
-            App.call_daemon (enabled ? "Ping" : "Quit");
-            return;
+            return true;
         }
         var commandline = new GenericArray<weak string> ();
-        commandline.add ("gradia-daemon");
+        foreach (unowned var arg in command)
+            commandline.add (arg);
         try {
-            if (!yield new Xdp.Portal ().request_background (Xdp.parent_new_gtk ((Gtk.Window) get_root ()),
-                                                              _("Take screenshots with a keyboard shortcut"), commandline,
-                                                              enabled ? Xdp.BackgroundFlags.AUTOSTART : Xdp.BackgroundFlags.NONE, null))
-                enabled = false;
+            var granted = yield new Xdp.Portal ().request_background (Xdp.parent_new_gtk ((Gtk.Window) get_root ()),
+                                                                      _("Take screenshots with a keyboard shortcut"), commandline,
+                                                                      enabled ? Xdp.BackgroundFlags.AUTOSTART : Xdp.BackgroundFlags.NONE, null);
+            return granted || !enabled;
         } catch (Error e) {
             warning ("Background request failed: %s", e.message);
+            return true;
         }
-        if (enabled)
-            yield request_screenshot_permission ();
-        App.call_daemon (enabled ? "Ping" : "Quit");
-        SignalHandler.block (background_switch, background_handler);
-        background_switch.active = enabled;
-        SignalHandler.unblock (background_switch, background_handler);
     }
 
     private async void request_screenshot_permission () {
