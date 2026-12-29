@@ -644,8 +644,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
                 yield ExportManager.write (selection, session.file);
                 ((App) application).open_window (null, session.file.get_path ());
             } else {
-                Misc.copy_texture_to_clipboard (selection);
-                ExportManager.keep_clipboard_alive ();
+                ExportManager.copy_and_hold (selection, get_renderer ());
                 CaptureSession.delete_file (session.file);
             }
             session.dismiss ();
