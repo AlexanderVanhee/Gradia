@@ -54,14 +54,14 @@ public class Gd.CaptureSession : Object {
             present ();
         if (path != null && dismissed)
             delete_file (File.new_for_path (path));
-        else if (path == null || !(yield load (File.new_for_path (path))))
+        else if (path == null || !load (File.new_for_path (path)))
             abort ();
         app.release ();
     }
 
-    private async bool load (File file) {
+    private bool load (File file) {
         try {
-            screenshot = yield ImageIO.load_async (file);
+            screenshot = Gdk.Texture.from_file (file);
             this.file = file;
             ready ();
             return true;
