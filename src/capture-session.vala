@@ -31,9 +31,11 @@ public class Gd.CaptureSession : Object {
 
     private async void request (App app) {
         var portal = new Xdp.Portal ();
+        app.hold ();
         Timeout.add (CAPTURE_MARGIN, () => {
             if (!dismissed)
                 present (app);
+            app.release ();
             return Source.REMOVE;
         });
         string? path = null;
