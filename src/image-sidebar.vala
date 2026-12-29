@@ -2,7 +2,7 @@
 public class Gd.ImageSidebar : Adw.Bin {
     [GtkChild] public unowned DrawingToolsGroup drawing_tools_group;
     [GtkChild] private unowned Adw.PreferencesGroup background_selector_group;
-    [GtkChild] private unowned Adw.ActionRow padding_row;
+    [GtkChild] private unowned Adw.PreferencesGroup canvas_options_group;
     [GtkChild] private unowned Gtk.Adjustment padding_adjustment;
     [GtkChild] private unowned Adw.ActionRow corner_radius_row;
     [GtkChild] private unowned Adw.ActionRow shadow_strength_row;
@@ -96,8 +96,7 @@ public class Gd.ImageSidebar : Adw.Bin {
     private void update_selective_visibility () {
         var disabled = background_selector.current_mode == "none";
         var editing = picture != null;
-        padding_row.sensitive = !disabled;
-        aspect_ratio_selector.visible = !disabled;
+        canvas_options_group.visible = !disabled;
         corner_radius_row.visible = editing || !disabled;
         shadow_strength_row.visible = editing || !disabled;
     }
