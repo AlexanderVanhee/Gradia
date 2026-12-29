@@ -277,6 +277,15 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         scroll.scroll.connect (on_scroll);
         drawing.add_controller (scroll);
 
+        var reselect = new Gtk.GestureDrag () { propagation_phase = Gtk.PropagationPhase.CAPTURE };
+        reselect.drag_begin.connect ((x, y) => {
+            if (drawing.can_reselect (reselect, x, y))
+                area.begin_drawing (reselect, x, y);
+        });
+        reselect.drag_update.connect (area.on_drag_update);
+        reselect.drag_end.connect (area.on_drag_end);
+        drawing.add_controller (reselect);
+
         ((Gtk.Widget) this).realize.connect (on_realize);
         session.ready.connect (try_reveal);
     }

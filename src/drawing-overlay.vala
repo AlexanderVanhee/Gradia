@@ -794,6 +794,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         end_point = p;
     }
 
+    public bool can_reselect (Gtk.Gesture gesture, double x, double y) {
+        return options.mode == DrawingMode.SELECT && has_modifier (gesture, Gdk.ModifierType.CONTROL_MASK) && action_at (widget_to_units (x, y)) == null;
+    }
+
     private void begin_select_drag (double x, double y, Graphene.Point p, bool additive) {
         var handle = handle_at (x, y);
         if (handle != Handle.NONE) {

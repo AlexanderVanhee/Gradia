@@ -35,13 +35,10 @@ public class Gd.CropOverlay : Gtk.Widget {
     construct {
         var drag = new Gtk.GestureDrag ();
         drag.drag_begin.connect ((gesture, px, py) => {
-            grabbed = edges_at (px, py);
-            drawing = freehand && grabbed == 0;
-            if (drawing) {
-                var img = image ();
-                sx = ((px - img.get_x ()) / img.get_width ()).clamp (0, 1);
-                sy = ((py - img.get_y ()) / img.get_height ()).clamp (0, 1);
-                gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+            var redraw = freehand && Gdk.ModifierType.CONTROL_MASK in gesture.get_current_event_state ();
+            grabbed = redraw ? 0 : edges_at (px, py);
+            if (freehand && grabbed == 0) {
+                begin_drawing (gesture, px, py);
                 return;
             }
             if (grabbed == 0)
@@ -53,12 +50,7 @@ public class Gd.CropOverlay : Gtk.Widget {
             gesture.set_state (Gtk.EventSequenceState.CLAIMED);
         });
         drag.drag_update.connect (on_drag_update);
-        drag.drag_end.connect (() => {
-            grabbed = 0;
-            drawing = false;
-            dragging = false;
-            changed ();
-        });
+        drag.drag_end.connect (on_drag_end);
         add_controller (drag);
 
         var motion = new Gtk.EventControllerMotion ();
@@ -163,7 +155,22 @@ public class Gd.CropOverlay : Gtk.Widget {
         changed ();
     }
 
-    private void on_drag_update (double ox, double oy) {
+    public void begin_drawing (Gtk.GestureDrag gesture, double px, double py) {
+        var img = image ();
+        sx = ((px - img.get_x ()) / img.get_width ()).clamp (0, 1);
+        sy = ((py - img.get_y ()) / img.get_height ()).clamp (0, 1);
+        drawing = true;
+        gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+    }
+
+    public void on_drag_end () {
+        grabbed = 0;
+        drawing = false;
+        dragging = false;
+        changed ();
+    }
+
+    public void on_drag_update (double ox, double oy) {
         var img = image ();
         if (drawing) {
             var ex = (sx + ox / img.get_width ()).clamp (0, 1);
