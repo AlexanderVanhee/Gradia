@@ -35,21 +35,56 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private class BarStack : Gtk.Widget {
         public Gtk.Widget row { get; construct; }
+        public Gtk.Widget main { get; construct; }
         public Gtk.Widget first { get; construct; }
-        public Gtk.Widget style { get; construct; }
         public bool style_above { get; set; default = false; }
+        public double progress { get; set; default = 1; }
 
-        public BarStack (Gtk.Widget row, Gtk.Widget first, Gtk.Widget style) {
-            Object (row: row, first: first, style: style);
+        private Gtk.Widget? page;
+        private Gtk.Widget? previous;
+        private Adw.TimedAnimation fade;
+
+        public BarStack (Gtk.Widget row, Gtk.Widget main, Gtk.Widget first) {
+            Object (row: row, main: main, first: first);
             row.set_parent (this);
-            style.set_parent (this);
+            fade = new Adw.TimedAnimation (this, 0, 1, FADE_TIME, new Adw.PropertyAnimationTarget (this, "progress"));
+            fade.done.connect (drop_previous);
             notify["style-above"].connect (queue_allocate);
+            notify["progress"].connect (queue_draw);
         }
 
         public override void dispose () {
-            row.unparent ();
-            style.unparent ();
+            Gtk.Widget? child;
+            while ((child = get_first_child ()) != null)
+                child.unparent ();
             base.dispose ();
+        }
+
+        public void add_page (Gtk.Widget page) {
+            page.set_parent (this);
+            page.set_child_visible (false);
+        }
+
+        public void show_page (Gtk.Widget? next) {
+            if (next == page)
+                return;
+            drop_previous ();
+            previous = page;
+            page = next;
+            if (previous != null)
+                previous.can_target = false;
+            if (page != null) {
+                page.can_target = true;
+                page.set_child_visible (true);
+            }
+            queue_resize ();
+            progress = 0;
+            fade.play ();
+        }
+
+        private void drop_previous () {
+            previous?.set_child_visible (false);
+            previous = null;
         }
 
         public override bool contains (double x, double y) {
@@ -62,32 +97,41 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
         public override void measure (Gtk.Orientation orientation, int for_size, out int minimum, out int natural,
                                       out int minimum_baseline, out int natural_baseline) {
-            int row_size, style_size;
-            row.measure (orientation, -1, null, out row_size, null, null);
-            style.measure (orientation, -1, null, out style_size, null, null);
-            if (orientation == Gtk.Orientation.HORIZONTAL)
-                minimum = natural = row_size;
-            else
-                minimum = natural = row_size + GAP + style_size;
+            row.measure (orientation, -1, null, out natural, null, null);
+            if (orientation == Gtk.Orientation.VERTICAL)
+                natural = 2 * natural + GAP;
+            minimum = natural;
             minimum_baseline = natural_baseline = -1;
         }
 
         public override void size_allocate (int width, int height, int baseline) {
-            Gtk.Requisition row_size, first_size, style_size;
-            row.get_preferred_size (null, out row_size);
+            Gtk.Requisition main_size, first_size;
+            main.get_preferred_size (null, out main_size);
             first.get_preferred_size (null, out first_size);
-            style.get_preferred_size (null, out style_size);
 
-            var row_x = (width - row_size.width) / 2;
-            var center = row_x + row_size.width / 2;
-            if (style_size.width <= first_size.width)
-                center = row_x + first_size.width / 2;
-            var style_x = center - style_size.width / 2;
+            var bar_height = (height - GAP) / 2;
+            var row_y = style_above ? bar_height + GAP : 0;
+            row.allocate_size ({ 0, row_y, width, bar_height }, -1);
 
-            var row_y = style_above ? style_size.height + GAP : 0;
-            var style_y = style_above ? 0 : row_size.height + GAP;
-            row.allocate_size ({ row_x, row_y, row_size.width, row_size.height }, -1);
-            style.allocate_size ({ style_x, style_y, style_size.width, style_size.height }, -1);
+            foreach (var style in new Gtk.Widget?[] { previous, page }) {
+                if (style == null)
+                    continue;
+                Gtk.Requisition size;
+                style.get_preferred_size (null, out size);
+                var space = size.width <= first_size.width ? first_size.width : main_size.width;
+                style.allocate_size ({ (space - size.width) / 2, bar_height + GAP - row_y, size.width, bar_height }, -1);
+            }
+        }
+
+        public override void snapshot (Gtk.Snapshot snapshot) {
+            snapshot_child (row, snapshot);
+            snapshot.push_cross_fade (progress);
+            if (previous != null)
+                snapshot_child (previous, snapshot);
+            snapshot.pop ();
+            if (page != null)
+                snapshot_child (page, snapshot);
+            snapshot.pop ();
         }
     }
 
@@ -113,7 +157,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         public signal void changed ();
 
         public StylePage (ToolLayout layout) {
-            Object (spacing: 6, halign: Gtk.Align.CENTER);
+            Object (spacing: 6, css_classes: new string[] { "toolbar", "osd", "capture-style" });
             colors.set_color_list (layout.primary_color_list);
             colors.visible = layout.has_primary_color;
             scale.visible = layout.has_scale;
@@ -171,14 +215,10 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private BarStack bars;
     private Gdk.Rectangle bars_position = {};
+    private Gtk.Box row = new BarBox () { spacing = GAP };
     private Gtk.Box main_row = new BarBox () { spacing = GAP };
     private Gtk.Box toolbar = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) { css_classes = { "toolbar", "osd" } };
-    private Gtk.Box style_bar = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
-        css_classes = { "toolbar", "osd", "capture-style" }
-    };
-    private Gtk.Stack style_pages = new Gtk.Stack () {
-        transition_type = Gtk.StackTransitionType.CROSSFADE, transition_duration = 200, hhomogeneous = false
-    };
+    private HashTable<ToolLayout, StylePage> style_pages = new HashTable<ToolLayout, StylePage> (null, null);
     private Gtk.Label size_label = new Gtk.Label (null) { css_classes = { "numeric", "capture-label" } };
     private Gtk.Revealer hint_revealer = new Gtk.Revealer () {
         transition_type = Gtk.RevealerTransitionType.CROSSFADE, transition_duration = 200, can_target = false,
@@ -214,7 +254,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         overlay.add_overlay (area);
         overlay.add_overlay (hint_revealer);
         overlay.add_overlay (size_revealer);
-        bars = new BarStack (main_row, toolbar, style_bar);
+        bars = new BarStack (row, main_row, toolbar);
         overlay.add_overlay (bars);
         overlay.get_child_position.connect (place_child);
         child = overlay;
@@ -232,11 +272,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         hint_revealer.child = new Gtk.Label (_("Drag to select an area")) { css_classes = { "capture-label" } };
         size_revealer.child = size_label;
         main_row.append (toolbar);
-        style_bar.append (style_pages);
-        foreach (var bar in new Gtk.Widget[] { bars, style_bar }) {
-            bar.add_css_class ("capture-fade");
-            set_shown (bar, false);
-        }
+        bars.add_css_class ("capture-fade");
+        show_bars (false);
         build_tools ();
         toolbar.append (tools);
         main_row.append (history);
@@ -246,6 +283,12 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         };
         copy_button.clicked.connect (() => finish.begin (false));
         main_row.append (copy_button);
+        var close_button = new Gtk.Button.from_icon_name ("window-close-symbolic") {
+            tooltip_text = _("Close"), focusable = false, valign = Gtk.Align.CENTER, css_classes = { "osd", "circular", "capture-close" }
+        };
+        close_button.clicked.connect (() => session.cancel ());
+        row.append (main_row);
+        row.append (close_button);
     }
 
     private void build_tools () {
@@ -284,32 +327,31 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             apply_option ();
     }
 
-    private void set_shown (Gtk.Widget bar, bool shown) {
-        bar.can_target = shown;
+    private void show_bars (bool shown) {
+        bars.can_target = shown;
         if (shown)
-            bar.remove_css_class ("hidden");
+            bars.remove_css_class ("hidden");
         else
-            bar.add_css_class ("hidden");
+            bars.add_css_class ("hidden");
     }
 
     private void show_style (ToolLayout? layout) {
-        var shown = layout != null && (layout.has_primary_color || layout.has_scale);
-        if (shown) {
-            var name = ((int) layout.mode).to_string ();
-            var page = (StylePage?) style_pages.get_child_by_name (name);
+        StylePage? page = null;
+        if (layout != null && (layout.has_primary_color || layout.has_scale)) {
+            page = style_pages[layout];
             if (page == null) {
                 page = new StylePage (layout);
                 page.changed.connect (() => {
                     update_arrow_icon ();
                     apply_option ();
                 });
-                style_pages.add_named (page, name);
+                bars.add_page (page);
+                style_pages[layout] = page;
             }
             page.load (active_option ());
             fit_style (page);
-            style_pages.set_visible_child_full (name, style_bar.can_target ? Gtk.StackTransitionType.CROSSFADE : Gtk.StackTransitionType.NONE);
         }
-        set_shown (style_bar, shown);
+        bars.show_page (page);
         place_bars ();
     }
 
@@ -321,12 +363,10 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
     private void fit_style (StylePage page) {
         page.fit (0);
-        Gtk.Requisition row, bar, pages, natural;
-        main_row.get_preferred_size (null, out row);
-        style_bar.get_preferred_size (null, out bar);
-        style_pages.get_preferred_size (null, out pages);
+        Gtk.Requisition available, natural;
+        main_row.get_preferred_size (null, out available);
         page.get_preferred_size (null, out natural);
-        page.fit (natural.width + bar.width - pages.width - row.width);
+        page.fit (natural.width - available.width);
     }
 
     private void update_arrow_icon () {
@@ -444,7 +484,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return;
         if (area.has_crop ())
             session.select (this);
-        set_shown (bars, area.has_crop () && !area.dragging);
+        show_bars (area.has_crop () && !area.dragging);
         size_revealer.reveal_child = area.dragging;
         hint_revealer.reveal_child = session.selected == null;
         if (!area.has_crop ())
@@ -492,7 +532,9 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
         var side = bars_side (selection);
         var bottom = selection.y + selection.height;
-        var tx = (selection.x + (selection.width - size.width) / 2).clamp (GAP, int.max (GAP, overlay.get_width () - size.width - GAP));
+        Gtk.Requisition main_size;
+        main_row.get_preferred_size (null, out main_size);
+        var tx = (selection.x + (selection.width - main_size.width) / 2).clamp (GAP, int.max (GAP, overlay.get_width () - size.width - GAP));
         var ty = side == BarsSide.BELOW ? bottom + HANDLE_GAP
                                         : (side == BarsSide.INSIDE ? bottom : selection.y) - HANDLE_GAP - size.height;
         allocation = bars_position = { tx, ty, size.width, size.height };

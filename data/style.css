@@ -379,6 +379,16 @@ window.capture .toolbar.osd {
     padding: 6px;
 }
 
+window.capture .capture-close {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+}
+
+window.capture .capture-close:hover {
+    background-color: #46464c;
+}
+
 .capture-fade {
     transition: opacity 150ms ease-out;
 }
@@ -388,6 +398,7 @@ window.capture .toolbar.osd {
 }
 
 window.capture .toolbar.capture-style {
+    min-height: 36px;
     padding-top: 5px;
     padding-bottom: 5px;
 }
@@ -421,6 +432,11 @@ window.capture .capture-segments {
     padding: 2px;
     border-radius: 999px;
     background-color: rgba(255, 255, 255, 0.06);
+}
+
+window.capture .capture-segments > button {
+    min-width: 32px;
+    min-height: 32px;
 }
 
 window.capture .capture-segments > button:checked {

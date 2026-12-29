@@ -145,7 +145,6 @@ public class Gd.CaptureLineStyle : Gtk.Box {
     public LineStyle line_style { get; set; default = LineStyle.ARROW; }
 
     construct {
-        spacing = 2;
         valign = Gtk.Align.CENTER;
         add_css_class ("capture-segments");
         string[] tooltips = { _("Line"), _("Arrow"), _("Double Arrow") };
