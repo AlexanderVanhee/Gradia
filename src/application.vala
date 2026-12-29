@@ -73,7 +73,11 @@ public class Gd.App : Adw.Application {
         typeof (GtkSource.Buffer).ensure ();
     }
 
+    public bool capture_early { get; set; }
+
     public override void startup () {
+        if (capture_early)
+            CaptureSession.request_early ();
         base.startup ();
         ensure_types ();
 

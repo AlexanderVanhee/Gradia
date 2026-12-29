@@ -1,8 +1,31 @@
+private class Gd.ScreenshotRequest : Object {
+    private Xdp.Portal portal = new Xdp.Portal ();
+    private AsyncResult? result;
+    private SourceFunc? resume;
+
+    construct {
+        portal.take_screenshot.begin (null, Xdp.ScreenshotFlags.NONE, null, (obj, res) => {
+            result = res;
+            if (resume != null)
+                resume ();
+        });
+    }
+
+    public async string? finish () throws Error {
+        if (result == null) {
+            resume = finish.callback;
+            yield;
+        }
+        return portal.take_screenshot.end (result);
+    }
+}
+
 public class Gd.CaptureSession : Object {
     private const uint HIDE_DELAY = 100;
     private const uint CAPTURE_MARGIN = 150;
 
     private static bool active = false;
+    private static ScreenshotRequest? early = null;
 
     public File? file { get; private set; }
     public Gdk.Texture? screenshot { get; private set; }
@@ -18,6 +41,10 @@ public class Gd.CaptureSession : Object {
 
     public signal void ready ();
 
+    public static void request_early () {
+        early = new ScreenshotRequest ();
+    }
+
     public static void capture (App app, int delay) {
         if (active)
             return;
@@ -31,21 +58,16 @@ public class Gd.CaptureSession : Object {
     }
 
     private async void request (App app) {
-        var portal = new Xdp.Portal ();
-        AsyncResult? result = null;
-        portal.take_screenshot.begin (null, Xdp.ScreenshotFlags.NONE, null, (obj, res) => {
-            result = res;
-            request.callback ();
-        });
+        var pending = early ?? new ScreenshotRequest ();
+        early = null;
         create_windows (app);
         Timeout.add (CAPTURE_MARGIN, () => {
             present ();
             return Source.REMOVE;
         });
-        yield;
         string? path = null;
         try {
-            var uri = portal.take_screenshot.end (result);
+            var uri = yield pending.finish ();
             path = uri != null ? File.new_for_uri (uri).get_path () : null;
         } catch (Error e) {
             warning ("Screenshot failed: %s", e.message);

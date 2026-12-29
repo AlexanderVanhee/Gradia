@@ -70,5 +70,5 @@ int main (string[] args) {
     var stdin_image = Gd.App.read_image_from_stdin ();
     if (stdin_image != null)
         argv += stdin_image;
-    return new Gd.App ().run (argv);
+    return new Gd.App () { capture_early = "--screenshot=OVERLAY" in args }.run (argv);
 }
