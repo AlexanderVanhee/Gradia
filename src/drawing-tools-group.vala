@@ -181,18 +181,10 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
         if (option == null || layout == null)
             return;
 
-        if (layout.match_primary_to_secondary) {
-            var fill = fill_0.palette_color (picker.selected_index);
-            if (fill != null) {
-                option.fill_color = fill;
-                foreach (var fill_picker in fill_pickers ())
-                    fill_picker.color = fill;
-            }
-            option.border_color = { 0, 0, 0, 0 };
-            outline_2.color = option.border_color;
-        }
-
-        option.primary_color = color;
+        layout.set_primary_color (option, color, picker.selected_index);
+        foreach (var fill_picker in fill_pickers ())
+            fill_picker.color = option.fill_color;
+        outline_2.color = option.border_color;
         apply_changes ();
     }
 

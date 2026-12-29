@@ -348,3 +348,134 @@ angle-selector:focus-visible {
   padding-right: 4px;
   min-width: 0;
 }
+
+window.capture {
+    background: rgba(0, 0, 0, 0.004);
+}
+
+window.capture .osd {
+    color: #ffffff;
+    background-color: #2e2e33;
+    background-clip: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.capture-label {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.9);
+    background-clip: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+window.capture .toolbar.osd,
+window.capture .toolbar.osd button {
+    border-radius: 999px;
+}
+
+window.capture .toolbar.osd {
+    padding: 6px;
+}
+
+window.capture .capture-close {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+}
+
+window.capture .capture-close:hover {
+    background-color: #46464c;
+}
+
+.capture-fade {
+    transition: opacity 150ms ease-out;
+}
+
+.capture-fade.hidden {
+    opacity: 0;
+}
+
+window.capture .toolbar.capture-style {
+    min-height: 36px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+window.capture .capture-control {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+window.capture .capture-control:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+window.capture .capture-font {
+    padding: 0 12px 0 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+window.capture .capture-control image.dark {
+    color: rgba(0, 0, 0, 0.8);
+}
+
+window.capture .capture-font label {
+    font-weight: 600;
+}
+
+window.capture .capture-segments {
+    padding: 2px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+window.capture .capture-segments > button {
+    min-width: 32px;
+    min-height: 32px;
+}
+
+window.capture .capture-segments > button:checked {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+window.capture .capture-divider {
+    min-width: 1px;
+    margin: 8px 4px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+window.capture popover.capture-popover > contents {
+    padding: 6px;
+    color: #ffffff;
+    background-color: #2e2e33;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+}
+
+window.capture popover.capture-swatches > contents {
+    border-radius: 24px;
+}
+
+window.capture popover.capture-popover entry {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+}
+
+window.capture .capture-font-list {
+    background: none;
+}
+
+window.capture .capture-font-list > row {
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+window.capture .capture-font-list > row:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}

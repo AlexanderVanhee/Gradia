@@ -98,6 +98,15 @@ public class Gd.ToolLayout : Object {
         return all;
     }
 
+    public void set_primary_color (ToolOption option, Gdk.RGBA color, int index) {
+        if (match_primary_to_secondary) {
+            if (index >= 0 && index < secondary_color_list.length)
+                option.fill_color = secondary_color_list[index].color;
+            option.border_color = { 0, 0, 0, 0 };
+        }
+        option.primary_color = color;
+    }
+
     public static ToolLayout? for_mode (DrawingMode mode) {
         foreach (var layout in get_all ())
             if (layout.mode == mode)

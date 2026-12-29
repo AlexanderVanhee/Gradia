@@ -12,9 +12,11 @@ public class Gd.PictureGeometry {
         if (image_width <= 0 || image_height <= 0)
             return Graphene.Rect ().init (0, 0, widget_width, widget_height);
 
-        var scale = float.min ((float) widget_width / image_width, (float) widget_height / image_height);
-        var w = image_width * scale;
-        var h = image_height * scale;
+        var ratio = paintable.get_intrinsic_aspect_ratio ();
+        if (ratio <= 0)
+            ratio = (double) image_width / image_height;
+        var w = (float) double.min (widget_width, widget_height * ratio);
+        var h = (float) double.min (widget_height, widget_width / ratio);
         return Graphene.Rect ().init ((widget_width - w) / 2, (widget_height - h) / 2, w, h);
     }
 }

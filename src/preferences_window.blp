@@ -11,13 +11,24 @@ template $GdPreferencesWindow: Adw.PreferencesDialog {
     title: _("General");
 
     Adw.PreferencesGroup {
-      title: _("Screenshots");
+      title: _("Global Shortcuts");
+      description: _("Set the key combinations in system settings, under “Apps”");
 
       Adw.SwitchRow background_switch {
-        title: _("_Global Screenshot Shortcut");
-        subtitle: _("Set the key combination in system settings");
+        title: _("Screens_hot");
+        subtitle: _("Take a screenshot and open it in Gradia");
         use-underline: true;
       }
+
+      Adw.SwitchRow overlay_switch {
+        title: _("Overla_y");
+        subtitle: _("Select and annotate an area directly on the screen");
+        use-underline: true;
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Screenshots");
 
       Adw.ActionRow {
         title: _("_Recent Directory");

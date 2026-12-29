@@ -24,6 +24,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     public ToolOption options { get; set; default = new ToolOption (DrawingMode.PEN); }
     public double font_size { get; set; default = 22; }
     public bool text_editing { get; private set; }
+    public bool lock_screenshot { get; set; default = false; }
 
     public signal void selection_changed (ToolOption? options);
 
@@ -419,6 +420,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return removed;
     }
 
+    public void finish_editing () {
+        editor.finish ();
+    }
+
     public void deselect () {
         if (editor.active)
             return;
@@ -574,7 +579,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         for (var i = actions.size - 1; i >= 0; i--)
             if (actions[i].hit (p))
                 return actions[i];
-        return options.mode == DrawingMode.SELECT && screenshot.hit (p) ? screenshot : null;
+        return options.mode == DrawingMode.SELECT && !lock_screenshot && screenshot.hit (p) ? screenshot : null;
     }
 
     private bool selection_hit (Graphene.Point p) {

@@ -259,7 +259,7 @@ public class Gd.ExportManager : Object {
 
     private const uint CLIPBOARD_HOLD_SECONDS = 600;
 
-    private void keep_clipboard_alive () {
+    public static void keep_clipboard_alive () {
         var app = Application.get_default ();
         var clipboard = Gdk.Display.get_default ().get_clipboard ();
         app.hold ();
