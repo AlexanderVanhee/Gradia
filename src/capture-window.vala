@@ -1,7 +1,6 @@
 public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private const int GAP = 8;
     private const int HANDLE_GAP = CropOverlay.HANDLE_SIZE / 2 + GAP;
-    private const uint MAP_DELAY = 150;
     private const uint FADE_TIME = 200;
     private const int COPY_SIZE = 48;
     private const double UNIT_SIZE = 0.5;
@@ -449,11 +448,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         handler = clock.after_paint.connect (() => {
             clock.disconnect (handler);
             prewarm_renderer ();
-            Timeout.add (get_settings ().gtk_enable_animations ? MAP_DELAY : 0, () => {
-                mapped = true;
-                try_reveal ();
-                return Source.REMOVE;
-            });
+            mapped = true;
+            try_reveal ();
         });
     }
 

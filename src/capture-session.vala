@@ -14,6 +14,7 @@ public class Gd.CaptureSession : Object {
     private GenericArray<CaptureWindow> windows = new GenericArray<CaptureWindow> ();
     private Gdk.Rectangle bounds;
     private bool dismissed = false;
+    private bool presented = false;
 
     public signal void ready ();
 
@@ -31,20 +32,26 @@ public class Gd.CaptureSession : Object {
 
     private async void request (App app) {
         var portal = new Xdp.Portal ();
-        app.hold ();
+        AsyncResult? result = null;
+        portal.take_screenshot.begin (null, Xdp.ScreenshotFlags.NONE, null, (obj, res) => {
+            result = res;
+            request.callback ();
+        });
+        create_windows (app);
         Timeout.add (CAPTURE_MARGIN, () => {
-            if (!dismissed)
-                present (app);
-            app.release ();
+            present ();
             return Source.REMOVE;
         });
+        yield;
         string? path = null;
         try {
-            var uri = yield portal.take_screenshot (null, Xdp.ScreenshotFlags.NONE, null);
+            var uri = portal.take_screenshot.end (result);
             path = uri != null ? File.new_for_uri (uri).get_path () : null;
         } catch (Error e) {
             warning ("Screenshot failed: %s", e.message);
         }
+        if (path != null)
+            present ();
         if (path != null && dismissed)
             delete_file (File.new_for_path (path));
         else if (path == null || !(yield load (File.new_for_path (path))))
@@ -66,13 +73,10 @@ public class Gd.CaptureSession : Object {
 
     private void abort () {
         dismissed = true;
-        if (anchor != null)
-            hide ();
-        else
-            active = false;
+        hide ();
     }
 
-    private void present (App app) {
+    private void create_windows (App app) {
         anchor = new Gtk.Window () {
             application = app, decorated = false, title = _("Take a Screenshot"), default_width = 1, default_height = 1
         };
@@ -95,6 +99,12 @@ public class Gd.CaptureSession : Object {
                 bounds.union (monitor.geometry, out bounds);
             windows.add (new CaptureWindow (app, this, monitor));
         }
+    }
+
+    private void present () {
+        if (dismissed || presented)
+            return;
+        presented = true;
         anchor.present ();
         windows.foreach ((window) => window.present ());
     }
