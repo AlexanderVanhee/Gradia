@@ -1,4 +1,5 @@
 gradia_sources = files(
+  'alignment-guides.vala',
   'angle-selector.vala',
   'app-constants.vala',
   'application.vala',
