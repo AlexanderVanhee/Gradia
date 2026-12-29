@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-28 17:25+0000\n"
-"PO-Revision-Date: 2026-12-29 03:03-0300\n"
+"POT-Creation-Date: 2026-12-29 14:37+0000\n"
+"PO-Revision-Date: 2026-12-29 17:28-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -218,6 +218,66 @@ msgstr "_Gradiente"
 msgid "_Image"
 msgstr "_Imagem"
 
+#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
+msgid "Take a Screenshot"
+msgstr "Tire uma captura tela"
+
+#: src/capture-style-controls.vala:71
+msgid "Font"
+msgstr "Fonte"
+
+#: src/capture-style-controls.vala:86
+msgid "Search Fonts"
+msgstr "Pesquisar fontes"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:83
+msgid "Line"
+msgstr "Linha"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:84
+#: src/shortcuts-dialog.blp:73 src/tool-config.vala:40
+msgid "Arrow"
+msgstr "Seta"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:85
+msgid "Double Arrow"
+msgstr "Seta dupla"
+
+#: src/capture-window.vala:179
+msgid "Fill Color"
+msgstr "Cor de preenchimento"
+
+#: src/capture-window.vala:182
+msgid "Background Color"
+msgstr "Cor de fundo"
+
+#: src/capture-window.vala:183
+msgid "Outline Color"
+msgstr "Cor do entorno"
+
+#: src/capture-window.vala:242 src/image_stack.blp:299
+msgid "Clear All"
+msgstr "Limpar tudo"
+
+#: src/capture-window.vala:294
+msgid "Drag to select an area"
+msgstr "Arraste para selecionar uma área"
+
+#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
+#: src/ocr_dialog.blp:103
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+msgid "Close"
+msgstr "Fechar"
+
+#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/shortcuts-dialog.blp:43
+msgid "Undo"
+msgstr "Desfazer"
+
 #: src/confirm_close_dialog.blp:5
 msgid "Close Gradia?"
 msgstr "Fechar o Gradia?"
@@ -231,14 +291,6 @@ msgstr ""
 #: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:452
 msgid "Cancel"
 msgstr "Cancelar"
-
-#: src/confirm_close_dialog.blp:12 src/ocr_dialog.blp:103
-msgid "Copy"
-msgstr "Copiar"
-
-#: src/confirm_close_dialog.blp:13
-msgid "Close"
-msgstr "Fechar"
 
 #: src/confirm_close_dialog.blp:20
 msgid "Don't Ask Again"
@@ -322,19 +374,6 @@ msgstr "Ferramentas de anotação"
 msgid "Fill"
 msgstr "Preencher"
 
-#: src/drawing_tools_group.blp:83
-msgid "Line"
-msgstr "Linha"
-
-#: src/drawing_tools_group.blp:84 src/shortcuts-dialog.blp:73
-#: src/tool-config.vala:40
-msgid "Arrow"
-msgstr "Seta"
-
-#: src/drawing_tools_group.blp:85
-msgid "Double Arrow"
-msgstr "Seta dupla"
-
 #: src/drawing_tools_group.blp:114
 msgid "Fill Color Picker"
 msgstr "Seletor de cores de preenchimento"
@@ -343,13 +382,17 @@ msgstr "Seletor de cores de preenchimento"
 msgid "Outline Color Picker"
 msgstr "Seletor de cores de contorno"
 
-#: src/gradia-daemon.c:77
+#: src/gradia-daemon.c:78
 msgid "Take an Interactive Screenshot"
 msgstr "Tire uma captura de tela interativa"
 
-#: src/gradia-daemon.c:79
+#: src/gradia-daemon.c:80
 msgid "Take a Full Screen Screenshot"
 msgstr "Tire uma captura de tela em tela cheia"
+
+#: src/gradia-daemon.c:84
+msgid "Annotate the Screen"
+msgstr "Anote na sua tela"
 
 #: src/gradient-editor.vala:259
 #, c-format
@@ -582,10 +625,6 @@ msgstr "Selecionar uma imagem"
 msgid "Supported Image Formats"
 msgstr "Formatos de imagem suportados"
 
-#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
-msgid "Take a Screenshot"
-msgstr "Fazer uma captura tela"
-
 #: src/image_sidebar.blp:31 src/welcome_page.blp:34
 msgid "Main Menu"
 msgstr "Menu principal"
@@ -688,7 +727,7 @@ msgid "Crop Image"
 msgstr "Cortar imagem"
 
 #: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
-#: src/preferences_window.blp:132
+#: src/preferences_window.blp:143
 msgid "Text Extraction"
 msgstr "Extração de Texto"
 
@@ -720,35 +759,27 @@ msgstr "Reduzir"
 msgid "Zoom In"
 msgstr "Ampliar"
 
-#: src/image_stack.blp:279 src/shortcuts-dialog.blp:43
-msgid "Undo"
-msgstr "Desfazer"
-
 #: src/image_stack.blp:289 src/shortcuts-dialog.blp:48
 msgid "Redo"
 msgstr "Refazer"
 
-#: src/image_stack.blp:299
-msgid "Clear All"
-msgstr "Limpar tudo"
-
-#: src/loaded-image.vala:229
+#: src/loaded-image.vala:233
 msgid "Clipboard Image"
 msgstr "Imagem da área de transferência"
 
-#: src/loaded-image.vala:231 src/loaded-image.vala:245
+#: src/loaded-image.vala:235 src/loaded-image.vala:249
 msgid "Screenshot"
 msgstr "Captura de tela"
 
-#: src/loaded-image.vala:233
+#: src/loaded-image.vala:237
 msgid "Generated Image"
 msgstr "Imagem gerada"
 
-#: src/loaded-image.vala:243
+#: src/loaded-image.vala:247
 msgid "From clipboard"
 msgstr "Da área de Transferência"
 
-#: src/loaded-image.vala:247
+#: src/loaded-image.vala:251
 msgid "Source"
 msgstr "Fonte"
 
@@ -836,7 +867,7 @@ msgid ""
 "Using the correct language model improves OCR accuracy."
 msgstr ""
 "Um modelo de idioma é requerido para usar a funcionalidade de OCR.\n"
-"Usar o moledo correto de idioma aumenta a acurácia do OCR."
+"Usar o modelo correto de idioma aumenta a acurácia do OCR."
 
 #: src/ocr_model_page.blp:68
 msgid "No Results Found"
@@ -855,122 +886,140 @@ msgid "General"
 msgstr "Geral"
 
 #: src/preferences_window.blp:14
+msgid "Global Shortcuts"
+msgstr "Atalhos de teclado globais"
+
+#: src/preferences_window.blp:15
+msgid "Set the key combinations in system settings, under “Apps”"
+msgstr ""
+"Defina a combinação de teclas nas configurações do sistema, sob “Aplicativos”"
+
+#: src/preferences_window.blp:18
+msgid "Screens_hot"
+msgstr "Captura de _tela"
+
+#: src/preferences_window.blp:19
+msgid "Take a screenshot and open it in Gradia"
+msgstr "Tire uma captura de tela e abra-a no Gradia"
+
+#: src/preferences_window.blp:24
+msgid "Overla_y"
+msgstr "Sobrep_osição"
+
+#: src/preferences_window.blp:25
+msgid "Select and annotate an area directly on the screen"
+msgstr "Selecionar e anotar uma área diretamente na tela"
+
+#: src/preferences_window.blp:31
 msgid "Screenshots"
 msgstr "Capturas de Tela"
 
-#: src/preferences_window.blp:17
-msgid "_Global Screenshot Shortcut"
-msgstr "_Atalho global para capturar a tela"
-
-#: src/preferences_window.blp:18
-msgid "Set the key combination in system settings"
-msgstr "Defina a combinação de teclas nas configurações do sistema"
-
-#: src/preferences_window.blp:23
+#: src/preferences_window.blp:34
 msgid "_Recent Directory"
 msgstr "_Diretório recente"
 
-#: src/preferences_window.blp:25
+#: src/preferences_window.blp:36
 msgid "Used for home screen"
 msgstr "Usado pela tela inicial"
 
-#: src/preferences_window.blp:48
+#: src/preferences_window.blp:59
 msgid "_Save Format"
 msgstr "_Formato ao salvar"
 
-#: src/preferences_window.blp:50
+#: src/preferences_window.blp:61
 msgid "Default format for saved screenshots"
 msgstr "Formato padrão para capturas de tela salvas"
 
-#: src/preferences_window.blp:55
+#: src/preferences_window.blp:66
 msgid "Closing"
 msgstr "Fechando"
 
-#: src/preferences_window.blp:58
+#: src/preferences_window.blp:69
 msgid "_When Exiting"
 msgstr "_Ao sair"
 
-#: src/preferences_window.blp:63
+#: src/preferences_window.blp:74
 msgid "Ask for Confirmation"
 msgstr "Solicite por confirmação"
 
-#: src/preferences_window.blp:64
+#: src/preferences_window.blp:75
 msgid "Copy and Close"
 msgstr "Copie e feche"
 
-#: src/preferences_window.blp:65
+#: src/preferences_window.blp:76
 msgid "Close Instantly"
 msgstr "Fecha instantaneamente"
 
-#: src/preferences_window.blp:71
+#: src/preferences_window.blp:82
 msgid "Close _After Copying"
 msgstr "Fechar após _copiar"
 
-#: src/preferences_window.blp:73
+#: src/preferences_window.blp:84
 msgid "Close the window once the image is copied"
 msgstr "Fechar a janela após a imagem ser copiada"
 
-#: src/preferences_window.blp:77
+#: src/preferences_window.blp:88
 msgid "_Overwrite Last Screenshot on Close"
 msgstr "_Sobrescrever a última captura de tela ao fechar"
 
-#: src/preferences_window.blp:79
+#: src/preferences_window.blp:90
 msgid "Replace it with the annotated version"
 msgstr "Substitua pela versão anotada"
 
-#: src/preferences_window.blp:80
+#: src/preferences_window.blp:91
 msgid "Replace last screenshot file with annotated version on close"
 msgstr ""
 "Substitua o último arquivo de captura de tela pela versão anotada ao fechar"
 
-#: src/preferences_window.blp:85
+#: src/preferences_window.blp:96
 msgid "_Trash Screenshots on Close"
 msgstr "_Mover para a lixeira a captura de tela ao fechar"
 
-#: src/preferences_window.blp:87
+#: src/preferences_window.blp:98
 msgid "Automatically move screenshots taken from within the app to trash"
 msgstr ""
 "Move automaticamente as capturas de tela feitas dentro do aplicativo para a "
 "lixeira"
 
-#: src/preferences_window.blp:88
+#: src/preferences_window.blp:99
 msgid "Trash screenshots on app close"
 msgstr "Enviar para a lixeira capturas de tela ao fechar o aplicativo"
 
-#: src/preferences_window.blp:94
+#: src/preferences_window.blp:105
 msgid "Image Upload Providers"
 msgstr "Provedores para enviar imagens"
 
-#: src/preferences_window.blp:95
+#: src/preferences_window.blp:106
 msgid "Connect to your favorite upload providers, or create a link yourself"
 msgstr ""
-"Conecte-se aos seus provedores de envio de imagens favoritos ou crie um link você mesmo"
+"Conecte-se aos seus provedores de envio de imagens favoritos ou crie um link "
+"você mesmo"
 
-#: src/preferences_window.blp:98
+#: src/preferences_window.blp:109
 msgid "_Provider"
 msgstr "_Provedor"
 
-#: src/preferences_window.blp:109 src/preferences-window.vala:59
+#: src/preferences_window.blp:120 src/preferences-window.vala:58
 msgid "None Selected"
 msgstr "Nenhum selecionado"
 
-#: src/preferences_window.blp:123
+#: src/preferences_window.blp:134
 msgid "_Confirm on Upload"
 msgstr "_Confirmar o envio"
 
-#: src/preferences_window.blp:125 src/preferences_window.blp:126
+#: src/preferences_window.blp:136 src/preferences_window.blp:137
 msgid "Ask for confirmation before running the upload command"
 msgstr "Solicite confirmação antes de executar o comando de envio"
 
-#: src/preferences_window.blp:136
+#: src/preferences_window.blp:147
 msgid "_Language Models"
 msgstr "_Modelos de idioma"
 
-#: src/preferences_window.blp:138
+#: src/preferences_window.blp:149
 msgid "Download Models to improve per-language accuracy"
 msgstr "Baixe os modelos para melhorar a precisão por idioma"
 
-#: src/preferences-window.vala:98
+#: src/preferences-window.vala:109
 msgid "Take screenshots with a keyboard shortcut"
 msgstr "Tire uma captura de tela com um atalho de teclado"
 
@@ -1016,8 +1065,8 @@ msgid ""
 "Select a third party image upload provider. These have their own terms and "
 "conditions."
 msgstr ""
-"Selecione um serviço de envio de imagens de terceiro. Esses serviços "
-"possuem seus próprios termos e condições."
+"Selecione um serviço de envio de imagens de terceiro. Esses serviços possuem "
+"seus próprios termos e condições."
 
 #: src/provider-pages.vala:89
 msgid "_Custom Provider"
@@ -1155,7 +1204,7 @@ msgstr "Marcador de texto inteligente"
 
 #: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
 msgid "Censor"
-msgstr "Censura"
+msgstr "Censurar"
 
 #: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
 msgid "Number"
@@ -1282,6 +1331,9 @@ msgstr "Tem a certeza de que deseja enviar esta imagem para %s?"
 msgid "Upload"
 msgstr "Enviar"
 
+#~ msgid "_Global Screenshot Shortcut"
+#~ msgstr "_Atalho global para capturar a tela"
+
 #~ msgid "Border"
 #~ msgstr "Borda"
 
@@ -1350,9 +1402,6 @@ msgstr "Enviar"
 
 #~ msgid "Full Screen Screenshot"
 #~ msgstr "Captura de Tela em Tela Cheia"
-
-#~ msgid "Takes a screenshot of all screens instantly"
-#~ msgstr "Captura instantaneamente uma imagem de todas as telas"
 
 #~ msgid ""
 #~ "5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> "
