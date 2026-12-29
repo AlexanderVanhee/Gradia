@@ -5,6 +5,7 @@ public class Gd.Renderer : Object, Painter {
     private const Gdk.MemoryFormat FORMAT = Gdk.MemoryFormat.R8G8B8A8_PREMULTIPLIED;
     private const int READBACK_ROWS = 256;
     private const int UPLOAD_ROWS = 256;
+    private const uint64 UPLOAD_TIMEOUT_NS = 20000000;
     private const string GL_ID_KEY = "gradia-gl-id";
 
     private static Renderer? instance;
@@ -623,6 +624,11 @@ public class Gd.Renderer : Object, Painter {
         for (var y = 0; y < texture.height; y += UPLOAD_ROWS) {
             GL.bind_texture (GL.TEXTURE_2D, id);
             upload_rows (&data[y * stride], 0, y, texture.width, int.min (UPLOAD_ROWS, texture.height - y), (int) stride);
+            // Lets the driver reuse its upload buffers instead of keeping one for every step
+            var fence = GL.fence_sync (GL.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            GL.flush ();
+            GL.client_wait_sync (fence, 0, UPLOAD_TIMEOUT_NS);
+            GL.delete_sync (fence);
             Idle.add (to_gpu.callback);
             yield;
             context.make_current ();
