@@ -2,20 +2,21 @@
 # SPDX-FileCopyrightText: 2025 G-Src
 # This file is distributed under the same license as the gradia package.
 # G-Src <gsrc@fsfans.club>, 2025.
+# lumingzh <lumingzh@qq.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-28 15:35+0200\n"
-"PO-Revision-Date: 2025-09-28 10:44+0800\n"
-"Last-Translator: G-Src <gsrc@fsfans.club>\n"
-"Language-Team: Chinese <>\n"
+"Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
+"POT-Creation-Date: 2026-12-28 17:25+0000\n"
+"PO-Revision-Date: 2026-12-29 11:05+0800\n"
+"Last-Translator: lumingzh <lumingzh@qq.com>\n"
+"Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.08.1\n"
+"X-Generator: Gtranslator 51.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:2
@@ -25,1171 +26,1415 @@ msgstr "Gradia"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:3
 msgid "Make your images ready for the world"
-msgstr "让您的图片走向世界"
+msgstr "让您的图像走向世界"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:10
+#: data/be.alexandervanhee.gradia.desktop.in.in:11
 msgid "Image;Gradient;Background;Screenshot;Edit;"
 msgstr ""
-"Image;Gradient;Background;Screenshot;Edit;图片;渐变;背景;截图;编"
+"Image;Gradient;Background;Screenshot;Edit;图像;图片;渐变;背景;截图;编"
 "辑;tupian;jianbian;beijing;jietu;bianji;"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:15
+#: data/be.alexandervanhee.gradia.desktop.in.in:17
 msgid "New Window"
-msgstr "新窗口"
+msgstr "新建窗口"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:20
+#: data/be.alexandervanhee.gradia.desktop.in.in:22
 msgid "Take Screenshot"
 msgstr "截图"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:25
+#: data/be.alexandervanhee.gradia.desktop.in.in:27
 msgid "Take Fullscreen Screenshot"
 msgstr "全屏截图"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:12
 msgid "Annotate your screenshots"
-msgstr "标注你的截图"
+msgstr "批注您的截图"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:15
 msgid ""
 "Gradia helps you get your screenshots ready for sharing, whether quickly "
 "with friends or colleagues, or professionally with the entire world."
 msgstr ""
-"Gradia 使你的截图易于分享，无论是快速地跟好友或同事分享，还是专业地向全世界分"
+"Gradia 使您的截图易于分享，无论是快速地跟好友或同事分享，还是专业地向全世界分"
 "享，Gradia 都能做到。"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:16
 msgid "Key features:"
-msgstr "主要功能："
+msgstr "关键特性："
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:18
 msgid "Ten annotation modes, including text, arrow, and censor"
-msgstr "十种注释模式，包括文本、箭头和打码"
+msgstr "十种批注模式，包括文本、箭头和打码"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:19
 msgid "Optional image and gradient backgrounds"
-msgstr "可选的图片和渐变背景"
+msgstr "可选的图像和渐变背景"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:20
 msgid "Image settings like shadow, padding, and auto-balance"
-msgstr "像是阴影，填充大小，自动平衡等图片设置"
+msgstr "阴影、衬垫、自动平衡等图像设置"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:21
 msgid "Quick upload flow to easily share images via services like Imgur"
-msgstr "快速的上传流程使得上传图片至图床很简单"
+msgstr "快速的上传流程使得通过如 Imgur 等服务分享图像很容易"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:22
 msgid "Convert code snippets into clean high-resolution images"
-msgstr "将源码片段转换成干净的高分辨率图片"
+msgstr "将代码片段转换成干净的高分辨率图像"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:26
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:266
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:270
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
 msgid "Edited screenshot"
-msgstr "编辑后的截图"
+msgstr "已编辑截图"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:274
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
 msgid "Startup view"
 msgstr "启动视图"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:278
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
 msgid "UI element showcase"
-msgstr "UI 元素展示"
+msgstr "界面元素展示"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:282
-#: data/ui/image_generator_window.blp:5 data/ui/image_sidebar.blp:224
-#: data/ui/welcome_page.blp:79
-#: gradia/ui/image_creation/source_image_generator.py:397
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
+#: src/image_generator_window.blp:5 src/source-image-generator.vala:113
+#: src/welcome_page.blp:42
 msgid "Source Snippets"
 msgstr "源码片段"
 
-#: data/ui/background_selector.blp:15
-msgid "None"
-msgstr "无"
-
-#: data/ui/background_selector.blp:20
-msgid "Solid"
-msgstr "纯色"
-
-#: data/ui/background_selector.blp:25
-msgid "Gradient"
-msgstr "渐变"
-
-#: data/ui/background_selector.blp:30
-msgid "Image"
-msgstr "图片"
-
-#: data/ui/confirm_close_dialog.blp:5
-msgid "Close Gradia?"
-msgstr "关闭 Gradia？"
-
-#: data/ui/confirm_close_dialog.blp:6
-msgid "Are you sure you want to exit? All unsaved changes will be lost."
-msgstr "您确定要退出吗？所有未保存更改将丢失。"
-
-#: data/ui/confirm_close_dialog.blp:11
-#: gradia/ui/dialog/delete_screenshots_dialog.py:54
-#: gradia/ui/image_exporters.py:149 gradia/ui/window.py:479
-msgid "Cancel"
-msgstr "取消"
-
-#: data/ui/confirm_close_dialog.blp:12 data/ui/ocr_dialog.blp:83
-msgid "Copy"
-msgstr "复制"
-
-#: data/ui/confirm_close_dialog.blp:13
-msgid "Close"
-msgstr "关闭"
-
-#: data/ui/confirm_close_dialog.blp:20
-msgid "Don't Ask Again"
-msgstr "不再询问"
-
-#: data/ui/drawing_tools_group.blp:7
-msgid "Annotation Tools"
-msgstr "标注工具"
-
-#: data/ui/drawing_tools_group.blp:60 data/ui/drawing_tools_group.blp:75
-msgid "Fill"
-msgstr "填充"
-
-#: data/ui/drawing_tools_group.blp:82
-msgid "Border"
-msgstr "边框"
-
-#: data/ui/drawing_tools_group.blp:98
-msgid "Fill Color Picker"
-msgstr "填充颜色选择器"
-
-#: data/ui/drawing_tools_group.blp:105
-msgid "Outline Color Picker"
-msgstr "轮廓颜色选择器"
-
-#: data/ui/gradient_step_dialog.blp:7
-msgid "Edit Gradient Steps"
-msgstr "编辑渐变梯度"
-
-#: data/ui/gradient_step_dialog.blp:35
-msgid "Gradient Steps"
-msgstr "渐变梯度"
-
-#: data/ui/gradient_step_dialog.blp:36
-msgid "You can add up to five steps"
-msgstr "你可以最多加至5个梯度"
-
-#: data/ui/gradient_step_dialog.blp:39
-msgid "Add Step"
-msgstr "增加梯度"
-
-#: data/ui/image_generator_window.blp:29
-msgid "Language"
-msgstr "语言"
-
-#: data/ui/image_generator_window.blp:39
-msgid "Style"
-msgstr "风格"
-
-#: data/ui/image_generator_window.blp:54
-msgid "Default"
-msgstr "默认"
-
-#: data/ui/image_generator_window.blp:69
-msgid "Window Frame"
-msgstr "窗口边框"
-
-#: data/ui/image_generator_window.blp:74
-msgid "Add a window frame around the code"
-msgstr "在代码周围添加边框"
-
-#: data/ui/image_generator_window.blp:81
-msgid "Line Numbers"
-msgstr "行数"
-
-#: data/ui/image_generator_window.blp:86
-msgid "Add a number before each new line of code"
-msgstr "在每行代码前添加数字"
-
-#: data/ui/image_generator_window.blp:113
-msgid "Export"
-msgstr "导出"
-
-#: data/ui/image_sidebar.blp:17 data/ui/welcome_page.blp:60
-msgid "Open Image…"
-msgstr "打开图片..."
-
-#: data/ui/image_sidebar.blp:24 data/ui/welcome_page.blp:49
-msgid "Take a Screenshot…"
-msgstr "截图..."
-
-#: data/ui/image_sidebar.blp:31 data/ui/welcome_page.blp:24
-msgid "Main Menu"
-msgstr "主菜单"
-
-#: data/ui/image_sidebar.blp:52
-msgid "Image Options"
-msgstr "图片选项"
-
-#: data/ui/image_sidebar.blp:55
-msgid "Padding"
-msgstr "填充大小"
-
-#: data/ui/image_sidebar.blp:67
-msgid "Corner Radius"
-msgstr "圆角半径"
-
-#: data/ui/image_sidebar.blp:83
-msgid "Shadow"
-msgstr "阴影"
-
-#: data/ui/image_sidebar.blp:103
-msgid "Auto Balance"
-msgstr "自动平衡"
-
-#: data/ui/image_sidebar.blp:108
-msgid "Rotation"
-msgstr "旋转"
-
-#: data/ui/image_sidebar.blp:117
-msgid "Rotate Anticlockwise"
-msgstr "逆时针旋转"
-
-#: data/ui/image_sidebar.blp:125
-msgid "Rotate Clockwise"
-msgstr "顺时针旋转"
-
-#: data/ui/image_sidebar.blp:136
-msgid "Current File"
-msgstr "当前文件"
-
-#: data/ui/image_sidebar.blp:139
-msgid "Name"
-msgstr "名称"
-
-#: data/ui/image_sidebar.blp:140 data/ui/image_sidebar.blp:146
-#: data/ui/image_sidebar.blp:165
-msgid "N/A"
-msgstr "N/A"
-
-#: data/ui/image_sidebar.blp:145
-msgid "Location"
-msgstr "位置"
-
-#: data/ui/image_sidebar.blp:156
-msgid "Open Folder"
-msgstr "打开文件夹"
-
-#: data/ui/image_sidebar.blp:164
-msgid "Modified image size"
-msgstr "修改后的图片大小"
-
-#: data/ui/image_sidebar.blp:183
-msgid "Save As…"
-msgstr "另存为"
-
-#: data/ui/image_sidebar.blp:194
-msgid "Copy to Clipboard"
-msgstr "复制到剪贴板"
-
-#: data/ui/image_sidebar.blp:204 gradia/ui/ui_parts.py:103
-msgid "Share Image"
-msgstr "分享图片"
-
-#: data/ui/image_sidebar.blp:228
-msgid "Delete Taken Screenshot(s)"
-msgstr "删除已截图片"
-
-#: data/ui/image_sidebar.blp:235 data/ui/preferences_window.blp:6
-#: data/ui/welcome_page.blp:85 gradia/ui/ui_parts.py:131
-msgid "Preferences"
-msgstr "偏好"
-
-#: data/ui/image_sidebar.blp:239 data/ui/welcome_page.blp:89
-#: gradia/ui/ui_parts.py:130
-msgid "Keyboard Shortcuts"
-msgstr "键盘快捷键"
-
-#: data/ui/image_sidebar.blp:243 data/ui/welcome_page.blp:93
-msgid "About Gradia"
-msgstr "关于 Gradia"
-
-#: data/ui/image_stack.blp:8 data/ui/welcome_page.blp:15
-msgid "Drop Image Here"
-msgstr "拖放图片到此处"
-
-#: data/ui/image_stack.blp:79
-msgid "Open Sidebar"
-msgstr "打开侧边栏"
-
-#: data/ui/image_stack.blp:92
-msgid "Crop…"
-msgstr "裁剪..."
-
-#: data/ui/image_stack.blp:105 data/ui/ocr_dialog.blp:5
-#: data/ui/ocr_dialog.blp:15 data/ui/preferences_window.blp:91
-msgid "Text Extraction"
-msgstr "文本提取"
-
-#: data/ui/image_stack.blp:118 gradia/ui/ui_parts.py:108
-msgid "Erase Selected"
-msgstr "擦除所选"
-
-#: data/ui/image_stack.blp:136
-msgid "Reset Crop Selection"
-msgstr "重置裁剪选择"
-
-#: data/ui/image_stack.blp:165
-msgid "Confirm"
-msgstr "确认"
-
-#: data/ui/image_stack.blp:166
-msgid "Confirm Crop Selection"
-msgstr "确认裁剪选择"
-
-#: data/ui/image_stack.blp:205 gradia/ui/ui_parts.py:127
-msgid "Reset Zoom"
-msgstr "重置缩放"
-
-#: data/ui/image_stack.blp:229 gradia/ui/ui_parts.py:126
-msgid "Zoom Out"
-msgstr "缩小"
-
-#: data/ui/image_stack.blp:239 gradia/ui/ui_parts.py:125
-msgid "Zoom In"
-msgstr "放大"
-
-#: data/ui/image_stack.blp:255 gradia/ui/ui_parts.py:106
-msgid "Undo"
-msgstr "撤销"
-
-#: data/ui/image_stack.blp:265 gradia/ui/ui_parts.py:107
-msgid "Redo"
-msgstr "重做"
-
-#: data/ui/image_stack.blp:275
-msgid "Clear All"
-msgstr "清除全部"
-
-#: data/ui/ocr_dialog.blp:16
-msgid "Crop image to adjust OCR area"
-msgstr "裁剪图片来适配字符识别区域"
-
-#: data/ui/ocr_dialog.blp:22
-msgid "Select Language"
-msgstr "选择语言"
-
-#: data/ui/ocr_dialog.blp:52
-msgid "No Text Found"
-msgstr "未找到文本"
-
-#: data/ui/ocr_dialog.blp:53
-msgid "Please make a new selection"
-msgstr "请重新选择"
-
-#: data/ui/preferences/custom_provider_page.blp:6
-#: gradia/ui/preferences/provider_selection_window.py:132
-#: gradia/ui/provider_selection_window.py:133
-msgid "Custom Provider"
-msgstr "自定义提供商"
-
-#: data/ui/preferences/custom_provider_page.blp:13
-#: gradia/ui/image_exporters.py:148
-msgid "Save"
-msgstr "保存"
-
-#: data/ui/preferences/custom_provider_page.blp:36
-#: data/ui/preferences/provider_detail_page.blp:105
-msgid "Upload Command"
-msgstr "上传指令"
-
-#: data/ui/preferences/custom_provider_page.blp:37
-msgid ""
-"Enter a custom command to upload files. Use $1 as a placeholder for the file "
-"path."
-msgstr "输入一个自定义指令来上传文件，用$1作为文件目录的占位符。"
-
-#: data/ui/preferences/ocr_model_page.blp:5
-#: data/ui/preferences/ocr_model_page.blp:28 data/ui/preferences_window.blp:93
-msgid "Language Models"
-msgstr "语言模型"
-
-#: data/ui/preferences/ocr_model_page.blp:29
-msgid "Using the correct language model can improve OCR accuracy."
-msgstr "使用正确的语言模型可以提升文字识别准确率。"
-
-#: data/ui/preferences/provider_detail_page.blp:56
-#: gradia/overlay/drawing_actions.py:54 gradia/ui/ui_parts.py:109
-msgid "Select"
-msgstr "选择"
-
-#: data/ui/preferences/provider_detail_page.blp:63
-msgid "About"
-msgstr "关于"
-
-#: data/ui/preferences/provider_detail_page.blp:66
-msgid "Homepage"
-msgstr "主页"
-
-#: data/ui/preferences/provider_detail_page.blp:83
-msgid "Terms of Service"
-msgstr "服务条款"
-
-#: data/ui/preferences/provider_detail_page.blp:101
-msgid "Features"
-msgstr "功能"
-
-#: data/ui/preferences/provider_list_page.blp:5
-msgid "Choose a Provider"
-msgstr "选择一个提供商"
-
-#: data/ui/preferences/provider_list_page.blp:12
-msgid "Loading"
-msgstr "加载中"
-
-#: data/ui/preferences/provider_list_page.blp:26
-msgid "Error"
-msgstr "错误"
-
-#: data/ui/preferences/provider_list_page.blp:40
-msgid "An error occurred"
-msgstr "发生错误"
-
-#: data/ui/preferences/provider_list_page.blp:41
-msgid "Please try again later"
-msgstr "请稍后再试"
-
-#: data/ui/preferences/provider_list_page.blp:50
-msgid "Providers"
-msgstr "提供商"
-
-#: data/ui/preferences/provider_list_page.blp:57
-msgid ""
-"Select a third party image upload provider. These have their own terms and "
-"conditions."
-msgstr "选择一个第三方图片上传提供商。它们有各自不同的条款。"
-
-#: data/ui/preferences/screenshot_guide_page.blp:6
-msgid "Screenshot Shortcut Guide"
-msgstr "截图快捷键指南"
-
-#: data/ui/preferences/screenshot_guide_page.blp:32
-msgid "Shortcut Setup Instructions"
-msgstr "截图设置指南"
-
-#: data/ui/preferences/screenshot_guide_page.blp:44
-msgid ""
-"If you'd like the app to <b>open automatically</b> after taking a "
-"screenshot, you can set up a custom keyboard shortcut:\n"
-"\n"
-"<b>Steps:</b>\n"
-"1. Go to <b>Settings</b> → <b>Keyboard</b> → <b>View and Customize "
-"Shortcuts</b> → <b>Custom Shortcuts</b>.\n"
-"2. Click the <b>+</b> button to create a new shortcut.\n"
-"3. Set the <b>Name</b> to something like <i>Open Gradia with Screenshot</"
-"i>.\n"
-"4. For the <b>Command</b>, copy one of the commands below:"
-msgstr ""
-"如果您希望应用在截图后<b>自动打开</b>，你可以设置一个自定义键盘快捷键，步骤如"
-"下：\n"
-"\n"
-"1. 去<b>设置</b> → <b>键盘</b> → <b>查看及自定义快捷键</b> → <b>自定义快捷键"
-"</b>。\n"
-"2. 按下<b>加号</b>按钮来创建新的快捷键。\n"
-"3. 把<b>”名字“</b>一项设定为<i>用截图打开Gradia</i>或类似。\n"
-"4. 在<b>”命令“</b>一栏，复制下面其中一个命令："
-
-#: data/ui/preferences/screenshot_guide_page.blp:59
-msgid "Interactive Screenshot"
-msgstr "互动式截图"
-
-#: data/ui/preferences/screenshot_guide_page.blp:65
-msgid "Allows you to select an area to screenshot"
-msgstr "允许您选择一个区域来截图"
-
-#: data/ui/preferences/screenshot_guide_page.blp:75
-#: data/ui/preferences/screenshot_guide_page.blp:100
-#: data/ui/preferences/screenshot_guide_page.blp:137
-msgid "Copy to clipboard"
-msgstr "复制到剪贴板"
-
-#: data/ui/preferences/screenshot_guide_page.blp:84
-msgid "Full Screen Screenshot"
-msgstr "全屏截图"
-
-#: data/ui/preferences/screenshot_guide_page.blp:90
-msgid "Takes a screenshot of all screens instantly"
-msgstr "立刻截图所有屏幕"
-
-#: data/ui/preferences/screenshot_guide_page.blp:104
-msgid ""
-"5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> should "
-"be free by default)."
-msgstr "5. 指定一个键盘组合键 （<tt>Ctrl + Print</tt> 快捷键默认应可用）。"
-
-#: data/ui/preferences/screenshot_guide_page.blp:121
-msgid "Delayed Screenshot"
-msgstr "延迟截图"
-
-#: data/ui/preferences/screenshot_guide_page.blp:127
-msgid "Delay the capture by a given duration (in milliseconds)."
-msgstr "以此时间延迟捕捉（格式为毫秒）。"
-
-#: data/ui/preferences_window.blp:9 gradia/ui/ui_parts.py:129
-msgid "General"
-msgstr "常规"
-
-#: data/ui/preferences_window.blp:11
-msgid "Screenshots"
-msgstr "截图"
-
-#: data/ui/preferences_window.blp:14
-msgid "Recent Directory"
-msgstr "最近目录"
-
-#: data/ui/preferences_window.blp:15
-msgid "Used for home screen"
-msgstr "被用于主页面"
-
-#: data/ui/preferences_window.blp:35
-msgid "Screenshot Shortcut"
-msgstr "截图快捷键"
-
-#: data/ui/preferences_window.blp:39
-msgid "Save Options"
-msgstr "保存选项"
-
-#: data/ui/preferences_window.blp:41
-msgid "Image Format"
-msgstr "图片格式"
-
-#: data/ui/preferences_window.blp:42
-msgid "Default format for saved screenshots"
-msgstr "保存截图的默认格式"
-
-#: data/ui/preferences_window.blp:46
-msgid "Closing"
-msgstr "关闭中"
-
-#: data/ui/preferences_window.blp:48
-msgid "When Exiting"
-msgstr "退出时"
-
-#: data/ui/preferences_window.blp:51
-msgid "Overwrite last screenshot on close"
-msgstr "关闭时覆盖最后一个截图"
-
-#: data/ui/preferences_window.blp:52
-msgid "Replace it with the annotated version"
-msgstr "用已注释版本替换"
-
-#: data/ui/preferences_window.blp:53
-msgid "Replace last screenshot file with annotated version on close"
-msgstr "退出时用已注释版本替换最后一个截图"
-
-#: data/ui/preferences_window.blp:57
-msgid "Trash Screenshots on Close"
-msgstr "关闭应用时将截图移至回收站"
-
-#: data/ui/preferences_window.blp:58
-msgid "Automatically move screenshots taken from within the app to trash"
-msgstr "自动将应用内截图移至垃圾桶"
-
-#: data/ui/preferences_window.blp:59
-msgid "Trash screenshots on app close"
-msgstr "应用退出时将截图移至回收站"
-
-#: data/ui/preferences_window.blp:64
-msgid "Image Upload Providers"
-msgstr "图片上传提供商"
-
-#: data/ui/preferences_window.blp:65
-msgid "Connect to your favorite upload providers, or create a link yourself"
-msgstr "连接到您最爱的上传提供商，或自行创建链接"
-
-#: data/ui/preferences_window.blp:67
-msgid "Provider"
-msgstr "提供商"
-
-#: data/ui/preferences_window.blp:75
-#: gradia/ui/preferences/preferences_window.py:78
-msgid "None Selected"
-msgstr "未选择"
-
-#: data/ui/preferences_window.blp:84
-msgid "Confirm on Upload"
-msgstr "上传时确认"
-
-#: data/ui/preferences_window.blp:85 data/ui/preferences_window.blp:86
-msgid "Ask for confirmation before running the upload command"
-msgstr "运行上传指令前请求确认"
-
-#: data/ui/preferences_window.blp:94
-msgid "Download Models to improve per-language accuracy"
-msgstr "下载模型来增强单独一个语言的准确性"
-
-#: data/ui/recent_picker.blp:24
-msgid "Screenshot Folder Not Found"
-msgstr "截图文件夹未找到"
-
-#: data/ui/recent_picker.blp:31
-msgid "Please set it in the Preferences menu"
-msgstr "请在“偏好”菜单中设置"
-
-#: data/ui/selectors/gradient_selector.blp:6
-msgid "Gradient Background"
-msgstr "渐变背景"
-
-#: data/ui/selectors/gradient_selector.blp:11
-msgid "Open Step Dialog"
-msgstr "打开梯度对话框"
-
-#: data/ui/selectors/gradient_selector.blp:14
-msgid "Gradient Presets…"
-msgstr "渐变预设..."
-
-#: data/ui/selectors/gradient_selector.blp:50
-msgid "Linear"
-msgstr "线性"
-
-#: data/ui/selectors/gradient_selector.blp:55
-msgid "Radial"
-msgstr "范围"
-
-#: data/ui/selectors/gradient_selector.blp:60
-msgid "Conic"
-msgstr "锥形"
-
-#: data/ui/selectors/gradient_selector.blp:103
-msgid "Remove Selected Color Step"
-msgstr "移除所选的颜色步骤"
-
-#: data/ui/selectors/image_selector.blp:5
-msgid "Image Background"
-msgstr "图片背景"
-
-#: data/ui/selectors/image_selector.blp:9
-msgid "Image Presets…"
-msgstr "图片预设..."
-
-#: data/ui/selectors/image_selector.blp:13
-msgid "Select Image"
-msgstr "选择图片"
-
-#: data/ui/selectors/image_selector.blp:42
-msgid "Select an Image"
-msgstr "选择一张图片"
-
-#: data/ui/selectors/image_selector.blp:47
-msgid "Supported Image Formats"
-msgstr "支持的图片格式"
-
-#: data/ui/selectors/solid_selector.blp:5
-msgid "Solid Color Background"
-msgstr "纯色背景"
-
-#: data/ui/welcome_page.blp:31
-msgid "Enhance an Image"
-msgstr "增强图片"
-
-#: data/ui/welcome_page.blp:32
-msgid "Drag and drop one here"
-msgstr "拖放图片到此处"
-
-#: gradia/app_constants.py:68
+#: src/app-constants.vala:26
+msgid "Red Flame"
+msgstr "红色火焰"
+
+#: src/app-constants.vala:27
+msgid "Sunset Orange"
+msgstr "日落橙黄"
+
+#: src/app-constants.vala:28
+msgid "Golden Hour"
+msgstr "金色时光"
+
+#: src/app-constants.vala:29
+msgid "Mint Fresh"
+msgstr "清新薄荷"
+
+#: src/app-constants.vala:30
+msgid "Ocean Breeze"
+msgstr "海洋微风"
+
+#: src/app-constants.vala:31
+msgid "Purple Dream"
+msgstr "紫色幻梦"
+
+#: src/app-constants.vala:32
+msgid "Meadow"
+msgstr "无垠草场"
+
+#: src/app-constants.vala:33
+msgid "Peach Sorbet"
+msgstr "蜜桃雪糕"
+
+#: src/app-constants.vala:34
+msgid "Lagoon"
+msgstr "静谧潟湖"
+
+#: src/app-constants.vala:35
+msgid "Berry"
+msgstr "酸涩浆果"
+
+#: src/app-constants.vala:36
+msgid "Candy"
+msgstr "甜蜜糖果"
+
+#: src/app-constants.vala:37
+msgid "Ember"
+msgstr "燃火余烬"
+
+#: src/app-constants.vala:43
 msgid "PNG Image (*.png)"
-msgstr "PNG 图片 (*.png)"
+msgstr "PNG 图像（*.png）"
 
-#: gradia/app_constants.py:75
+#: src/app-constants.vala:44
 msgid "JPEG Image (*.jpg)"
-msgstr "JPEG 图片 (*.jpg)"
+msgstr "JPEG 图像（*.jpg）"
 
-#: gradia/app_constants.py:82
+#: src/app-constants.vala:45
 msgid "WebP Image (*.webp)"
-msgstr "WebP 图片 (*.webp)"
+msgstr "WebP 图像（*.webp）"
 
-#: gradia/backend/tool_config.py:214 gradia/backend/tool_config.py:223
-#: gradia/backend/tool_config.py:334 gradia/graphics/solid.py:190
-#: gradia/ui/widget/quick_color_picker.py:24
-msgid "Red"
-msgstr "红色"
+#: src/application.vala:16
+msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgstr "已编辑图像 %Y-%m-%d %H-%M-%S"
 
-#: gradia/backend/tool_config.py:215 gradia/backend/tool_config.py:224
-#: gradia/backend/tool_config.py:335 gradia/graphics/solid.py:193
-#: gradia/ui/widget/quick_color_picker.py:25
-msgid "Green"
-msgstr "绿色"
-
-#: gradia/backend/tool_config.py:216 gradia/backend/tool_config.py:225
-#: gradia/backend/tool_config.py:336 gradia/graphics/solid.py:194
-#: gradia/ui/widget/quick_color_picker.py:26
-msgid "Blue"
-msgstr "蓝色"
-
-#: gradia/backend/tool_config.py:217 gradia/backend/tool_config.py:226
-#: gradia/backend/tool_config.py:337 gradia/graphics/solid.py:192
-#: gradia/ui/widget/quick_color_picker.py:27
-msgid "Yellow"
-msgstr "黄色"
-
-#: gradia/backend/tool_config.py:218 gradia/backend/tool_config.py:228
-#: gradia/graphics/solid.py:201 gradia/ui/widget/quick_color_picker.py:28
-msgid "Black"
-msgstr "黑色"
-
-#: gradia/backend/tool_config.py:219 gradia/backend/tool_config.py:227
-#: gradia/backend/tool_config.py:339 gradia/graphics/solid.py:200
-#: gradia/ui/widget/quick_color_picker.py:29
-msgid "White"
-msgstr "白色"
-
-#: gradia/backend/tool_config.py:229 gradia/graphics/solid.py:203
-#: gradia/ui/widget/quick_color_picker.py:33
-msgid "Transparent"
-msgstr "透明"
-
-#: gradia/backend/tool_config.py:338 gradia/graphics/solid.py:195
-msgid "Purple"
-msgstr "紫色"
-
-#: gradia/backend/ocr.py:42
-msgid "English"
-msgstr "英语"
-
-#: gradia/backend/ocr.py:43
-msgid "Chinese Simplified"
-msgstr "简体中文"
-
-#: gradia/backend/ocr.py:44
-msgid "Chinese Traditional"
-msgstr "繁体中文"
-
-#: gradia/backend/ocr.py:45
-msgid "Spanish"
-msgstr "西班牙语"
-
-#: gradia/backend/ocr.py:46
-msgid "French"
-msgstr "法语"
-
-#: gradia/backend/ocr.py:47
-msgid "German"
-msgstr "德语"
-
-#: gradia/backend/ocr.py:48
-msgid "Japanese"
-msgstr "日语"
-
-#: gradia/backend/ocr.py:49
-msgid "Arabic"
-msgstr "阿拉伯语"
-
-#: gradia/backend/ocr.py:50
-msgid "Russian"
-msgstr "俄语"
-
-#: gradia/backend/ocr.py:51
-msgid "Portuguese"
-msgstr "葡萄牙语"
-
-#: gradia/backend/ocr.py:52
-msgid "Italian"
-msgstr "意大利语"
-
-#: gradia/backend/ocr.py:53
-msgid "Korean"
-msgstr "韩语"
-
-#: gradia/backend/ocr.py:54
-msgid "Hindi"
-msgstr "印地语"
-
-#: gradia/backend/ocr.py:55
-msgid "Dutch"
-msgstr "荷兰语"
-
-#: gradia/backend/ocr.py:56
-msgid "Turkish"
-msgstr "土耳其语"
-
-#: gradia/backend/ocr.py:57
-msgid "Kazakh"
-msgstr "哈萨克语"
-
-#: gradia/backend/ocr.py:58
-msgid "Occitan"
-msgstr "奥克西坦语"
-
-#: gradia/backend/ocr.py:59
-msgid "Polish"
-msgstr "波兰语"
-
-#: gradia/backend/ocr.py:60
-msgid "Ukrainian"
-msgstr "乌克兰语"
-
-#: gradia/backend/ocr.py:61
-msgid "Telugu"
-msgstr ""
-
-#: gradia/graphics/solid.py:130
-msgid "More Colors..."
-msgstr "更多颜色..."
-
-#: gradia/graphics/solid.py:191
-msgid "Orange"
-msgstr "橙色"
-
-#: gradia/graphics/solid.py:196
-msgid "Pastel Pink"
-msgstr "粉色蜡笔"
-
-#: gradia/graphics/solid.py:197
-msgid "Pastel Yellow"
-msgstr "黄色蜡笔"
-
-#: gradia/graphics/solid.py:198
-msgid "Pastel Green"
-msgstr "绿色蜡笔"
-
-#: gradia/graphics/solid.py:199
-msgid "Pastel Cyan"
-msgstr "青色蜡笔"
-
-#: gradia/graphics/solid.py:202
-msgid "Gray"
-msgstr "灰色"
-
-#: gradia/overlay/drawing_actions.py:48 gradia/ui/ui_parts.py:110
-msgid "Pen"
-msgstr "笔"
-
-#: gradia/overlay/drawing_actions.py:49 gradia/ui/ui_parts.py:113
-msgid "Arrow"
-msgstr "箭头"
-
-#: gradia/overlay/drawing_actions.py:50 gradia/ui/ui_parts.py:112
-msgid "Line"
-msgstr "线条"
-
-#: gradia/overlay/drawing_actions.py:51 gradia/ui/ui_parts.py:114
-msgid "Rectangle"
-msgstr "矩形"
-
-#: gradia/overlay/drawing_actions.py:52 gradia/ui/ui_parts.py:115
-msgid "Oval"
-msgstr "椭圆形"
-
-#: gradia/overlay/drawing_actions.py:53 gradia/ui/ui_parts.py:111
-msgid "Text"
-msgstr "文本"
-
-#: gradia/overlay/drawing_actions.py:55 gradia/ui/ui_parts.py:116
-msgid "Highlighter"
-msgstr "荧光笔"
-
-#: gradia/overlay/drawing_actions.py:56 gradia/ui/ui_parts.py:117
-msgid "Censor"
-msgstr "打码"
-
-#: gradia/overlay/drawing_actions.py:57 gradia/ui/ui_parts.py:118
-msgid "Number"
-msgstr "数字"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:33
-msgid "No screenshots to delete"
-msgstr "没有可删除的截图"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:55
-msgid "Trash"
-msgstr "回收站"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:87
-msgid "Trash Screenshot?"
-msgstr "将截图移至回收站？"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:88
-msgid "Are you sure you want to trash the following file?"
-msgstr "您确定要将以下文件移至回收站吗？"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:90
-msgid "Trash Screenshots?"
-msgstr "将截图移至回收站？"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:91
-msgid "Are you sure you want to trash the following files?"
-msgstr "您确定要将以下文件移至回收站吗？"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:101
-msgid "Screenshot moved to trash"
-msgstr "截图已移至回收站"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:103
-msgid "Screenshots moved to trash"
-msgstr "截图已移至回收站"
-
-#: gradia/ui/dialog/ocr_dialog.py:118
-#: gradia/ui/preferences/preferences_window.py:150
-#: gradia/ui/preferences/preferences_window.py:243
-msgid "Copied!"
-msgstr "已复制！"
-
-#: gradia/ui/image_creation/source_image_generator.py:554
-msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
-msgstr "来自 %Y-%m-%d %H-%M-%S 的源码片段"
-
-#: gradia/ui/image_exporters.py:103
-msgid "Edit"
-msgstr "编辑"
-
-#: gradia/ui/image_exporters.py:106
-msgid "Enhanced Screenshot"
-msgstr "增强后的截图"
-
-#: gradia/ui/image_exporters.py:145
-msgid "Save Image As"
-msgstr "另存图片为"
-
-#: gradia/ui/image_exporters.py:174
-msgid "Unsupported image file extension"
-msgstr "不支持的图片文件扩展名"
-
-#: gradia/ui/image_exporters.py:183
-msgid "Image Saved"
-msgstr "图片已保存"
-
-#: gradia/ui/image_exporters.py:185
-msgid "Export Failed"
-msgstr "导出失败"
-
-#: gradia/ui/image_exporters.py:252
-msgid "No processed image available"
-msgstr "没有可用的经处理图片"
-
-#: gradia/ui/image_exporters.py:278 gradia/ui/image_exporters.py:460
-msgid "Image Copied"
-msgstr "图片已复制"
-
-#: gradia/ui/image_exporters.py:281 gradia/ui/image_exporters.py:288
-msgid "Failed to copy image to clipboard"
-msgstr "复制图片到剪贴板失败"
-
-#: gradia/ui/image_exporters.py:302
-msgid "Link generated successfully"
-msgstr "链接成功生成"
-
-#: gradia/ui/image_exporters.py:303
-msgid "Open Link"
-msgstr "打开链接"
-
-#: gradia/ui/image_exporters.py:340
-msgid "Custom command failed: "
-msgstr "自定义指令失败："
-
-#: gradia/ui/image_exporters.py:346
-msgid "Warning: "
-msgstr "警告："
-
-#: gradia/ui/image_exporters.py:357
-msgid "Result copied to clipboard"
-msgstr "图片已复制到剪贴板"
-
-#: gradia/ui/image_exporters.py:359
-msgid "No output from command"
-msgstr "命令无输出"
-
-#: gradia/ui/image_exporters.py:362
-msgid "Failed to run custom export command"
-msgstr "运行自定义导出指令失败"
-
-#: gradia/ui/image_exporters.py:408 gradia/ui/image_exporters.py:435
-msgid "Close Operation Failed"
-msgstr "关闭操作失败"
-
-#: gradia/ui/image_exporters.py:408 gradia/ui/image_exporters.py:435
-msgid "Failed to export image"
-msgstr "导出图片失败"
-
-#: gradia/ui/image_exporters.py:461
-msgid "You can now paste it from the clipboard."
-msgstr "您现在可以从剪贴板中粘贴了。"
-
-#: gradia/ui/image_loaders.py:87 gradia/ui/image_loaders.py:98
-#: gradia/ui/image_loaders.py:111
-msgid "Not a supported image format"
-msgstr "不是受支持的图片格式"
-
-#: gradia/ui/image_loaders.py:122
-msgid "URL is not a supported image format"
-msgstr "网址的图片格式不受支持。"
-
-#: gradia/ui/image_loaders.py:131
-msgid "Failed to load image from URL."
-msgstr "从网址加载图片失败。"
-
-#: gradia/ui/image_loaders.py:140
-msgid "Open Image"
-msgstr "打开图片"
-
-#: gradia/ui/image_loaders.py:143
-msgid "Image Files"
-msgstr "图片文件"
-
-#: gradia/ui/image_loaders.py:248 gradia/ui/image_loaders.py:263
-msgid "Failed to take screenshot"
-msgstr "截图失败"
-
-#: gradia/ui/image_loaders.py:278
-msgid "Screenshot cancelled"
-msgstr "截图已取消"
-
-#: gradia/ui/image_loaders.py:293 gradia/ui/image_loaders.py:316
-msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
-msgstr "来自 %Y-%m-%d %H-%M-%S 的已编辑截图"
-
-#: gradia/ui/image_loaders.py:300 gradia/ui/image_loaders.py:323
-msgid "Screenshot captured!"
-msgstr "已捕获截图！"
-
-#: gradia/ui/image_loaders.py:307
-msgid "Failed to process screenshot"
-msgstr "处理截图失败"
-
-#: gradia/ui/image_loaders.py:327
-msgid "Failed to load screenshot"
-msgstr "加载截图失败"
-
-#: gradia/ui/image_loaders.py:391
-msgid "Source snippet Generated!"
-msgstr "源码片段已生成！"
-
-#: gradia/ui/preferences/preferences_window.py:112
-msgid "Ask For Confirmation"
-msgstr "请求确认"
-
-#: gradia/ui/preferences/preferences_window.py:113
-msgid "Copy and Close "
-msgstr "复制并关闭 "
-
-#: gradia/ui/preferences/preferences_window.py:114
-msgid "Close Instantly"
-msgstr "立即关闭"
-
-#: gradia/ui/preferences/provider_selection_window.py:133
-#: gradia/ui/provider_selection_window.py:134
-msgid "Create your own custom upload command"
-msgstr "创建您的自定义上传指令"
-
-#: gradia/ui/preferences/provider_selection_window.py:301
-#: gradia/ui/provider_selection_window.py:302
-msgid "Custom"
-msgstr "自定义"
-
-#: gradia/ui/ui_parts.py:32
-msgid "Make your images ready for all"
-msgstr "让您的图片供所有人使用"
-
-#. Translators: This is a place to put your credits (formats: "Name https://example.com" or "Name <email@example.com>", no quotes) and is not meant to be translated literally.
-#: gradia/ui/ui_parts.py:45
-msgid "translator-credits"
-msgstr "G-Src <gsrc@fsfans.club>"
-
-#: gradia/ui/ui_parts.py:51
-msgid "Code and Design Borrowed from"
-msgstr "代码和设计从以下借鉴"
-
-#: gradia/ui/ui_parts.py:63
-msgid "Image Sources"
-msgstr "图片来源"
-
-#: gradia/ui/ui_parts.py:98
-msgid "File Actions"
-msgstr "文件操作"
-
-#: gradia/ui/ui_parts.py:99
-msgid "Open File"
-msgstr "打开文件"
-
-#: gradia/ui/ui_parts.py:100
-msgid "Save to File"
-msgstr "保存到文件"
-
-#: gradia/ui/ui_parts.py:101
-msgid "Copy Image to Clipboard"
-msgstr "复制图片到剪贴板"
-
-#: gradia/ui/ui_parts.py:102
-msgid "Paste From Clipboard"
-msgstr "从剪贴板粘贴"
-
-#: gradia/ui/ui_parts.py:105
-msgid "Annotations"
-msgstr "注释"
-
-#: gradia/ui/ui_parts.py:120
-msgid "Cropping"
-msgstr "裁剪"
-
-#: gradia/ui/ui_parts.py:121
-msgid "Toggle Crop Mode"
-msgstr "切换裁剪模式"
-
-#: gradia/ui/ui_parts.py:122
-msgid "Reset Crop"
-msgstr "重置裁剪"
-
-#: gradia/ui/ui_parts.py:124
-msgid "Zooming"
-msgstr "放大"
-
-#: gradia/ui/ui_parts.py:132
-msgid "Open Source Snippets"
-msgstr "打开源码片段"
-
-#: gradia/ui/widget/aspect_ratio_button.py:26
-#: gradia/ui/widget/background_aspect_ratio_selector.py:52
+#: src/aspect-ratio-button.vala:6
 msgid "Aspect Ratio"
 msgstr "宽高比"
 
-#: gradia/ui/widget/aspect_ratio_button.py:38
+#: src/aspect-ratio-button.vala:18
 msgid "Free"
 msgstr "自由"
 
-#: gradia/ui/widget/aspect_ratio_button.py:39
+#: src/aspect-ratio-button.vala:19
 msgid "Square"
 msgstr "方形"
 
-#: gradia/ui/widget/background_aspect_ratio_selector.py:113
-msgid "Custom Ratio"
-msgstr "自定义比例"
+#: src/background-aspect-ratio-selector.vala:30
+msgid "_Aspect Ratio"
+msgstr "宽高比(_A)"
 
-#: gradia/ui/widget/background_aspect_ratio_selector.py:121
+#: src/background-aspect-ratio-selector.vala:94
+msgid "Custom Resolution"
+msgstr "自定义分辨率"
+
+#: src/background-aspect-ratio-selector.vala:99
 msgid "Width"
 msgstr "宽度"
 
-#: gradia/ui/widget/background_aspect_ratio_selector.py:137
+#: src/background-aspect-ratio-selector.vala:101
 msgid "Height"
 msgstr "高度"
 
-#: gradia/ui/widget/background_aspect_ratio_selector.py:153
+#: src/background-aspect-ratio-selector.vala:104
 msgid "Set"
 msgstr "设置"
 
-#: gradia/ui/widget/quick_color_picker.py:103
-msgid "More Colors…"
-msgstr "更多颜色..."
+#: src/background_selector.blp:20
+msgid "_None"
+msgstr "无(_N)"
 
-#: gradia/ui/widget/quick_color_picker.py:108
+#: src/background_selector.blp:27
+msgid "_Solid"
+msgstr "纯色(_S)"
+
+#: src/background_selector.blp:34
+msgid "_Gradient"
+msgstr "渐变(_G)"
+
+#: src/background_selector.blp:41
+msgid "_Image"
+msgstr "图像(_I)"
+
+#: src/confirm_close_dialog.blp:5
+msgid "Close Gradia?"
+msgstr "关闭 Gradia？"
+
+#: src/confirm_close_dialog.blp:6
+msgid "Are you sure you want to exit? All unsaved changes will be lost."
+msgstr "您确定要退出吗？所有未保存更改将丢失。"
+
+#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:452
+msgid "Cancel"
+msgstr "取消"
+
+#: src/confirm_close_dialog.blp:12 src/ocr_dialog.blp:103
+msgid "Copy"
+msgstr "复制"
+
+#: src/confirm_close_dialog.blp:13
+msgid "Close"
+msgstr "关闭"
+
+#: src/confirm_close_dialog.blp:20
+msgid "Don't Ask Again"
+msgstr "不再询问"
+
+#: src/custom_provider_page.blp:6
+msgid "Custom Provider"
+msgstr "自定义提供商"
+
+#: src/custom_provider_page.blp:13
+msgid "Save"
+msgstr "保存"
+
+#: src/custom_provider_page.blp:37 src/provider_detail_page.blp:105
+msgid "Upload Command"
+msgstr "上传命令"
+
+#: src/custom_provider_page.blp:38
+msgid ""
+"Enter a custom command to upload files. Use $1 as a placeholder for the file "
+"path."
+msgstr "输入自定义命令来上传文件。使用 $1 作为文件路径的占位符。"
+
+#: src/dialogs.vala:20
+msgid "Make your images ready for all"
+msgstr "让您的图像世界共赏"
+
+#: src/dialogs.vala:30
+msgid "translator-credits"
+msgstr ""
+"G-Src <gsrc@fsfans.club>, 2025\n"
+"lumingzh <lumingzh@qq.com>, 2026"
+
+#: src/dialogs.vala:34
+msgid "Code and Design Borrowed from"
+msgstr "代码和设计借自"
+
+#: src/dialogs.vala:41
+msgid "Image Sources"
+msgstr "图像来源"
+
+#: src/dialogs.vala:51
+msgid "No screenshots to delete"
+msgstr "没有可删除的截图"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshot?"
+msgstr "将截图移至回收站？"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshots?"
+msgstr "将截图移至回收站？"
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following file?"
+msgstr "您确定要将以下文件移至回收站吗？"
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following files?"
+msgstr "您确定要将以下文件移至回收站吗？"
+
+#: src/dialogs.vala:73
+msgid "Trash"
+msgstr "删除"
+
+#: src/dialogs.vala:78
+msgid "Screenshot moved to trash"
+msgstr "截图已移至回收站"
+
+#: src/dialogs.vala:78
+msgid "Screenshots moved to trash"
+msgstr "截图已移至回收站"
+
+#: src/drawing_tools_group.blp:7
+msgid "Annotation Tools"
+msgstr "批注工具"
+
+#: src/drawing_tools_group.blp:67
+msgid "Fill"
+msgstr "填充"
+
+#: src/drawing_tools_group.blp:83
+msgid "Line"
+msgstr "线条"
+
+#: src/drawing_tools_group.blp:84 src/shortcuts-dialog.blp:73
+#: src/tool-config.vala:40
+msgid "Arrow"
+msgstr "箭头"
+
+#: src/drawing_tools_group.blp:85
+msgid "Double Arrow"
+msgstr "双箭头"
+
+#: src/drawing_tools_group.blp:114
+msgid "Fill Color Picker"
+msgstr "填充颜色拾取器"
+
+#: src/drawing_tools_group.blp:121
+msgid "Outline Color Picker"
+msgstr "轮廓颜色拾取器"
+
+#: src/gradia-daemon.c:77
+msgid "Take an Interactive Screenshot"
+msgstr "交互式截图"
+
+#: src/gradia-daemon.c:79
+msgid "Take a Full Screen Screenshot"
+msgstr "全屏截图"
+
+#: src/gradient-editor.vala:259
+#, c-format
+msgid "Color %d of %d"
+msgstr "颜色 %d 共 %d"
+
+#: src/gradient_selector.blp:6
+msgid "Gradient Background"
+msgstr "渐变背景"
+
+#: src/gradient_selector.blp:11
+msgid "Open Step Dialog"
+msgstr "打开步数对话框"
+
+#: src/gradient_selector.blp:14
+msgid "Gradient Presets"
+msgstr "渐变预设"
+
+#: src/gradient_selector.blp:34 src/gradient_selector.blp:88
+msgid "Angle"
+msgstr "角度"
+
+#: src/gradient_selector.blp:54
+msgid "Linear"
+msgstr "线性"
+
+#: src/gradient_selector.blp:60
+msgid "Radial"
+msgstr "径向"
+
+#: src/gradient_selector.blp:66
+msgid "Conic"
+msgstr "锥形"
+
+#: src/gradient_selector.blp:72
+msgid "Mesh"
+msgstr "网格"
+
+#: src/gradient_selector.blp:113
+msgid "Remove Selected Color Step"
+msgstr "移除选中色标"
+
+#: src/gradient_selector.blp:127
+msgid "Gradient Colors"
+msgstr "渐变颜色"
+
+#: src/gradient_selector.blp:139 src/selectors.vala:122
+msgid "Edit Mesh Gradient"
+msgstr "编辑网格渐变"
+
+#: src/gradient_step_dialog.blp:8
+msgid "Edit Gradient Steps"
+msgstr "编辑渐变步数"
+
+#: src/gradient_step_dialog.blp:45
+msgid "Gradient Steps"
+msgstr "渐变步数"
+
+#: src/gradient_step_dialog.blp:46
+msgid "You can add up to five steps"
+msgstr "您可添加至最多五步"
+
+#: src/gradient_step_dialog.blp:50
+msgid "Add Step"
+msgstr "添加步数"
+
+#: src/image-exporters.vala:68
+msgid "Edit"
+msgstr "编辑"
+
+#: src/image-exporters.vala:87
+msgid "Save Image As"
+msgstr "图像另存为"
+
+#: src/image-exporters.vala:109
+msgid "Image Saved"
+msgstr "图像已保存"
+
+#: src/image-exporters.vala:109
+msgid "Show in Files"
+msgstr "在文件管理器中显示"
+
+#: src/image-exporters.vala:113
+msgid "Unsupported image file extension"
+msgstr "不支持的图像文件扩展名"
+
+#: src/image-exporters.vala:115
+msgid "Export Failed"
+msgstr "导出失败"
+
+#: src/image-exporters.vala:125 src/image-exporters.vala:225
+msgid "Image Copied"
+msgstr "图像已复制"
+
+#: src/image-exporters.vala:128 src/image-exporters.vala:217
+msgid "Failed to copy image to clipboard"
+msgstr "复制图像到剪贴板失败"
+
+#: src/image-exporters.vala:171
+msgid "Uploading…"
+msgstr "正在上传…"
+
+#: src/image-exporters.vala:184
+msgid "Custom command failed: "
+msgstr "自定义命令失败："
+
+#: src/image-exporters.vala:188
+msgid "Warning: "
+msgstr "警告："
+
+#: src/image-exporters.vala:191
+msgid "No output from command"
+msgstr "命令无输出"
+
+#: src/image-exporters.vala:198
+msgid "Link generated successfully"
+msgstr "链接已成功生成"
+
+#: src/image-exporters.vala:198
+msgid "Open Link"
+msgstr "打开链接"
+
+#: src/image-exporters.vala:202
+msgid "Result copied to clipboard"
+msgstr "结果已复制到剪贴板"
+
+#: src/image-exporters.vala:205
+msgid "Failed to run custom export command"
+msgstr "运行自定义导出命令失败"
+
+#: src/image-exporters.vala:225
+msgid "You can now paste it from the clipboard."
+msgstr "您现在可以从剪贴板中粘贴了。"
+
+#: src/image-exporters.vala:255
+msgid "Close Operation Failed"
+msgstr "关闭操作失败"
+
+#: src/image-exporters.vala:255
+msgid "Failed to export image"
+msgstr "导出图像失败"
+
+#: src/image_generator_window.blp:35
+msgid "Language"
+msgstr "语言"
+
+#: src/image_generator_window.blp:50
+msgid "Style"
+msgstr "样式"
+
+#: src/image_generator_window.blp:72
+msgid "Default"
+msgstr "默认"
+
+#: src/image_generator_window.blp:93
+msgid "Window Frame"
+msgstr "窗口边框"
+
+#: src/image_generator_window.blp:99
+msgid "Add a window frame around the code"
+msgstr "在代码周围添加窗口边框"
+
+#: src/image_generator_window.blp:108
+msgid "Line Numbers"
+msgstr "行号"
+
+#: src/image_generator_window.blp:114
+msgid "Add a number before each new line of code"
+msgstr "在每行代码前添加行号"
+
+#: src/image_generator_window.blp:145
+msgid "Export"
+msgstr "导出"
+
+#: src/image-loaders.vala:30
+msgid "Screenshot captured!"
+msgstr "已捕获截图！"
+
+#: src/image-loaders.vala:32
+msgid "Source snippet Generated!"
+msgstr "源码片段已生成！"
+
+#: src/image-loaders.vala:36
+#, c-format
+msgid "Failed to load image: %s"
+msgstr "载入图像失败：%s"
+
+#: src/image-loaders.vala:49
+msgid "Image Files"
+msgstr "图像文件"
+
+#: src/image-loaders.vala:59 src/image_sidebar.blp:17
+#: src/shortcuts-dialog.blp:9
+msgid "Open Image"
+msgstr "打开图像"
+
+#: src/image-loaders.vala:68 src/image_sidebar.blp:60
+msgid "Add Image"
+msgstr "添加图像"
+
+#: src/image-loaders.vala:71
+msgid "Failed to add image"
+msgstr "添加图像失败"
+
+#: src/image-loaders.vala:94
+msgid "Dropped Image"
+msgstr "拖放的图像"
+
+#: src/image-loaders.vala:146
+msgid "Screenshot cancelled"
+msgstr "截图已取消"
+
+#: src/image_selector.blp:5
+msgid "Image Background"
+msgstr "图像背景"
+
+#: src/image_selector.blp:9
+msgid "Image Presets"
+msgstr "图像预设"
+
+#: src/image_selector.blp:13
+msgid "Select Image"
+msgstr "选择图像"
+
+#: src/image_selector.blp:42
+msgid "Select an Image"
+msgstr "选择一张图像"
+
+#: src/image_selector.blp:47
+msgid "Supported Image Formats"
+msgstr "支持的图像格式"
+
+#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
+msgid "Take a Screenshot"
+msgstr "截图"
+
+#: src/image_sidebar.blp:31 src/welcome_page.blp:34
+msgid "Main Menu"
+msgstr "主菜单"
+
+#: src/image_sidebar.blp:54
+msgid "Image Options"
+msgstr "图像选项"
+
+#: src/image_sidebar.blp:69
+msgid "_Corner Radius"
+msgstr "圆角半径(_C)"
+
+#: src/image_sidebar.blp:107
+msgid "_Shadow"
+msgstr "阴影(_S)"
+
+#: src/image_sidebar.blp:142
+msgid "_Auto Balance"
+msgstr "自动平衡(_A)"
+
+#: src/image_sidebar.blp:149
+msgid "Canvas Options"
+msgstr "画布选项"
+
+#: src/image_sidebar.blp:152
+msgid "_Padding"
+msgstr "衬垫(_P)"
+
+#: src/image_sidebar.blp:196
+msgid "Current File"
+msgstr "当前文件"
+
+#: src/image_sidebar.blp:199
+msgid "Name"
+msgstr "名称"
+
+#: src/image_sidebar.blp:200 src/image_sidebar.blp:210
+#: src/image_sidebar.blp:233
+msgid "N/A"
+msgstr "不可用"
+
+#: src/image_sidebar.blp:208
+msgid "_Location"
+msgstr "位置(_L)"
+
+#: src/image_sidebar.blp:223
+msgid "Open Folder"
+msgstr "打开文件夹"
+
+#: src/image_sidebar.blp:232
+msgid "Modified image size"
+msgstr "修改后的图像大小"
+
+#: src/image_sidebar.blp:253
+msgid "Save File"
+msgstr "保存文件"
+
+#: src/image_sidebar.blp:264
+msgid "Copy to Clipboard"
+msgstr "复制到剪贴板"
+
+#: src/image_sidebar.blp:274 src/shortcuts-dialog.blp:34
+msgid "Share Image"
+msgstr "分享图像"
+
+#: src/image_sidebar.blp:317
+msgid "_Source Snippets"
+msgstr "源码片段(_S)"
+
+#: src/image_sidebar.blp:322
+msgid "_Delete Taken Screenshot(s)"
+msgstr "删除截图(_D)"
+
+#: src/image_sidebar.blp:329 src/welcome_page.blp:115
+msgid "_Preferences"
+msgstr "首选项(_P)"
+
+#: src/image_sidebar.blp:334 src/welcome_page.blp:120
+msgid "_Keyboard Shortcuts"
+msgstr "键盘快捷键(_K)"
+
+#: src/image_sidebar.blp:339 src/welcome_page.blp:125
+msgid "D_onate to Gradia"
+msgstr "向 Gradia 捐助(_O)"
+
+#: src/image_sidebar.blp:344 src/welcome_page.blp:130
+msgid "_About Gradia"
+msgstr "关于 Gradia(_A)"
+
+#: src/image_stack.blp:24
+msgid "Back"
+msgstr "返回"
+
+#: src/image_stack.blp:92
+msgid "Open Sidebar"
+msgstr "打开侧边栏"
+
+#: src/image_stack.blp:108
+msgid "Crop Image"
+msgstr "剪裁图像"
+
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
+#: src/preferences_window.blp:132
+msgid "Text Extraction"
+msgstr "文本提取"
+
+#: src/image_stack.blp:140 src/shortcuts-dialog.blp:53
+msgid "Erase Selected"
+msgstr "擦除所选"
+
+#: src/image_stack.blp:158
+msgid "Disable Crop"
+msgstr "禁用剪裁"
+
+#: src/image_stack.blp:187
+msgid "Confirm"
+msgstr "确定"
+
+#: src/image_stack.blp:188
+msgid "Confirm Crop Selection"
+msgstr "确定剪裁选区"
+
+#: src/image_stack.blp:229 src/shortcuts-dialog.blp:136
+msgid "Reset Zoom"
+msgstr "重置缩放"
+
+#: src/image_stack.blp:253 src/shortcuts-dialog.blp:131
+msgid "Zoom Out"
+msgstr "缩小"
+
+#: src/image_stack.blp:263 src/shortcuts-dialog.blp:126
+msgid "Zoom In"
+msgstr "放大"
+
+#: src/image_stack.blp:279 src/shortcuts-dialog.blp:43
+msgid "Undo"
+msgstr "撤消"
+
+#: src/image_stack.blp:289 src/shortcuts-dialog.blp:48
+msgid "Redo"
+msgstr "重做"
+
+#: src/image_stack.blp:299
+msgid "Clear All"
+msgstr "全部清除"
+
+#: src/loaded-image.vala:229
+msgid "Clipboard Image"
+msgstr "剪贴板图像"
+
+#: src/loaded-image.vala:231 src/loaded-image.vala:245
+msgid "Screenshot"
+msgstr "截图"
+
+#: src/loaded-image.vala:233
+msgid "Generated Image"
+msgstr "生成的图像"
+
+#: src/loaded-image.vala:243
+msgid "From clipboard"
+msgstr "来自剪贴板"
+
+#: src/loaded-image.vala:247
+msgid "Source"
+msgstr "源码"
+
+#: src/mesh-gradient-dialog.vala:264
+msgid "Mesh Gradient"
+msgstr "网格渐变"
+
+#: src/mesh-gradient-dialog.vala:289
+msgid "Remove Point"
+msgstr "移除网点"
+
+#: src/mesh-gradient-dialog.vala:295
+msgid "Point Color"
+msgstr "网点颜色"
+
+#: src/mesh-gradient-dialog.vala:306
+msgid "Grain"
+msgstr "颗粒"
+
+#: src/mesh-gradient-dialog.vala:310
+msgid ""
+"Click to add a point, drag to move it and press Delete to remove it. Up to "
+"eight points."
+msgstr "点击添加网点，拖拽移动网点，按 Delete 移除网点。最多八个网点。"
+
+#: src/ocr_dialog.blp:16
+msgid "Crop image to adjust OCR area"
+msgstr "剪裁图像以调整 OCR 区域"
+
+#: src/ocr_dialog.blp:22
+msgid "Select Language"
+msgstr "选择语言"
+
+#: src/ocr_dialog.blp:57
+msgid "No Text Found"
+msgstr "未找到文本"
+
+#: src/ocr_dialog.blp:58
+msgid "Please make a new selection"
+msgstr "请创建新的选区"
+
+#: src/ocr_dialog.blp:67
+msgid "Text Extraction Failed"
+msgstr "文本提取失败"
+
+#: src/ocr-dialog.vala:63
+msgid "Delete Model"
+msgstr "删除模型"
+
+#: src/ocr-dialog.vala:63
+msgid "Download Model"
+msgstr "下载模型"
+
+#: src/ocr-dialog.vala:72
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr "“%s”已成功下载"
+
+#: src/ocr-dialog.vala:75
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr "下载“%s”失败"
+
+#: src/ocr-dialog.vala:87
+msgid "OCR Language Models"
+msgstr "OCR 语言模型"
+
+#: src/ocr-dialog.vala:171
+msgid "Copied!"
+msgstr "已复制！"
+
+#: src/ocr_model_page.blp:5
+msgid "Language Models"
+msgstr "语言模型"
+
+#: src/ocr_model_page.blp:21
+msgid "Search languages…"
+msgstr "搜索语言…"
+
+#: src/ocr_model_page.blp:50
+msgid ""
+"A Language Model is required to use the OCR feature.\n"
+"Using the correct language model improves OCR accuracy."
+msgstr ""
+"使用 OCR 功能需要语言模型。\n"
+"使用正确的语言模型可以提升 OCR 准确率。"
+
+#: src/ocr_model_page.blp:68
+msgid "No Results Found"
+msgstr "未找到结果"
+
+#: src/ocr_model_page.blp:69
+msgid "Try a different search term"
+msgstr "尝试不同的搜索关键字"
+
+#: src/preferences_window.blp:7 src/shortcuts-dialog.blp:175
+msgid "Preferences"
+msgstr "首选项"
+
+#: src/preferences_window.blp:11 src/shortcuts-dialog.blp:162
+msgid "General"
+msgstr "常规"
+
+#: src/preferences_window.blp:14
+msgid "Screenshots"
+msgstr "截图"
+
+#: src/preferences_window.blp:17
+msgid "_Global Screenshot Shortcut"
+msgstr "截图全局快捷键(_G)"
+
+#: src/preferences_window.blp:18
+msgid "Set the key combination in system settings"
+msgstr "在系统设置中设定按键组合"
+
+#: src/preferences_window.blp:23
+msgid "_Recent Directory"
+msgstr "最近目录(_R)"
+
+#: src/preferences_window.blp:25
+msgid "Used for home screen"
+msgstr "用于主页面"
+
+#: src/preferences_window.blp:48
+msgid "_Save Format"
+msgstr "保存格式(_S)"
+
+#: src/preferences_window.blp:50
+msgid "Default format for saved screenshots"
+msgstr "保存截图的默认格式"
+
+#: src/preferences_window.blp:55
+msgid "Closing"
+msgstr "关闭"
+
+#: src/preferences_window.blp:58
+msgid "_When Exiting"
+msgstr "退出时(_W)"
+
+#: src/preferences_window.blp:63
+msgid "Ask for Confirmation"
+msgstr "请求确认"
+
+#: src/preferences_window.blp:64
+msgid "Copy and Close"
+msgstr "复制并关闭"
+
+#: src/preferences_window.blp:65
+msgid "Close Instantly"
+msgstr "立即关闭"
+
+#: src/preferences_window.blp:71
+msgid "Close _After Copying"
+msgstr "复制后关闭(_A)"
+
+#: src/preferences_window.blp:73
+msgid "Close the window once the image is copied"
+msgstr "图像复制后关闭窗口"
+
+#: src/preferences_window.blp:77
+msgid "_Overwrite Last Screenshot on Close"
+msgstr "关闭时覆盖最后的截图(_O)"
+
+#: src/preferences_window.blp:79
+msgid "Replace it with the annotated version"
+msgstr "用已批注版本替换"
+
+#: src/preferences_window.blp:80
+msgid "Replace last screenshot file with annotated version on close"
+msgstr "关闭时用已批注版本替换最后的截图文件"
+
+#: src/preferences_window.blp:85
+msgid "_Trash Screenshots on Close"
+msgstr "关闭时将截图移至回收站(_T)"
+
+#: src/preferences_window.blp:87
+msgid "Automatically move screenshots taken from within the app to trash"
+msgstr "自动将应用内捕获的截图移至回收站"
+
+#: src/preferences_window.blp:88
+msgid "Trash screenshots on app close"
+msgstr "应用关闭时将截图移至回收站"
+
+#: src/preferences_window.blp:94
+msgid "Image Upload Providers"
+msgstr "图像上传提供商"
+
+#: src/preferences_window.blp:95
+msgid "Connect to your favorite upload providers, or create a link yourself"
+msgstr "连接到您最爱的上传提供商，或自行创建链接"
+
+#: src/preferences_window.blp:98
+msgid "_Provider"
+msgstr "提供商(_P)"
+
+#: src/preferences_window.blp:109 src/preferences-window.vala:59
+msgid "None Selected"
+msgstr "未选择"
+
+#: src/preferences_window.blp:123
+msgid "_Confirm on Upload"
+msgstr "上传时确认(_C)"
+
+#: src/preferences_window.blp:125 src/preferences_window.blp:126
+msgid "Ask for confirmation before running the upload command"
+msgstr "运行上传命令前请求确认"
+
+#: src/preferences_window.blp:136
+msgid "_Language Models"
+msgstr "语言模型(_L)"
+
+#: src/preferences_window.blp:138
+msgid "Download Models to improve per-language accuracy"
+msgstr "下载模型来提高各语言的准确性"
+
+#: src/preferences-window.vala:98
+msgid "Take screenshots with a keyboard shortcut"
+msgstr "用键盘快捷键截图"
+
+#: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
+#: src/tool-config.vala:44
+msgid "Select"
+msgstr "选择"
+
+#: src/provider_detail_page.blp:63
+msgid "About"
+msgstr "关于"
+
+#: src/provider_detail_page.blp:66
+msgid "Homepage"
+msgstr "主页"
+
+#: src/provider_detail_page.blp:83
+msgid "Terms of Service"
+msgstr "服务条款"
+
+#: src/provider_detail_page.blp:101
+msgid "Features"
+msgstr "特性"
+
+#: src/provider_list_page.blp:5
+msgid "Choose a Provider"
+msgstr "选择提供商"
+
+#: src/provider_list_page.blp:12
+msgid "Loading"
+msgstr "正在加载"
+
+#: src/provider_list_page.blp:26
+msgid "Providers"
+msgstr "提供商"
+
+#: src/provider_list_page.blp:38
+msgid "Failed to Load Providers"
+msgstr "加载提供商失败"
+
+#: src/provider_list_page.blp:46
+msgid ""
+"Select a third party image upload provider. These have their own terms and "
+"conditions."
+msgstr "选择第三方图像上传提供商。它们有各自不同的条款。"
+
+#: src/provider-pages.vala:89
+msgid "_Custom Provider"
+msgstr "自定义提供商(_C)"
+
+#: src/provider-pages.vala:90
+msgid "Create your own custom upload command"
+msgstr "创建您的自定义上传命令"
+
+#: src/provider-pages.vala:197
+msgid "Custom"
+msgstr "自定义"
+
+#: src/quick-color-picker.vala:9 src/selectors.vala:19 src/tool-layout.vala:17
+#: src/tool-layout.vala:28 src/tool-layout.vala:77
+msgid "Red"
+msgstr "红色"
+
+#: src/quick-color-picker.vala:10 src/selectors.vala:22 src/tool-layout.vala:18
+#: src/tool-layout.vala:29 src/tool-layout.vala:78
+msgid "Green"
+msgstr "绿色"
+
+#: src/quick-color-picker.vala:11 src/selectors.vala:23 src/tool-layout.vala:19
+#: src/tool-layout.vala:30 src/tool-layout.vala:79
+msgid "Blue"
+msgstr "蓝色"
+
+#: src/quick-color-picker.vala:12 src/selectors.vala:21 src/tool-layout.vala:20
+#: src/tool-layout.vala:31 src/tool-layout.vala:80
+msgid "Yellow"
+msgstr "黄色"
+
+#: src/quick-color-picker.vala:13 src/selectors.vala:30 src/tool-layout.vala:21
+#: src/tool-layout.vala:33
+msgid "Black"
+msgstr "黑色"
+
+#: src/quick-color-picker.vala:14 src/selectors.vala:29 src/tool-layout.vala:22
+#: src/tool-layout.vala:32 src/tool-layout.vala:82
+msgid "White"
+msgstr "白色"
+
+#: src/quick-color-picker.vala:17 src/selectors.vala:32 src/tool-layout.vala:34
+msgid "Transparent"
+msgstr "透明"
+
+#: src/quick-color-picker.vala:22
 msgid "Choose Color"
 msgstr "选择颜色"
 
-#: gradia/ui/window.py:476
+#: src/quick-color-picker.vala:142 src/selectors.vala:44
+msgid "More Colors…"
+msgstr "更多颜色…"
+
+#: src/recent_picker.blp:27
+msgid "Screenshot Folder Not Found"
+msgstr "未找到截图文件夹"
+
+#: src/recent_picker.blp:35
+msgid "Please set it in the Preferences menu"
+msgstr "请在首选项菜单中设置"
+
+#: src/recent_picker.blp:40
+msgid "Open Preferences"
+msgstr "打开首选项"
+
+#: src/selectors.vala:20
+msgid "Orange"
+msgstr "橙色"
+
+#: src/selectors.vala:24 src/tool-layout.vala:81
+msgid "Purple"
+msgstr "紫色"
+
+#: src/selectors.vala:25
+msgid "Pastel Pink"
+msgstr "粉色蜡笔"
+
+#: src/selectors.vala:26
+msgid "Pastel Yellow"
+msgstr "黄色蜡笔"
+
+#: src/selectors.vala:27
+msgid "Pastel Green"
+msgstr "绿色蜡笔"
+
+#: src/selectors.vala:28
+msgid "Pastel Cyan"
+msgstr "青色蜡笔"
+
+#: src/selectors.vala:31
+msgid "Gray"
+msgstr "灰色"
+
+#: src/shortcuts-dialog.blp:6
+msgid "File Actions"
+msgstr "文件操作"
+
+#: src/shortcuts-dialog.blp:19
+msgid "Save to File"
+msgstr "保存到文件"
+
+#: src/shortcuts-dialog.blp:24
+msgid "Copy Image to Clipboard"
+msgstr "复制图像到剪贴板"
+
+#: src/shortcuts-dialog.blp:29
+msgid "Paste From Clipboard"
+msgstr "从剪贴板粘贴"
+
+#: src/shortcuts-dialog.blp:40
+msgid "Annotations"
+msgstr "批注"
+
+#: src/shortcuts-dialog.blp:63 src/tool-config.vala:39
+msgid "Pen"
+msgstr "钢笔"
+
+#: src/shortcuts-dialog.blp:68 src/tool-config.vala:43
+msgid "Text"
+msgstr "文本"
+
+#: src/shortcuts-dialog.blp:78 src/tool-config.vala:41
+msgid "Rectangle"
+msgstr "矩形"
+
+#: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
+msgid "Oval"
+msgstr "椭圆"
+
+#: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
+msgid "Smart Highlighter"
+msgstr "智能荧光笔"
+
+#: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
+msgid "Censor"
+msgstr "打码"
+
+#: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
+msgid "Number"
+msgstr "数字"
+
+#: src/shortcuts-dialog.blp:103 src/tool-config.vala:47
+msgid "Spotlight"
+msgstr "聚光灯"
+
+#: src/shortcuts-dialog.blp:109
+msgid "Cropping"
+msgstr "剪裁"
+
+#: src/shortcuts-dialog.blp:112
+msgid "Toggle Crop Mode"
+msgstr "切换剪裁模式"
+
+#: src/shortcuts-dialog.blp:117
+msgid "Reset Crop"
+msgstr "重置剪裁"
+
+#: src/shortcuts-dialog.blp:123
+msgid "Zooming"
+msgstr "缩放"
+
+#: src/shortcuts-dialog.blp:141
+msgid "Pan Left"
+msgstr "向左平移"
+
+#: src/shortcuts-dialog.blp:146
+msgid "Pan Right"
+msgstr "向右平移"
+
+#: src/shortcuts-dialog.blp:151
+msgid "Pan Up"
+msgstr "向上平移"
+
+#: src/shortcuts-dialog.blp:156
+msgid "Pan Down"
+msgstr "向下平移"
+
+#: src/shortcuts-dialog.blp:165
+msgid "Toggle Sidebar"
+msgstr "切换侧边栏"
+
+#: src/shortcuts-dialog.blp:170
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+#: src/shortcuts-dialog.blp:180
+msgid "Open Source Snippets"
+msgstr "打开源码片段"
+
+#: src/shortcuts-dialog.blp:185
+msgid "Delete Taken Screenshots"
+msgstr "删除截图"
+
+#: src/solid_selector.blp:5
+msgid "Solid Color Background"
+msgstr "纯色背景"
+
+#: src/tool-config.vala:85
+msgid "Rainbow pen"
+msgstr "彩虹笔"
+
+#: src/tool-config.vala:86
+msgid "Neon pen"
+msgstr "霓虹笔"
+
+#: src/tool-config.vala:87
+msgid "Pepper pen"
+msgstr "胡椒笔"
+
+#: src/tool-config.vala:88
+msgid "Heart pen"
+msgstr "心形笔"
+
+#: src/tool-config.vala:89
+msgid "Sparkle pen"
+msgstr "闪光笔"
+
+#: src/tool-config.vala:90
+msgid "Party pen"
+msgstr "聚会笔"
+
+#: src/tool-config.vala:91
+msgid "Normal pen"
+msgstr "正常笔"
+
+#: src/welcome_page.blp:48
+msgid "Enhance an Image"
+msgstr "增强图像"
+
+#: src/welcome_page.blp:49
+msgid "Drag and drop one here"
+msgstr "拖放图像到这里"
+
+#: src/welcome_page.blp:67
+msgid "Take a Screenshot…"
+msgstr "截图…"
+
+#: src/welcome_page.blp:80
+msgid "Open Image…"
+msgstr "打开图像…"
+
+#: src/welcome_page.blp:102
+msgid "Drop Image Here"
+msgstr "拖放图像到这里"
+
+#: src/window.vala:435
+msgid "Select Provider"
+msgstr "选择提供商"
+
+#: src/window.vala:450
 msgid "Confirm Upload"
 msgstr "确认上传"
 
-#: gradia/ui/window.py:480
+#: src/window.vala:451
+#, c-format
+msgid "Are you sure you want to upload this image to %s?"
+msgstr "您确定要将此图像上传至 %s 吗？"
+
+#: src/window.vala:453
 msgid "Upload"
 msgstr "上传"
+
+#~ msgid "Border"
+#~ msgstr "边框"
+
+#~ msgid "Rotation"
+#~ msgstr "旋转"
+
+#~ msgid "Rotate Anticlockwise"
+#~ msgstr "逆时针旋转"
+
+#~ msgid "Rotate Clockwise"
+#~ msgstr "顺时针旋转"
+
+#~ msgid "Save As…"
+#~ msgstr "另存为"
+
+#~ msgid "Crop…"
+#~ msgstr "裁剪..."
+
+#~ msgid "Reset Crop Selection"
+#~ msgstr "重置裁剪选择"
+
+#~ msgid "Error"
+#~ msgstr "错误"
+
+#~ msgid "An error occurred"
+#~ msgstr "发生错误"
+
+#~ msgid "Please try again later"
+#~ msgstr "请稍后再试"
+
+#~ msgid "Screenshot Shortcut Guide"
+#~ msgstr "截图快捷键指南"
+
+#~ msgid "Shortcut Setup Instructions"
+#~ msgstr "截图设置指南"
+
+#~ msgid ""
+#~ "If you'd like the app to <b>open automatically</b> after taking a "
+#~ "screenshot, you can set up a custom keyboard shortcut:\n"
+#~ "\n"
+#~ "<b>Steps:</b>\n"
+#~ "1. Go to <b>Settings</b> → <b>Keyboard</b> → <b>View and Customize "
+#~ "Shortcuts</b> → <b>Custom Shortcuts</b>.\n"
+#~ "2. Click the <b>+</b> button to create a new shortcut.\n"
+#~ "3. Set the <b>Name</b> to something like <i>Open Gradia with Screenshot</"
+#~ "i>.\n"
+#~ "4. For the <b>Command</b>, copy one of the commands below:"
+#~ msgstr ""
+#~ "如果您希望应用在截图后<b>自动打开</b>，你可以设置一个自定义键盘快捷键，步"
+#~ "骤如下：\n"
+#~ "\n"
+#~ "1. 去<b>设置</b> → <b>键盘</b> → <b>查看及自定义快捷键</b> → <b>自定义快捷"
+#~ "键</b>。\n"
+#~ "2. 按下<b>加号</b>按钮来创建新的快捷键。\n"
+#~ "3. 把<b>”名字“</b>一项设定为<i>用截图打开Gradia</i>或类似。\n"
+#~ "4. 在<b>”命令“</b>一栏，复制下面其中一个命令："
+
+#~ msgid "Allows you to select an area to screenshot"
+#~ msgstr "允许您选择一个区域来截图"
+
+#~ msgid "Copy to clipboard"
+#~ msgstr "复制到剪贴板"
+
+#~ msgid "Full Screen Screenshot"
+#~ msgstr "全屏截图"
+
+#~ msgid "Takes a screenshot of all screens instantly"
+#~ msgstr "立刻截图所有屏幕"
+
+#~ msgid ""
+#~ "5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> "
+#~ "should be free by default)."
+#~ msgstr "5. 指定一个键盘组合键 （<tt>Ctrl + Print</tt> 快捷键默认应可用）。"
+
+#~ msgid "Delayed Screenshot"
+#~ msgstr "延迟截图"
+
+#~ msgid "Delay the capture by a given duration (in milliseconds)."
+#~ msgstr "以此时间延迟捕捉（格式为毫秒）。"
+
+#~ msgid "English"
+#~ msgstr "英语"
+
+#~ msgid "Chinese Simplified"
+#~ msgstr "简体中文"
+
+#~ msgid "Chinese Traditional"
+#~ msgstr "繁体中文"
+
+#~ msgid "Spanish"
+#~ msgstr "西班牙语"
+
+#~ msgid "French"
+#~ msgstr "法语"
+
+#~ msgid "German"
+#~ msgstr "德语"
+
+#~ msgid "Japanese"
+#~ msgstr "日语"
+
+#~ msgid "Arabic"
+#~ msgstr "阿拉伯语"
+
+#~ msgid "Russian"
+#~ msgstr "俄语"
+
+#~ msgid "Portuguese"
+#~ msgstr "葡萄牙语"
+
+#~ msgid "Italian"
+#~ msgstr "意大利语"
+
+#~ msgid "Korean"
+#~ msgstr "韩语"
+
+#~ msgid "Hindi"
+#~ msgstr "印地语"
+
+#~ msgid "Dutch"
+#~ msgstr "荷兰语"
+
+#~ msgid "Turkish"
+#~ msgstr "土耳其语"
+
+#~ msgid "Kazakh"
+#~ msgstr "哈萨克语"
+
+#~ msgid "Occitan"
+#~ msgstr "奥克西坦语"
+
+#~ msgid "Polish"
+#~ msgstr "波兰语"
+
+#~ msgid "Ukrainian"
+#~ msgstr "乌克兰语"
+
+#~ msgid "More Colors..."
+#~ msgstr "更多颜色..."
+
+#~ msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
+#~ msgstr "来自 %Y-%m-%d %H-%M-%S 的源码片段"
+
+#~ msgid "Enhanced Screenshot"
+#~ msgstr "增强后的截图"
+
+#~ msgid "No processed image available"
+#~ msgstr "没有可用的经处理图片"
+
+#~ msgid "Not a supported image format"
+#~ msgstr "不是受支持的图片格式"
+
+#~ msgid "URL is not a supported image format"
+#~ msgstr "网址的图片格式不受支持。"
+
+#~ msgid "Failed to take screenshot"
+#~ msgstr "截图失败"
+
+#~ msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
+#~ msgstr "来自 %Y-%m-%d %H-%M-%S 的已编辑截图"
+
+#~ msgid "Failed to process screenshot"
+#~ msgstr "处理截图失败"
+
+#~ msgid "Open File"
+#~ msgstr "打开文件"
 
 #~ msgid "Edited picture"
 #~ msgstr "编辑后的图片"
@@ -1212,20 +1457,8 @@ msgstr "上传"
 #~ msgid "No image found in clipboard"
 #~ msgstr "剪贴板中未发现图片"
 
-#~ msgid "Clipboard Image"
-#~ msgstr "剪贴板图片"
-
-#~ msgid "From clipboard"
-#~ msgstr "来自剪贴板"
-
 #~ msgid "Clipboard does not contain an image."
 #~ msgstr "剪贴板不包含图片。"
-
-#~ msgid "Generated Image"
-#~ msgstr "生成的图片"
-
-#~ msgid "Source"
-#~ msgstr "源码"
 
 #~ msgid "Choose Provider"
 #~ msgstr "选择提供商"
@@ -1241,9 +1474,6 @@ msgstr "上传"
 
 #~ msgid "Root"
 #~ msgstr "根目录"
-
-#~ msgid "Edited Image From %Y-%m-%d %H-%M-%S"
-#~ msgstr "来自 %Y-%m-%d %H-%M-%S 的已编辑图片"
 
 #~ msgid "Color"
 #~ msgstr "颜色"
@@ -1269,12 +1499,6 @@ msgstr "上传"
 #~ msgid "Pressure"
 #~ msgstr "压感"
 
-#~ msgid "Take a Screenshot"
-#~ msgstr "截图"
-
-#~ msgid "Disable all options"
-#~ msgstr "禁用所有选项"
-
 #~ msgid "No file loaded"
 #~ msgstr "未加载文件"
 
@@ -1286,9 +1510,6 @@ msgstr "上传"
 
 #~ msgid "Screenshots Folder"
 #~ msgstr "截图文件夹"
-
-#~ msgid "Select Folder"
-#~ msgstr "选择图片"
 
 #~ msgid "What folder to use for the home page"
 #~ msgstr "使用哪个文件夹作为主页展示"
@@ -1340,21 +1561,11 @@ msgstr "上传"
 #~ msgid "Unknown"
 #~ msgstr "未知"
 
-#, python-brace-format
-#~ msgid "Are you sure you want to upload this image to {provider_name}?"
-#~ msgstr "您确定要将这张图片上传至 {provider_name} 吗？"
-
 #~ msgid "None selected"
 #~ msgstr "未选择"
 
-#~ msgid "Angle"
-#~ msgstr "角度"
-
 #~ msgid "Start Color"
 #~ msgstr "起始颜色"
-
-#~ msgid "End Color"
-#~ msgstr "结束颜色"
 
 #~ msgid "Pick the Highlighter Color"
 #~ msgstr "选择荧光笔颜色"
@@ -1457,6 +1668,3 @@ msgstr "上传"
 
 #~ msgid "Number radius size"
 #~ msgstr "数字半径大小"
-
-#~ msgid "Delete"
-#~ msgstr "删除"
