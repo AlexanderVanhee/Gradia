@@ -2,7 +2,6 @@ public abstract class Gd.CapturePopoverButton : Gtk.Button {
     protected Gtk.Popover popover = new Gtk.Popover () { has_arrow = false, css_classes = { "capture-popover" } };
 
     construct {
-        focusable = false;
         has_frame = false;
         valign = Gtk.Align.CENTER;
         add_css_class ("capture-control");
@@ -31,7 +30,7 @@ public class Gd.CaptureColorButton : CapturePopoverButton {
         icon.icon_name = icon_name;
         child = icon;
 
-        var swatches = new QuickColorPicker () { can_focus = false };
+        var swatches = new QuickColorPicker ();
         swatches.set_color_list (colors ?? ColorPicker.base_colors (true));
         bind_property ("color", swatches, "color", BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
         swatches.color_changed.connect (() => popover.popdown ());
@@ -151,7 +150,7 @@ public class Gd.CaptureLineStyle : Gtk.Box {
         Gtk.ToggleButton? first = null;
         foreach (var value in new LineStyle[] { LINE, ARROW, DOUBLE_ARROW }) {
             var button = new Gtk.ToggleButton () {
-                icon_name = value.icon_name (), tooltip_text = tooltips[value], focusable = false, group = first,
+                icon_name = value.icon_name (), tooltip_text = tooltips[value], group = first,
                 css_classes = { "capture-control", "flat", "circular" }
             };
             first = first ?? button;

@@ -63,6 +63,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
 
         public void add_page (Gtk.Widget page) {
             page.set_parent (this);
+            keep_focus_on_click (page);
             page.set_child_visible (false);
         }
 
@@ -73,14 +74,21 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             previous = page;
             page = next;
             if (previous != null)
-                previous.can_target = false;
+                previous.can_target = previous.can_focus = false;
             if (page != null) {
-                page.can_target = true;
+                page.can_target = page.can_focus = true;
                 page.set_child_visible (true);
             }
             queue_resize ();
             progress = 0;
             fade.play ();
+        }
+
+        public static void keep_focus_on_click (Gtk.Widget widget) {
+            widget.focus_on_click = false;
+            for (var child = widget.get_first_child (); child != null; child = child.get_next_sibling ())
+                if (!(child is Gtk.Popover))
+                    keep_focus_on_click (child);
         }
 
         private void drop_previous () {
@@ -140,13 +148,13 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         public ToolLayout layout { get; construct; }
 
         public ToolButton (ToolLayout layout) {
-            Object (layout: layout, icon_name: layout.icon, tooltip_text: layout.mode.label (), focusable: false);
+            Object (layout: layout, icon_name: layout.icon, tooltip_text: layout.mode.label ());
         }
     }
 
     private class StylePage : Gtk.Box {
-        private QuickColorPicker colors = new QuickColorPicker () { can_focus = false };
-        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, MIN_SIZE, MAX_SIZE, 1) { width_request = SCALE_WIDTH, focusable = false };
+        private QuickColorPicker colors = new QuickColorPicker ();
+        private Gtk.Scale scale = new Gtk.Scale.with_range (Gtk.Orientation.HORIZONTAL, MIN_SIZE, MAX_SIZE, 1) { width_request = SCALE_WIDTH };
         private CaptureFontButton? font;
         private Gtk.Widget[] controls = {};
         private string[] properties = {};
@@ -158,7 +166,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         public signal void changed ();
 
         public StylePage (ToolLayout layout) {
-            Object (spacing: 6, css_classes: new string[] { "toolbar", "osd", "capture-style" });
+            Object (spacing: 6, css_classes: new string[] { "toolbar", "capture-bar", "capture-style" });
             colors.set_color_list (layout.primary_color_list);
             colors.visible = layout.has_primary_color;
             scale.visible = layout.has_scale;
@@ -218,7 +226,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     private Gdk.Rectangle bars_position = {};
     private Gtk.Box row = new BarBox () { spacing = GAP };
     private Gtk.Box main_row = new BarBox () { spacing = GAP };
-    private Gtk.Box toolbar = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) { css_classes = { "toolbar", "osd" } };
+    private Gtk.Box toolbar = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) { css_classes = { "toolbar", "capture-bar" } };
     private HashTable<ToolLayout, StylePage> style_pages = new HashTable<ToolLayout, StylePage> (null, null);
     private Gtk.Label size_label = new Gtk.Label (null) { css_classes = { "numeric", "capture-label" } };
     private Gtk.Revealer hint_revealer = new Gtk.Revealer () {
@@ -229,9 +237,9 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         transition_type = Gtk.RevealerTransitionType.CROSSFADE, transition_duration = 200, can_target = false
     };
     private Gtk.Box tools = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 2) { sensitive = false };
-    private Gtk.Box history = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 2) { css_classes = { "toolbar", "osd" } };
+    private Gtk.Box history = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 2) { css_classes = { "toolbar", "capture-bar" } };
     private Gtk.Button clear = new Gtk.Button.from_icon_name ("user-trash-symbolic") {
-        tooltip_text = _("Clear All"), focusable = false, sensitive = false
+        tooltip_text = _("Clear All"), sensitive = false
     };
     private ToolButton[] tool_buttons = {};
     private ToolOption? option;
@@ -283,17 +291,19 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         toolbar.append (tools);
         main_row.append (history);
         var copy_button = new Gtk.Button.from_icon_name ("edit-copy-symbolic") {
-            tooltip_text = _("Copy"), focusable = false, width_request = COPY_SIZE, height_request = COPY_SIZE,
+            tooltip_text = _("Copy"), width_request = COPY_SIZE, height_request = COPY_SIZE,
             css_classes = { "suggested-action", "circular" }
         };
         copy_button.clicked.connect (() => finish.begin (false));
         main_row.append (copy_button);
         var close_button = new Gtk.Button.from_icon_name ("window-close-symbolic") {
-            tooltip_text = _("Close"), focusable = false, valign = Gtk.Align.CENTER, css_classes = { "osd", "circular", "capture-close" }
+            focusable = false, valign = Gtk.Align.CENTER, css_classes = { "capture-bar", "circular", "capture-close" }
         };
+        close_button.update_property (Gtk.AccessibleProperty.LABEL, _("Close"), -1);
         close_button.clicked.connect (() => session.cancel ());
         row.append (main_row);
         row.append (close_button);
+        BarStack.keep_focus_on_click (row);
     }
 
     private void build_tools () {
@@ -305,7 +315,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
         }
         update_arrow_icon ();
 
-        var undo = new Gtk.Button.from_icon_name ("edit-undo-symbolic") { tooltip_text = _("Undo"), focusable = false };
+        var undo = new Gtk.Button.from_icon_name ("edit-undo-symbolic") { tooltip_text = _("Undo") };
         undo.clicked.connect (() => drawing.undo ());
         drawing.history.bind_property ("can-undo", undo, "sensitive", BindingFlags.SYNC_CREATE);
         history.append (undo);
@@ -333,7 +343,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
     }
 
     private void show_bars (bool shown) {
-        bars.can_target = shown;
+        bars.can_target = bars.can_focus = shown;
         if (shown)
             bars.remove_css_class ("hidden");
         else
@@ -572,6 +582,8 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return true;
         }
         if (drawing.text_editing)
+            return key == Gdk.Key.Tab || key == Gdk.Key.ISO_Left_Tab;
+        if ((key == Gdk.Key.Return || key == Gdk.Key.KP_Enter) && focus_widget?.is_ancestor (bars) == true)
             return false;
         if (key == Gdk.Key.Escape && option != null)
             select_tool (null);

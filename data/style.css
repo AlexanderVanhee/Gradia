@@ -353,7 +353,14 @@ window.capture {
     background: rgba(0, 0, 0, 0.004);
 }
 
-window.capture .osd {
+window.capture button:focus:focus-visible,
+window.capture entry:focus-within,
+window.capture row:focus:focus-visible,
+window.capture scale:focus:focus-visible > trough > slider {
+    outline-color: color-mix(in srgb, oklab(from var(--accent-bg-color) max(l, 0.85) a b) 50%, transparent);
+}
+
+window.capture .capture-bar {
     color: #ffffff;
     background-color: #2e2e33;
     background-clip: border-box;
@@ -370,12 +377,12 @@ window.capture .osd {
     font-weight: 600;
 }
 
-window.capture .toolbar.osd,
-window.capture .toolbar.osd button {
+window.capture .toolbar,
+window.capture .toolbar button {
     border-radius: 999px;
 }
 
-window.capture .toolbar.osd {
+window.capture .toolbar {
     padding: 6px;
 }
 
@@ -454,6 +461,7 @@ window.capture popover.capture-popover > contents {
     color: #ffffff;
     background-color: #2e2e33;
     border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: none;
     border-radius: 18px;
 }
 
@@ -468,6 +476,7 @@ window.capture popover.capture-popover entry {
 }
 
 window.capture .capture-font-list {
+    color: inherit;
     background: none;
 }
 
