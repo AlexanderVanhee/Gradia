@@ -68,5 +68,12 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/engineering-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/scanner-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/code-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/document-send-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/edit-redo-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/edit-undo-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folder-open-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/object-rotate-right-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-desktop-locale-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/sidebar-show-symbolic.svg</file>
   </gresource>
 </gresources>
