@@ -1,0 +1,1305 @@
+# Basque translation for Gradia.
+# Copyright (C) 2026 Gradia's COPYRIGHT HOLDER
+# This file is distributed under the same license as the Gradia package.
+# Asier Saratsua Garmendia <asiersarasua@ni.eus>, 2026.
+#
+msgid ""
+msgstr "Project-Id-Version: Gradia main\n"
+"Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
+"POT-Creation-Date: 2026-12-29 14:37+0000\n"
+"PO-Revision-Date: 2026-12-29 14:37+0000\n"
+"Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
+"Language-Team: Basque <eu@li.org>\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:2
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:11
+msgid "Gradia"
+msgstr "Gradia"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:3
+msgid "Make your images ready for the world"
+msgstr "Prestatu zure irudiak munduak ikus ditzan"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:11
+msgid "Image;Gradient;Background;Screenshot;Edit;"
+msgstr "Irudia;Gradientea;Atzeko planoa;Pantaila-argazkia;Editatu;"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:17
+msgid "New Window"
+msgstr "Leiho berria"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:22
+msgid "Take Screenshot"
+msgstr "Egin pantaila-argazkia"
+
+#: data/be.alexandervanhee.gradia.desktop.in.in:27
+msgid "Take Fullscreen Screenshot"
+msgstr "Egin pantaila osoaren argazkia"
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:12
+msgid "Annotate your screenshots"
+msgstr "Gehitu oharrak pantaila-argazkiei"
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:15
+msgid ""
+"Gradia helps you get your screenshots ready for sharing, whether quickly "
+"with friends or colleagues, or professionally with the entire world."
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:16
+msgid "Key features:"
+msgstr "Eginbide nagusiak:"
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:18
+msgid "Ten annotation modes, including text, arrow, and censor"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:19
+msgid "Optional image and gradient backgrounds"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:20
+msgid "Image settings like shadow, padding, and auto-balance"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:21
+msgid "Quick upload flow to easily share images via services like Imgur"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:22
+msgid "Convert code snippets into clean high-resolution images"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:26
+msgid "Alexander Vanhee"
+msgstr "Alexander Vanhee"
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
+msgid "Edited screenshot"
+msgstr "Editatutako pantaila-argazkia"
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
+msgid "Startup view"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
+msgid "UI element showcase"
+msgstr ""
+
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
+#: src/image_generator_window.blp:5 src/source-image-generator.vala:113
+#: src/welcome_page.blp:42
+msgid "Source Snippets"
+msgstr ""
+
+#: src/app-constants.vala:26
+msgid "Red Flame"
+msgstr "Gar gorria"
+
+#: src/app-constants.vala:27
+msgid "Sunset Orange"
+msgstr "Ilunabarraren laranja"
+
+#: src/app-constants.vala:28
+msgid "Golden Hour"
+msgstr "Urrezko ordua"
+
+#: src/app-constants.vala:29
+msgid "Mint Fresh"
+msgstr "Mendafina"
+
+#: src/app-constants.vala:30
+msgid "Ocean Breeze"
+msgstr "Ozeanoko airea"
+
+#: src/app-constants.vala:31
+msgid "Purple Dream"
+msgstr "Amets purpura"
+
+#: src/app-constants.vala:32
+msgid "Meadow"
+msgstr "Larre berdea"
+
+#: src/app-constants.vala:33
+msgid "Peach Sorbet"
+msgstr ""
+
+#: src/app-constants.vala:34
+msgid "Lagoon"
+msgstr "Urmaela"
+
+#: src/app-constants.vala:35
+msgid "Berry"
+msgstr ""
+
+#: src/app-constants.vala:36
+msgid "Candy"
+msgstr "Gozokia"
+
+#: src/app-constants.vala:37
+msgid "Ember"
+msgstr "Anbarra"
+
+#: src/app-constants.vala:43
+msgid "PNG Image (*.png)"
+msgstr "PNG irudia (*.png)"
+
+#: src/app-constants.vala:44
+msgid "JPEG Image (*.jpg)"
+msgstr "JPEG irudia (*.jpg)"
+
+#: src/app-constants.vala:45
+msgid "WebP Image (*.webp)"
+msgstr "WebP irudia (*.webp)"
+
+#: src/application.vala:16
+msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgstr ""
+
+#: src/aspect-ratio-button.vala:6
+msgid "Aspect Ratio"
+msgstr "Aspektu-erlazioa"
+
+#: src/aspect-ratio-button.vala:18
+msgid "Free"
+msgstr "Librea"
+
+#: src/aspect-ratio-button.vala:19
+msgid "Square"
+msgstr "Karratua"
+
+#: src/background-aspect-ratio-selector.vala:30
+msgid "_Aspect Ratio"
+msgstr "Aspektu-e_rlazioa"
+
+#: src/background-aspect-ratio-selector.vala:94
+msgid "Custom Resolution"
+msgstr "Bereizmen pertsonalizatua"
+
+#: src/background-aspect-ratio-selector.vala:99
+msgid "Width"
+msgstr "Zabalera"
+
+#: src/background-aspect-ratio-selector.vala:101
+msgid "Height"
+msgstr "Altuera"
+
+#: src/background-aspect-ratio-selector.vala:104
+msgid "Set"
+msgstr "Ezarri"
+
+#: src/background_selector.blp:20
+msgid "_None"
+msgstr "_Bat ere ez"
+
+#: src/background_selector.blp:27
+msgid "_Solid"
+msgstr "_Solidoa"
+
+#: src/background_selector.blp:34
+msgid "_Gradient"
+msgstr "_Gradientea"
+
+#: src/background_selector.blp:41
+msgid "_Image"
+msgstr "_Irudia"
+
+#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
+msgid "Take a Screenshot"
+msgstr "Egin pantaila-argazkia"
+
+#: src/capture-style-controls.vala:71
+msgid "Font"
+msgstr "Letra-tipoa"
+
+#: src/capture-style-controls.vala:86
+msgid "Search Fonts"
+msgstr "Bilatu letra-tipoak"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:83
+msgid "Line"
+msgstr "Marra"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:84
+#: src/shortcuts-dialog.blp:73 src/tool-config.vala:40
+msgid "Arrow"
+msgstr "Gezia"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:85
+msgid "Double Arrow"
+msgstr "Gezi bikoitza"
+
+#: src/capture-window.vala:179
+msgid "Fill Color"
+msgstr "Kolore betegarria"
+
+#: src/capture-window.vala:182
+msgid "Background Color"
+msgstr "Atzeko planoaren kolorea"
+
+#: src/capture-window.vala:183
+msgid "Outline Color"
+msgstr "Ingeradaren kolorea"
+
+#: src/capture-window.vala:242 src/image_stack.blp:299
+msgid "Clear All"
+msgstr "Garbitu dena"
+
+#: src/capture-window.vala:294
+msgid "Drag to select an area"
+msgstr "Arrastatu area bat hautatzeko"
+
+#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
+#: src/ocr_dialog.blp:103
+msgid "Copy"
+msgstr "Kopiatu"
+
+#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+msgid "Close"
+msgstr "Itxi"
+
+#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/shortcuts-dialog.blp:43
+msgid "Undo"
+msgstr "Desegin"
+
+#: src/confirm_close_dialog.blp:5
+msgid "Close Gradia?"
+msgstr "Itxi Gradia?"
+
+#: src/confirm_close_dialog.blp:6
+msgid "Are you sure you want to exit? All unsaved changes will be lost."
+msgstr "Ziur zaude irten nahi duzula? Gorde gabeko aldaketa guztiak galduko dira."
+
+#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:452
+msgid "Cancel"
+msgstr "Utzi"
+
+#: src/confirm_close_dialog.blp:20
+msgid "Don't Ask Again"
+msgstr "Ez galdetu berriro"
+
+#: src/custom_provider_page.blp:6
+msgid "Custom Provider"
+msgstr "Hornitzaile pertsonalizatua"
+
+#: src/custom_provider_page.blp:13
+msgid "Save"
+msgstr "Gorde"
+
+#: src/custom_provider_page.blp:37 src/provider_detail_page.blp:105
+msgid "Upload Command"
+msgstr "Kargatzeko komandoa"
+
+#: src/custom_provider_page.blp:38
+msgid ""
+"Enter a custom command to upload files. Use $1 as a placeholder for the file "
+"path."
+msgstr ""
+
+#: src/dialogs.vala:20
+msgid "Make your images ready for all"
+msgstr ""
+
+#: src/dialogs.vala:30
+msgid "translator-credits"
+msgstr "translator-credits"
+
+#: src/dialogs.vala:34
+msgid "Code and Design Borrowed from"
+msgstr "Kode eta diseinuaren inspirazioa:"
+
+#: src/dialogs.vala:41
+msgid "Image Sources"
+msgstr "Irudi-iturburuak"
+
+#: src/dialogs.vala:51
+msgid "No screenshots to delete"
+msgstr "Ez dago pantaila-argazkirik ezabatzeko"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshot?"
+msgstr "Bota pantaila-argazkia zakarrontzira?"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshots?"
+msgstr "Bota pantaila-argazkiak zakarrontzira?"
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following file?"
+msgstr ""
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following files?"
+msgstr ""
+
+#: src/dialogs.vala:73
+msgid "Trash"
+msgstr "Zakarrontzia"
+
+#: src/dialogs.vala:78
+msgid "Screenshot moved to trash"
+msgstr "Pantaila-argazkia zakarrontzira eraman da"
+
+#: src/dialogs.vala:78
+msgid "Screenshots moved to trash"
+msgstr "Pantaila-argazkiak zakarrontzira eraman dira"
+
+#: src/drawing_tools_group.blp:7
+msgid "Annotation Tools"
+msgstr "Oharren tresnak"
+
+#: src/drawing_tools_group.blp:67
+msgid "Fill"
+msgstr "Betegarria"
+
+#: src/drawing_tools_group.blp:114
+msgid "Fill Color Picker"
+msgstr "Betegarri-kolorearen aukeratzailea"
+
+#: src/drawing_tools_group.blp:121
+msgid "Outline Color Picker"
+msgstr "Ingerada-kolorearen aukeratzailea"
+
+#: src/gradia-daemon.c:78
+msgid "Take an Interactive Screenshot"
+msgstr ""
+
+#: src/gradia-daemon.c:80
+msgid "Take a Full Screen Screenshot"
+msgstr ""
+
+#: src/gradia-daemon.c:84
+msgid "Annotate the Screen"
+msgstr "Jarri oharrak pantailan"
+
+#: src/gradient-editor.vala:259
+#, c-format
+msgid "Color %d of %d"
+msgstr ""
+
+#: src/gradient_selector.blp:6
+msgid "Gradient Background"
+msgstr ""
+
+#: src/gradient_selector.blp:11
+msgid "Open Step Dialog"
+msgstr ""
+
+#: src/gradient_selector.blp:14
+msgid "Gradient Presets"
+msgstr ""
+
+#: src/gradient_selector.blp:34 src/gradient_selector.blp:88
+msgid "Angle"
+msgstr "Angelua"
+
+#: src/gradient_selector.blp:54
+msgid "Linear"
+msgstr "Lineala"
+
+#: src/gradient_selector.blp:60
+msgid "Radial"
+msgstr "Erradiala"
+
+#: src/gradient_selector.blp:66
+msgid "Conic"
+msgstr "Konikoa"
+
+#: src/gradient_selector.blp:72
+msgid "Mesh"
+msgstr "Amarauna"
+
+#: src/gradient_selector.blp:113
+msgid "Remove Selected Color Step"
+msgstr "Kendu hautatutako kolore-urratsa"
+
+#: src/gradient_selector.blp:127
+msgid "Gradient Colors"
+msgstr "Gradiente-koloreak"
+
+#: src/gradient_selector.blp:139 src/selectors.vala:122
+msgid "Edit Mesh Gradient"
+msgstr "Editatu amaraun-gradientea"
+
+#: src/gradient_step_dialog.blp:8
+msgid "Edit Gradient Steps"
+msgstr "Editatu gradiente-urratsak"
+
+#: src/gradient_step_dialog.blp:45
+msgid "Gradient Steps"
+msgstr "Gradiente-urratsak"
+
+#: src/gradient_step_dialog.blp:46
+msgid "You can add up to five steps"
+msgstr ""
+
+#: src/gradient_step_dialog.blp:50
+msgid "Add Step"
+msgstr "Gehitu urratsa"
+
+#: src/image-exporters.vala:68
+msgid "Edit"
+msgstr "Editatu"
+
+#: src/image-exporters.vala:87
+msgid "Save Image As"
+msgstr "Gorde irudia honela"
+
+#: src/image-exporters.vala:109
+msgid "Image Saved"
+msgstr "Irudia gorde da"
+
+#: src/image-exporters.vala:109
+msgid "Show in Files"
+msgstr "Erakutsi Fitxategiak aplikazioan"
+
+#: src/image-exporters.vala:113
+msgid "Unsupported image file extension"
+msgstr ""
+
+#: src/image-exporters.vala:115
+msgid "Export Failed"
+msgstr "Esportazioa huts egin du"
+
+#: src/image-exporters.vala:125 src/image-exporters.vala:225
+msgid "Image Copied"
+msgstr "Irudia kopiatu da"
+
+#: src/image-exporters.vala:128 src/image-exporters.vala:217
+msgid "Failed to copy image to clipboard"
+msgstr ""
+
+#: src/image-exporters.vala:171
+msgid "Uploading…"
+msgstr "Kargatzen..."
+
+#: src/image-exporters.vala:184
+msgid "Custom command failed: "
+msgstr "Komando pertsonalizatuak huts egin du: "
+
+#: src/image-exporters.vala:188
+msgid "Warning: "
+msgstr "Abisua: "
+
+#: src/image-exporters.vala:191
+msgid "No output from command"
+msgstr "Ez dago irteerarik komandoan"
+
+#: src/image-exporters.vala:198
+msgid "Link generated successfully"
+msgstr "Esteka ongi sortu da"
+
+#: src/image-exporters.vala:198
+msgid "Open Link"
+msgstr "Ireki esteka"
+
+#: src/image-exporters.vala:202
+msgid "Result copied to clipboard"
+msgstr "Emaitza arbelean kopiatu da"
+
+#: src/image-exporters.vala:205
+msgid "Failed to run custom export command"
+msgstr "Esportazio-komando pertsonalizatua exekutatzeak huts egin du"
+
+#: src/image-exporters.vala:225
+msgid "You can now paste it from the clipboard."
+msgstr "Arbeletik kopiatu dezakezu."
+
+#: src/image-exporters.vala:255
+msgid "Close Operation Failed"
+msgstr "Ixteko eragiketak huts egin du"
+
+#: src/image-exporters.vala:255
+msgid "Failed to export image"
+msgstr "Irudia esportatzeak huts egin du"
+
+#: src/image_generator_window.blp:35
+msgid "Language"
+msgstr "Hizkuntza"
+
+#: src/image_generator_window.blp:50
+msgid "Style"
+msgstr "Estiloa"
+
+#: src/image_generator_window.blp:72
+msgid "Default"
+msgstr "Lehenetsia"
+
+#: src/image_generator_window.blp:93
+msgid "Window Frame"
+msgstr "Leiho-markoa"
+
+#: src/image_generator_window.blp:99
+msgid "Add a window frame around the code"
+msgstr "Gehitu leiho-marko bat kodearen inguruan"
+
+#: src/image_generator_window.blp:108
+msgid "Line Numbers"
+msgstr "Lerro-zenbakiak"
+
+#: src/image_generator_window.blp:114
+msgid "Add a number before each new line of code"
+msgstr "Gehitu zenbaki bat kode-lerro berri bakoitzeko"
+
+#: src/image_generator_window.blp:145
+msgid "Export"
+msgstr "Esportatu"
+
+#: src/image-loaders.vala:30
+msgid "Screenshot captured!"
+msgstr "Pantaila-argazkia hartu da"
+
+#: src/image-loaders.vala:32
+msgid "Source snippet Generated!"
+msgstr "Iturburuko kode-zatia sortu da"
+
+#: src/image-loaders.vala:36
+#, c-format
+msgid "Failed to load image: %s"
+msgstr ""
+
+#: src/image-loaders.vala:49
+msgid "Image Files"
+msgstr "Irudi-fitxategiak"
+
+#: src/image-loaders.vala:59 src/image_sidebar.blp:17
+#: src/shortcuts-dialog.blp:9
+msgid "Open Image"
+msgstr "Ireki irudia"
+
+#: src/image-loaders.vala:68 src/image_sidebar.blp:60
+msgid "Add Image"
+msgstr "Gehitu irudia"
+
+#: src/image-loaders.vala:71
+msgid "Failed to add image"
+msgstr "Irudia gehitzeak huts egin du"
+
+#: src/image-loaders.vala:94
+msgid "Dropped Image"
+msgstr ""
+
+#: src/image-loaders.vala:146
+msgid "Screenshot cancelled"
+msgstr ""
+
+#: src/image_selector.blp:5
+msgid "Image Background"
+msgstr "Irudiaren atzeko planoa"
+
+#: src/image_selector.blp:9
+msgid "Image Presets"
+msgstr "Irudien aurrezarpenak"
+
+#: src/image_selector.blp:13
+msgid "Select Image"
+msgstr "Hautatu irudia"
+
+#: src/image_selector.blp:42
+msgid "Select an Image"
+msgstr "Hautatu irudia"
+
+#: src/image_selector.blp:47
+msgid "Supported Image Formats"
+msgstr "Onartutako irudi-formatuak"
+
+#: src/image_sidebar.blp:31 src/welcome_page.blp:34
+msgid "Main Menu"
+msgstr "Menu nagusia"
+
+#: src/image_sidebar.blp:54
+msgid "Image Options"
+msgstr "Irudiaren aukerak"
+
+#: src/image_sidebar.blp:69
+msgid "_Corner Radius"
+msgstr ""
+
+#: src/image_sidebar.blp:107
+msgid "_Shadow"
+msgstr ""
+
+#: src/image_sidebar.blp:142
+msgid "_Auto Balance"
+msgstr ""
+
+#: src/image_sidebar.blp:149
+msgid "Canvas Options"
+msgstr "Oihalaren aukerak"
+
+#: src/image_sidebar.blp:152
+msgid "_Padding"
+msgstr ""
+
+#: src/image_sidebar.blp:196
+msgid "Current File"
+msgstr "Uneko fitxategia"
+
+#: src/image_sidebar.blp:199
+msgid "Name"
+msgstr "Izena"
+
+#: src/image_sidebar.blp:200 src/image_sidebar.blp:210
+#: src/image_sidebar.blp:233
+msgid "N/A"
+msgstr "E/E"
+
+#: src/image_sidebar.blp:208
+msgid "_Location"
+msgstr "_Kokalekua"
+
+#: src/image_sidebar.blp:223
+msgid "Open Folder"
+msgstr "Ireki karpeta"
+
+#: src/image_sidebar.blp:232
+msgid "Modified image size"
+msgstr "Aldatutako irudi-tamaina"
+
+#: src/image_sidebar.blp:253
+msgid "Save File"
+msgstr "Gorde fitxategia"
+
+#: src/image_sidebar.blp:264
+msgid "Copy to Clipboard"
+msgstr "Kopiatu arbelean"
+
+#: src/image_sidebar.blp:274 src/shortcuts-dialog.blp:34
+msgid "Share Image"
+msgstr "Partekatu irudia"
+
+#: src/image_sidebar.blp:317
+msgid "_Source Snippets"
+msgstr ""
+
+#: src/image_sidebar.blp:322
+msgid "_Delete Taken Screenshot(s)"
+msgstr ""
+
+#: src/image_sidebar.blp:329 src/welcome_page.blp:115
+msgid "_Preferences"
+msgstr "_Hobespenak"
+
+#: src/image_sidebar.blp:334 src/welcome_page.blp:120
+msgid "_Keyboard Shortcuts"
+msgstr "Las_ter-teklak"
+
+#: src/image_sidebar.blp:339 src/welcome_page.blp:125
+msgid "D_onate to Gradia"
+msgstr ""
+
+#: src/image_sidebar.blp:344 src/welcome_page.blp:130
+msgid "_About Gradia"
+msgstr "Gradia aplikazioari _buruz"
+
+#: src/image_stack.blp:24
+msgid "Back"
+msgstr "Atzera"
+
+#: src/image_stack.blp:92
+msgid "Open Sidebar"
+msgstr "Ireki alboko barra"
+
+#: src/image_stack.blp:108
+msgid "Crop Image"
+msgstr "Moztu irudia"
+
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
+#: src/preferences_window.blp:143
+msgid "Text Extraction"
+msgstr "Testu-erauzketa"
+
+#: src/image_stack.blp:140 src/shortcuts-dialog.blp:53
+msgid "Erase Selected"
+msgstr "Ezabatu hautatua"
+
+#: src/image_stack.blp:158
+msgid "Disable Crop"
+msgstr "Desgaitu moztea"
+
+#: src/image_stack.blp:187
+msgid "Confirm"
+msgstr "Berretsi"
+
+#: src/image_stack.blp:188
+msgid "Confirm Crop Selection"
+msgstr ""
+
+#: src/image_stack.blp:229 src/shortcuts-dialog.blp:136
+msgid "Reset Zoom"
+msgstr "Berrezarri zooma"
+
+#: src/image_stack.blp:253 src/shortcuts-dialog.blp:131
+msgid "Zoom Out"
+msgstr "Txikiagotu"
+
+#: src/image_stack.blp:263 src/shortcuts-dialog.blp:126
+msgid "Zoom In"
+msgstr "Handiagotu"
+
+#: src/image_stack.blp:289 src/shortcuts-dialog.blp:48
+msgid "Redo"
+msgstr "Berregin"
+
+#: src/loaded-image.vala:233
+msgid "Clipboard Image"
+msgstr "Arbeleko irudia"
+
+#: src/loaded-image.vala:235 src/loaded-image.vala:249
+msgid "Screenshot"
+msgstr "Pantaila-argazkia"
+
+#: src/loaded-image.vala:237
+msgid "Generated Image"
+msgstr "Sortutako irudia"
+
+#: src/loaded-image.vala:247
+msgid "From clipboard"
+msgstr "Arbeletik"
+
+#: src/loaded-image.vala:251
+msgid "Source"
+msgstr "Iturburua"
+
+#: src/mesh-gradient-dialog.vala:264
+msgid "Mesh Gradient"
+msgstr "Amaraun-gradientea"
+
+#: src/mesh-gradient-dialog.vala:289
+msgid "Remove Point"
+msgstr "Kendu puntua"
+
+#: src/mesh-gradient-dialog.vala:295
+msgid "Point Color"
+msgstr "Puntu-kolorea"
+
+#: src/mesh-gradient-dialog.vala:306
+msgid "Grain"
+msgstr "Pikorrak"
+
+#: src/mesh-gradient-dialog.vala:310
+msgid ""
+"Click to add a point, drag to move it and press Delete to remove it. Up to "
+"eight points."
+msgstr ""
+
+#: src/ocr_dialog.blp:16
+msgid "Crop image to adjust OCR area"
+msgstr ""
+
+#: src/ocr_dialog.blp:22
+msgid "Select Language"
+msgstr "Hautatu hizkuntza"
+
+#: src/ocr_dialog.blp:57
+msgid "No Text Found"
+msgstr "Ez da testurik aurkitu"
+
+#: src/ocr_dialog.blp:58
+msgid "Please make a new selection"
+msgstr ""
+
+#: src/ocr_dialog.blp:67
+msgid "Text Extraction Failed"
+msgstr "Testua erauzteak huts egin du"
+
+#: src/ocr-dialog.vala:63
+msgid "Delete Model"
+msgstr "Ezabatu eredua"
+
+#: src/ocr-dialog.vala:63
+msgid "Download Model"
+msgstr "Deskargatu eredua"
+
+#: src/ocr-dialog.vala:72
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr ""
+
+#: src/ocr-dialog.vala:75
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr ""
+
+#: src/ocr-dialog.vala:87
+msgid "OCR Language Models"
+msgstr "OCR hizkuntza-ereduak"
+
+#: src/ocr-dialog.vala:171
+msgid "Copied!"
+msgstr "Kopiatu da"
+
+#: src/ocr_model_page.blp:5
+msgid "Language Models"
+msgstr "Hizkuntza-ereduak"
+
+#: src/ocr_model_page.blp:21
+msgid "Search languages…"
+msgstr "Bilatu hizkuntzak…"
+
+#: src/ocr_model_page.blp:50
+msgid ""
+"A Language Model is required to use the OCR feature.\n"
+"Using the correct language model improves OCR accuracy."
+msgstr ""
+
+#: src/ocr_model_page.blp:68
+msgid "No Results Found"
+msgstr "Ez da emaitzarik aurkitu"
+
+#: src/ocr_model_page.blp:69
+msgid "Try a different search term"
+msgstr "Saiatu bilaketako beste termino batekin"
+
+#: src/preferences_window.blp:7 src/shortcuts-dialog.blp:175
+msgid "Preferences"
+msgstr "Hobespenak"
+
+#: src/preferences_window.blp:11 src/shortcuts-dialog.blp:162
+msgid "General"
+msgstr "Orokorra"
+
+#: src/preferences_window.blp:14
+msgid "Global Shortcuts"
+msgstr "Laster-tekla globalak"
+
+#: src/preferences_window.blp:15
+msgid "Set the key combinations in system settings, under “Apps”"
+msgstr ""
+
+#: src/preferences_window.blp:18
+msgid "Screens_hot"
+msgstr ""
+
+#: src/preferences_window.blp:19
+msgid "Take a screenshot and open it in Gradia"
+msgstr ""
+
+#: src/preferences_window.blp:24
+msgid "Overla_y"
+msgstr ""
+
+#: src/preferences_window.blp:25
+msgid "Select and annotate an area directly on the screen"
+msgstr ""
+
+#: src/preferences_window.blp:31
+msgid "Screenshots"
+msgstr ""
+
+#: src/preferences_window.blp:34
+msgid "_Recent Directory"
+msgstr ""
+
+#: src/preferences_window.blp:36
+msgid "Used for home screen"
+msgstr ""
+
+#: src/preferences_window.blp:59
+msgid "_Save Format"
+msgstr ""
+
+#: src/preferences_window.blp:61
+msgid "Default format for saved screenshots"
+msgstr ""
+
+#: src/preferences_window.blp:66
+msgid "Closing"
+msgstr ""
+
+#: src/preferences_window.blp:69
+msgid "_When Exiting"
+msgstr ""
+
+#: src/preferences_window.blp:74
+msgid "Ask for Confirmation"
+msgstr ""
+
+#: src/preferences_window.blp:75
+msgid "Copy and Close"
+msgstr ""
+
+#: src/preferences_window.blp:76
+msgid "Close Instantly"
+msgstr ""
+
+#: src/preferences_window.blp:82
+msgid "Close _After Copying"
+msgstr ""
+
+#: src/preferences_window.blp:84
+msgid "Close the window once the image is copied"
+msgstr ""
+
+#: src/preferences_window.blp:88
+msgid "_Overwrite Last Screenshot on Close"
+msgstr ""
+
+#: src/preferences_window.blp:90
+msgid "Replace it with the annotated version"
+msgstr ""
+
+#: src/preferences_window.blp:91
+msgid "Replace last screenshot file with annotated version on close"
+msgstr ""
+
+#: src/preferences_window.blp:96
+msgid "_Trash Screenshots on Close"
+msgstr ""
+
+#: src/preferences_window.blp:98
+msgid "Automatically move screenshots taken from within the app to trash"
+msgstr ""
+
+#: src/preferences_window.blp:99
+msgid "Trash screenshots on app close"
+msgstr ""
+
+#: src/preferences_window.blp:105
+msgid "Image Upload Providers"
+msgstr ""
+
+#: src/preferences_window.blp:106
+msgid "Connect to your favorite upload providers, or create a link yourself"
+msgstr ""
+
+#: src/preferences_window.blp:109
+msgid "_Provider"
+msgstr ""
+
+#: src/preferences_window.blp:120 src/preferences-window.vala:58
+msgid "None Selected"
+msgstr ""
+
+#: src/preferences_window.blp:134
+msgid "_Confirm on Upload"
+msgstr ""
+
+#: src/preferences_window.blp:136 src/preferences_window.blp:137
+msgid "Ask for confirmation before running the upload command"
+msgstr ""
+
+#: src/preferences_window.blp:147
+msgid "_Language Models"
+msgstr ""
+
+#: src/preferences_window.blp:149
+msgid "Download Models to improve per-language accuracy"
+msgstr ""
+
+#: src/preferences-window.vala:109
+msgid "Take screenshots with a keyboard shortcut"
+msgstr ""
+
+#: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
+#: src/tool-config.vala:44
+msgid "Select"
+msgstr "Hautatu"
+
+#: src/provider_detail_page.blp:63
+msgid "About"
+msgstr "Honi buruz"
+
+#: src/provider_detail_page.blp:66
+msgid "Homepage"
+msgstr "Webgune nagusia"
+
+#: src/provider_detail_page.blp:83
+msgid "Terms of Service"
+msgstr "Erabilera-baldintzak"
+
+#: src/provider_detail_page.blp:101
+msgid "Features"
+msgstr "Eginbideak"
+
+#: src/provider_list_page.blp:5
+msgid "Choose a Provider"
+msgstr "Aukeratu hornitzailea"
+
+#: src/provider_list_page.blp:12
+msgid "Loading"
+msgstr "Kargatzen"
+
+#: src/provider_list_page.blp:26
+msgid "Providers"
+msgstr "Hornitzaileak"
+
+#: src/provider_list_page.blp:38
+msgid "Failed to Load Providers"
+msgstr "Hornitzaileak kargatzeak huts egin du"
+
+#: src/provider_list_page.blp:46
+msgid ""
+"Select a third party image upload provider. These have their own terms and "
+"conditions."
+msgstr ""
+
+#: src/provider-pages.vala:89
+msgid "_Custom Provider"
+msgstr "Hornitzaile _pertsonalizatua"
+
+#: src/provider-pages.vala:90
+msgid "Create your own custom upload command"
+msgstr ""
+
+#: src/provider-pages.vala:197
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+#: src/quick-color-picker.vala:9 src/selectors.vala:19 src/tool-layout.vala:17
+#: src/tool-layout.vala:28 src/tool-layout.vala:77
+msgid "Red"
+msgstr "Gorria"
+
+#: src/quick-color-picker.vala:10 src/selectors.vala:22 src/tool-layout.vala:18
+#: src/tool-layout.vala:29 src/tool-layout.vala:78
+msgid "Green"
+msgstr "Berdea"
+
+#: src/quick-color-picker.vala:11 src/selectors.vala:23 src/tool-layout.vala:19
+#: src/tool-layout.vala:30 src/tool-layout.vala:79
+msgid "Blue"
+msgstr "Urdina"
+
+#: src/quick-color-picker.vala:12 src/selectors.vala:21 src/tool-layout.vala:20
+#: src/tool-layout.vala:31 src/tool-layout.vala:80
+msgid "Yellow"
+msgstr "Horia"
+
+#: src/quick-color-picker.vala:13 src/selectors.vala:30 src/tool-layout.vala:21
+#: src/tool-layout.vala:33
+msgid "Black"
+msgstr "Beltza"
+
+#: src/quick-color-picker.vala:14 src/selectors.vala:29 src/tool-layout.vala:22
+#: src/tool-layout.vala:32 src/tool-layout.vala:82
+msgid "White"
+msgstr "Zuria"
+
+#: src/quick-color-picker.vala:17 src/selectors.vala:32 src/tool-layout.vala:34
+msgid "Transparent"
+msgstr "Gardena"
+
+#: src/quick-color-picker.vala:22
+msgid "Choose Color"
+msgstr "Aukeratu kolorea"
+
+#: src/quick-color-picker.vala:142 src/selectors.vala:44
+msgid "More Colors…"
+msgstr "Kolore gehiago…"
+
+#: src/recent_picker.blp:27
+msgid "Screenshot Folder Not Found"
+msgstr "Ez da pantaila-argazkien karpeta aurkitu"
+
+#: src/recent_picker.blp:35
+msgid "Please set it in the Preferences menu"
+msgstr ""
+
+#: src/recent_picker.blp:40
+msgid "Open Preferences"
+msgstr "Ireki hobespenak"
+
+#: src/selectors.vala:20
+msgid "Orange"
+msgstr "Laranja"
+
+#: src/selectors.vala:24 src/tool-layout.vala:81
+msgid "Purple"
+msgstr "Morea"
+
+#: src/selectors.vala:25
+msgid "Pastel Pink"
+msgstr "Arrosa pastela"
+
+#: src/selectors.vala:26
+msgid "Pastel Yellow"
+msgstr "Hori pastela"
+
+#: src/selectors.vala:27
+msgid "Pastel Green"
+msgstr "Berde pastela"
+
+#: src/selectors.vala:28
+msgid "Pastel Cyan"
+msgstr "Cyan pastela"
+
+#: src/selectors.vala:31
+msgid "Gray"
+msgstr "Grisa"
+
+#: src/shortcuts-dialog.blp:6
+msgid "File Actions"
+msgstr "Fitxategien ekintzak"
+
+#: src/shortcuts-dialog.blp:19
+msgid "Save to File"
+msgstr "Gorde fitxategian"
+
+#: src/shortcuts-dialog.blp:24
+msgid "Copy Image to Clipboard"
+msgstr "Kopiatu irudia arbelean"
+
+#: src/shortcuts-dialog.blp:29
+msgid "Paste From Clipboard"
+msgstr "Itsatsi arbeletik"
+
+#: src/shortcuts-dialog.blp:40
+msgid "Annotations"
+msgstr "Oharrak"
+
+#: src/shortcuts-dialog.blp:63 src/tool-config.vala:39
+msgid "Pen"
+msgstr "Luma"
+
+#: src/shortcuts-dialog.blp:68 src/tool-config.vala:43
+msgid "Text"
+msgstr "Testua"
+
+#: src/shortcuts-dialog.blp:78 src/tool-config.vala:41
+msgid "Rectangle"
+msgstr "Laukizuzena"
+
+#: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
+msgid "Oval"
+msgstr "Obaloa"
+
+#: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
+msgid "Smart Highlighter"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
+msgid "Censor"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
+msgid "Number"
+msgstr "Zenbakia"
+
+#: src/shortcuts-dialog.blp:103 src/tool-config.vala:47
+msgid "Spotlight"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:109
+msgid "Cropping"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:112
+msgid "Toggle Crop Mode"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:117
+msgid "Reset Crop"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:123
+msgid "Zooming"
+msgstr "Zooma"
+
+#: src/shortcuts-dialog.blp:141
+msgid "Pan Left"
+msgstr "Desplazatu ezkerrera"
+
+#: src/shortcuts-dialog.blp:146
+msgid "Pan Right"
+msgstr "Desplazatu eskuinera"
+
+#: src/shortcuts-dialog.blp:151
+msgid "Pan Up"
+msgstr "Desplazatu gora"
+
+#: src/shortcuts-dialog.blp:156
+msgid "Pan Down"
+msgstr "Desplazatu behera"
+
+#: src/shortcuts-dialog.blp:165
+msgid "Toggle Sidebar"
+msgstr "Txandakatu alboko barra"
+
+#: src/shortcuts-dialog.blp:170
+msgid "Keyboard Shortcuts"
+msgstr "Laster-teklak"
+
+#: src/shortcuts-dialog.blp:180
+msgid "Open Source Snippets"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:185
+msgid "Delete Taken Screenshots"
+msgstr ""
+
+#: src/solid_selector.blp:5
+msgid "Solid Color Background"
+msgstr ""
+
+#: src/tool-config.vala:85
+msgid "Rainbow pen"
+msgstr "Ortzadar-luma"
+
+#: src/tool-config.vala:86
+msgid "Neon pen"
+msgstr "Neoi-luma"
+
+#: src/tool-config.vala:87
+msgid "Pepper pen"
+msgstr "Piper-luma"
+
+#: src/tool-config.vala:88
+msgid "Heart pen"
+msgstr "Bihotz-luma"
+
+#: src/tool-config.vala:89
+msgid "Sparkle pen"
+msgstr ""
+
+#: src/tool-config.vala:90
+msgid "Party pen"
+msgstr ""
+
+#: src/tool-config.vala:91
+msgid "Normal pen"
+msgstr "Luma normala"
+
+#: src/welcome_page.blp:48
+msgid "Enhance an Image"
+msgstr "Hobetu irudia"
+
+#: src/welcome_page.blp:49
+msgid "Drag and drop one here"
+msgstr "Arrastatu eta jaregin bat hemen"
+
+#: src/welcome_page.blp:67
+msgid "Take a Screenshot…"
+msgstr "Egin pantaila-argazki bat…"
+
+#: src/welcome_page.blp:80
+msgid "Open Image…"
+msgstr "Ireki irudia…"
+
+#: src/welcome_page.blp:102
+msgid "Drop Image Here"
+msgstr "Jaregin irudia hemen"
+
+#: src/window.vala:435
+msgid "Select Provider"
+msgstr "Hautatu hornitzailea"
+
+#: src/window.vala:450
+msgid "Confirm Upload"
+msgstr "Berretsi kargatzea"
+
+#: src/window.vala:451
+#, c-format
+msgid "Are you sure you want to upload this image to %s?"
+msgstr ""
+
+#: src/window.vala:453
+msgid "Upload"
+msgstr "Kargatu"
