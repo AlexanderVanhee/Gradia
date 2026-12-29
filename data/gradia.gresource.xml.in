@@ -22,6 +22,15 @@
     <file>images/pink.webp</file>
     <file>images/sky.webp</file>
     <file>images/swirl.webp</file>
+    <file>images/thumbnails/adwaita.webp</file>
+    <file>images/thumbnails/blobs.webp</file>
+    <file>images/thumbnails/coral.webp</file>
+    <file>images/thumbnails/drool.webp</file>
+    <file>images/thumbnails/graph.png</file>
+    <file>images/thumbnails/mesh.webp</file>
+    <file>images/thumbnails/pink.webp</file>
+    <file>images/thumbnails/sky.webp</file>
+    <file>images/thumbnails/swirl.webp</file>
   </gresource>
 </gresources>
 

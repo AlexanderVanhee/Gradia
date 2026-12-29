@@ -108,7 +108,8 @@ public class Gd.ImagePresetButton : BasePresetButton {
         Gdk.Texture? texture = null;
         try {
             var size = 80 * picture.scale_factor;
-            texture = yield ImageIO.load_async (File.new_for_uri ("resource://" + path), size, size, picture);
+            var thumbnail = path.replace ("/images/", "/images/thumbnails/");
+            texture = yield ImageIO.load_async (File.new_for_uri ("resource://" + thumbnail), size, size, picture);
         } catch (Error e) {
             warning ("Error loading preset image %s: %s", path, e.message);
         }
