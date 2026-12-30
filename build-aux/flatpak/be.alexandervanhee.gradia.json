@@ -1,5 +1,5 @@
 {
-  "id": "be.alexandervanhee.gradia",
+  "id": "be.alexandervanhee.gradia.Devel",
   "runtime": "org.gnome.Platform",
   "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
@@ -140,7 +140,7 @@
       "builddir": true,
       "buildsystem": "meson",
       "config-opts": [
-        "-Dbuildtype=release",
+        "-Dbuildtype=debug",
         "-Dqr=enabled"
       ],
       "sources": [
