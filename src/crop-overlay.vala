@@ -35,14 +35,12 @@ public class Gd.CropOverlay : Gtk.Widget {
     construct {
         var drag = new Gtk.GestureDrag ();
         drag.drag_begin.connect ((gesture, px, py) => {
-            var redraw = freehand && Gdk.ModifierType.CONTROL_MASK in gesture.get_current_event_state ();
+            var redraw = Gdk.ModifierType.CONTROL_MASK in gesture.get_current_event_state ();
             grabbed = redraw ? 0 : edges_at (px, py);
-            if (freehand && grabbed == 0) {
+            if (grabbed == 0) {
                 begin_drawing (gesture, px, py);
                 return;
             }
-            if (grabbed == 0)
-                return;
             sx = x;
             sy = y;
             sw = w;
@@ -173,10 +171,15 @@ public class Gd.CropOverlay : Gtk.Widget {
     public void on_drag_update (double ox, double oy) {
         var img = image ();
         if (drawing) {
-            var ex = (sx + ox / img.get_width ()).clamp (0, 1);
-            var ey = (sy + oy / img.get_height ()).clamp (0, 1);
+            var width = ((sx + ox / img.get_width ()).clamp (0, 1) - sx).abs ();
+            var height = ((sy + oy / img.get_height ()).clamp (0, 1) - sy).abs ();
+            var t = target ();
+            if (t > 0) {
+                width = double.min (double.max (width, height * t), double.min (ox < 0 ? sx : 1 - sx, (oy < 0 ? sy : 1 - sy) * t));
+                height = width / t;
+            }
             dragging = true;
-            set_crop_rectangle (double.min (sx, ex), double.min (sy, ey), (ex - sx).abs (), (ey - sy).abs ());
+            set_crop_rectangle (ox < 0 ? sx - width : sx, oy < 0 ? sy - height : sy, width, height);
             return;
         }
         dragging = grabbed != 0;
@@ -260,11 +263,12 @@ public class Gd.CropOverlay : Gtk.Widget {
         }
 
         const float LW = 4, LL = 25;
+        float lw = float.min (LL, r - l), lh = float.min (LL, b - t);
         for (var i = 0; i < 4; i++) {
             bool right = i == 1 || i == 2, bottom = i >= 2;
             float fx = right ? r : l, fy = bottom ? b : t;
-            rect (snapshot, white, right ? fx - LL : fx - LW, bottom ? fy : fy - LW, LL + LW, LW);
-            rect (snapshot, white, right ? fx : fx - LW, bottom ? fy - LL : fy - LW, LW, LL + LW);
+            rect (snapshot, white, right ? fx - lw : fx - LW, bottom ? fy : fy - LW, lw + LW, LW);
+            rect (snapshot, white, right ? fx : fx - LW, bottom ? fy - lh : fy - LW, LW, lh + LW);
         }
     }
 
