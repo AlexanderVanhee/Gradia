@@ -51,9 +51,26 @@
       "name": "leptonica",
       "buildsystem": "autotools",
       "config-opts": [
-        "--disable-static",
-        "--disable-programs"
+        "--disable-shared",
+        "--enable-static",
+        "--disable-programs",
+        "--without-giflib",
+        "--without-jpeg",
+        "--without-libopenjpeg",
+        "--without-libtiff",
+        "--without-libwebp",
+        "--without-libwebpmux"
       ],
+      "build-options": {
+        "cflags": "-Os -flto=auto -ffunction-sections -fdata-sections",
+        "cxxflags": "-Os -flto=auto -ffunction-sections -fdata-sections",
+        "ldflags": "-Os -flto=auto -Wl,--gc-sections",
+        "env": {
+          "AR": "gcc-ar",
+          "NM": "gcc-nm",
+          "RANLIB": "gcc-ranlib"
+        }
+      },
       "sources": [
         {
           "type": "git",
@@ -66,10 +83,24 @@
       "name": "tesseract",
       "buildsystem": "autotools",
       "config-opts": [
-        "--disable-static",
+        "--disable-shared",
+        "--enable-static",
         "--disable-graphics",
-        "--enable-legacy"
+        "--disable-legacy",
+        "--without-archive",
+        "--without-curl"
       ],
+      "build-options": {
+        "cflags": "-O2 -flto=auto -ffunction-sections -fdata-sections",
+        "cxxflags": "-O2 -flto=auto -ffunction-sections -fdata-sections",
+        "ldflags": "-O2 -flto=auto -Wl,--gc-sections",
+        "env": {
+          "AR": "gcc-ar",
+          "NM": "gcc-nm",
+          "RANLIB": "gcc-ranlib",
+          "PKG_CONFIG": "pkg-config --static"
+        }
+      },
       "sources": [
         {
           "type": "git",
