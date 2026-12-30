@@ -155,6 +155,7 @@ public class Gd.LoadedImage : Object {
 
     public double unit_scale { get; private set; default = 1.0; }
     public string host_path { get; private set; default = ""; }
+    public DateTime loaded_at { get; default = new DateTime.now_local (); }
 
     private LoadedImage (File? file, string name, ImageOrigin origin) {
         Object (file: file, name: name, origin: origin);
@@ -232,9 +233,9 @@ public class Gd.LoadedImage : Object {
         case CLIPBOARD:
             return _("Clipboard Image");
         case SCREENSHOT:
-            return _("Screenshot");
+            return loaded_at.format (_("Screenshot From %Y-%m-%d %H-%M-%S"));
         case GENERATED:
-            return _("Generated Image");
+            return loaded_at.format (_("Snippet From %Y-%m-%d %H-%M-%S"));
         default:
             var dot = name.last_index_of_char ('.');
             return with_extension || dot <= 0 ? name : name.substring (0, dot);
