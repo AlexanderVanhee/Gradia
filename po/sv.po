@@ -7,16 +7,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gimp/-/issues\n"
-"POT-Creation-Date: 2026-03-30 19:46+0200\n"
-"PO-Revision-Date: 2026-03-30 21:40+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
+"POT-Creation-Date: 2026-12-29 14:37+0000\n"
+"PO-Revision-Date: 2026-12-29 17:46+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:2
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:11
@@ -27,19 +27,19 @@ msgstr "Gradia"
 msgid "Make your images ready for the world"
 msgstr "Gör dina bilder redo för världen"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:10
+#: data/be.alexandervanhee.gradia.desktop.in.in:11
 msgid "Image;Gradient;Background;Screenshot;Edit;"
 msgstr "Bild;Gradient;Bakgrund;Skärmbild;Redigera;"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:15
+#: data/be.alexandervanhee.gradia.desktop.in.in:17
 msgid "New Window"
 msgstr "Nytt fönster"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:20
+#: data/be.alexandervanhee.gradia.desktop.in.in:22
 msgid "Take Screenshot"
 msgstr "Ta skärmbild"
 
-#: data/be.alexandervanhee.gradia.desktop.in.in:25
+#: data/be.alexandervanhee.gradia.desktop.in.in:27
 msgid "Take Fullscreen Screenshot"
 msgstr "Ta en skärmbild av hela skärmen"
 
@@ -84,320 +84,228 @@ msgstr "Konvertera kodsnuttar till rena högupplösningsbilder"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:318
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:322
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:327
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:331
 msgid "Edited screenshot"
 msgstr "Redigerad skärmbild"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:326
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
 msgid "Startup view"
 msgstr "Uppstartsvy"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:330
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
 msgid "UI element showcase"
 msgstr "Uppvisning av användargränssnittselement"
 
-#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:334
-#: data/ui/image_generator_window.blp:5 data/ui/welcome_page.blp:36
-#: gradia/ui/image_creation/source_image_generator.py:397
+#: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
+#: src/image_generator_window.blp:5 src/source-image-generator.vala:113
+#: src/welcome_page.blp:42
 msgid "Source Snippets"
 msgstr "Källkodssnuttar"
 
-#: data/ui/confirm_close_dialog.blp:5
+#: src/app-constants.vala:26
+msgid "Red Flame"
+msgstr "Röd flamma"
+
+#: src/app-constants.vala:27
+msgid "Sunset Orange"
+msgstr "Solnedgångsorange"
+
+#: src/app-constants.vala:28
+msgid "Golden Hour"
+msgstr "Gyllene timmen"
+
+#: src/app-constants.vala:29
+msgid "Mint Fresh"
+msgstr "Mintfräsch"
+
+#: src/app-constants.vala:30
+msgid "Ocean Breeze"
+msgstr "Havsbris"
+
+#: src/app-constants.vala:31
+msgid "Purple Dream"
+msgstr "Lila dröm"
+
+#: src/app-constants.vala:32
+msgid "Meadow"
+msgstr "Äng"
+
+#: src/app-constants.vala:33
+msgid "Peach Sorbet"
+msgstr "Persikosorbet"
+
+#: src/app-constants.vala:34
+msgid "Lagoon"
+msgstr "Lagun"
+
+#: src/app-constants.vala:35
+msgid "Berry"
+msgstr "Bär"
+
+#: src/app-constants.vala:36
+msgid "Candy"
+msgstr "Godis"
+
+#: src/app-constants.vala:37
+msgid "Ember"
+msgstr "Glöd"
+
+#: src/app-constants.vala:43
+msgid "PNG Image (*.png)"
+msgstr "PNG-bild (*.png)"
+
+#: src/app-constants.vala:44
+msgid "JPEG Image (*.jpg)"
+msgstr "JPEG-bild (*.jpg)"
+
+#: src/app-constants.vala:45
+msgid "WebP Image (*.webp)"
+msgstr "WebP-bild (*.webp)"
+
+#: src/application.vala:16
+msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgstr "Redigerad bild från %Y-%m-%d %H-%M-%S"
+
+#: src/aspect-ratio-button.vala:6
+msgid "Aspect Ratio"
+msgstr "Bildförhållande"
+
+#: src/aspect-ratio-button.vala:18
+msgid "Free"
+msgstr "Fritt"
+
+#: src/aspect-ratio-button.vala:19
+msgid "Square"
+msgstr "Kvadratiskt"
+
+#: src/background-aspect-ratio-selector.vala:30
+msgid "_Aspect Ratio"
+msgstr "_Bildförhållande"
+
+#: src/background-aspect-ratio-selector.vala:94
+msgid "Custom Resolution"
+msgstr "Anpassad upplösning"
+
+#: src/background-aspect-ratio-selector.vala:99
+msgid "Width"
+msgstr "Bredd"
+
+#: src/background-aspect-ratio-selector.vala:101
+msgid "Height"
+msgstr "Höjd"
+
+#: src/background-aspect-ratio-selector.vala:104
+msgid "Set"
+msgstr "Ställ in"
+
+#: src/background_selector.blp:20
+msgid "_None"
+msgstr "_Ingen"
+
+#: src/background_selector.blp:27
+msgid "_Solid"
+msgstr "_Enfärgad"
+
+#: src/background_selector.blp:34
+msgid "_Gradient"
+msgstr "_Gradient"
+
+#: src/background_selector.blp:41
+msgid "_Image"
+msgstr "_Bild"
+
+#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
+msgid "Take a Screenshot"
+msgstr "Ta en skärmbild"
+
+#: src/capture-style-controls.vala:71
+msgid "Font"
+msgstr "Typsnitt"
+
+#: src/capture-style-controls.vala:86
+msgid "Search Fonts"
+msgstr "Sök typsnitt"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:83
+msgid "Line"
+msgstr "Linje"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:84
+#: src/shortcuts-dialog.blp:73 src/tool-config.vala:40
+msgid "Arrow"
+msgstr "Pil"
+
+#: src/capture-style-controls.vala:149 src/drawing_tools_group.blp:85
+msgid "Double Arrow"
+msgstr "Dubbelpil"
+
+#: src/capture-window.vala:179
+msgid "Fill Color"
+msgstr "Fyllnadsfärg"
+
+#: src/capture-window.vala:182
+msgid "Background Color"
+msgstr "Bakgrundsfärg"
+
+#: src/capture-window.vala:183
+msgid "Outline Color"
+msgstr "Konturfärg"
+
+#: src/capture-window.vala:242 src/image_stack.blp:299
+msgid "Clear All"
+msgstr "Rensa allt"
+
+#: src/capture-window.vala:294
+msgid "Drag to select an area"
+msgstr "Dra och välj ett område"
+
+#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
+#: src/ocr_dialog.blp:103
+msgid "Copy"
+msgstr "Kopiera"
+
+#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+msgid "Close"
+msgstr "Stäng"
+
+#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/shortcuts-dialog.blp:43
+msgid "Undo"
+msgstr "Ångra"
+
+#: src/confirm_close_dialog.blp:5
 msgid "Close Gradia?"
 msgstr "Stäng Gradia?"
 
-#: data/ui/confirm_close_dialog.blp:6
+#: src/confirm_close_dialog.blp:6
 msgid "Are you sure you want to exit? All unsaved changes will be lost."
 msgstr ""
 "Är du säker på att du vill Avsluta? Alla osparade ändringar kommer att gå "
 "förlorade."
 
-#: data/ui/confirm_close_dialog.blp:11
-#: gradia/ui/dialog/delete_screenshots_dialog.py:54
-#: gradia/ui/image_exporters.py:149 gradia/ui/window.py:505
+#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:452
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: data/ui/confirm_close_dialog.blp:12 data/ui/ocr_dialog.blp:94
-msgid "Copy"
-msgstr "Kopiera"
-
-#: data/ui/confirm_close_dialog.blp:13
-msgid "Close"
-msgstr "Stäng"
-
-#: data/ui/confirm_close_dialog.blp:20
+#: src/confirm_close_dialog.blp:20
 msgid "Don't Ask Again"
 msgstr "Fråga inte igen"
 
-#: data/ui/drawing_tools_group.blp:7
-msgid "Annotation Tools"
-msgstr "Kommentarsverktyg"
-
-#: data/ui/drawing_tools_group.blp:67 data/ui/drawing_tools_group.blp:84
-msgid "Fill"
-msgstr "Fyll"
-
-#: data/ui/drawing_tools_group.blp:91
-msgid "Border"
-msgstr "Kant"
-
-#: data/ui/drawing_tools_group.blp:109
-msgid "Fill Color Picker"
-msgstr "Färgväljare för fyllnad"
-
-#: data/ui/drawing_tools_group.blp:116
-msgid "Outline Color Picker"
-msgstr "Färgväljare för kontur"
-
-#: data/ui/gradient_step_dialog.blp:8
-msgid "Edit Gradient Steps"
-msgstr "Redigera gradientsteg"
-
-#: data/ui/gradient_step_dialog.blp:49
-msgid "Gradient Steps"
-msgstr "Gradientsteg"
-
-#: data/ui/gradient_step_dialog.blp:50
-msgid "You can add up to five steps"
-msgstr "Du kan lägga till upp till fem steg"
-
-#: data/ui/gradient_step_dialog.blp:54
-msgid "Add Step"
-msgstr "Lägg till steg"
-
-#: data/ui/image_generator_window.blp:35
-msgid "Language"
-msgstr "Språk"
-
-#: data/ui/image_generator_window.blp:50
-msgid "Style"
-msgstr "Stil"
-
-#: data/ui/image_generator_window.blp:72
-msgid "Default"
-msgstr "Standard"
-
-#: data/ui/image_generator_window.blp:93
-msgid "Window Frame"
-msgstr "Fönsterram"
-
-#: data/ui/image_generator_window.blp:99
-msgid "Add a window frame around the code"
-msgstr "Lägg till en fönsterram runt koden"
-
-#: data/ui/image_generator_window.blp:108
-msgid "Line Numbers"
-msgstr "Radnummer"
-
-#: data/ui/image_generator_window.blp:114
-msgid "Add a number before each new line of code"
-msgstr "Lägg till ett tal före varje ny kodrad"
-
-#: data/ui/image_generator_window.blp:145
-msgid "Export"
-msgstr "Exportera"
-
-#: data/ui/image_sidebar.blp:17 gradia/ui/image_loaders.py:140
-#: gradia/ui/ui_parts.py:99
-msgid "Open Image"
-msgstr "Öppna bild"
-
-#: data/ui/image_sidebar.blp:24 gradia/ui/ui_parts.py:100
-msgid "Take a Screenshot"
-msgstr "Ta en skärmbild"
-
-#: data/ui/image_sidebar.blp:31 data/ui/welcome_page.blp:28
-msgid "Main Menu"
-msgstr "Huvudmeny"
-
-#: data/ui/image_sidebar.blp:52
-msgid "Image Options"
-msgstr "Bildalternativ"
-
-#: data/ui/image_sidebar.blp:55
-msgid "_Padding"
-msgstr "_Utfyllnad"
-
-#: data/ui/image_sidebar.blp:69
-msgid "_Corner Radius"
-msgstr "_Hörnradie"
-
-#: data/ui/image_sidebar.blp:88
-msgid "_Shadow"
-msgstr "_Skugga"
-
-#: data/ui/image_sidebar.blp:110
-msgid "_Auto Balance"
-msgstr "_Autobalansering"
-
-#: data/ui/image_sidebar.blp:116
-msgid "_Rotation"
-msgstr "_Rotation"
-
-#: data/ui/image_sidebar.blp:126
-msgid "Rotate Anticlockwise"
-msgstr "Rotera moturs"
-
-#: data/ui/image_sidebar.blp:137
-msgid "Rotate Clockwise"
-msgstr "Rotera medurs"
-
-#: data/ui/image_sidebar.blp:150
-msgid "Current File"
-msgstr "Aktuell fil"
-
-#: data/ui/image_sidebar.blp:153
-msgid "Name"
-msgstr "Namn"
-
-#: data/ui/image_sidebar.blp:154 data/ui/image_sidebar.blp:164
-#: data/ui/image_sidebar.blp:187
-msgid "N/A"
-msgstr "-"
-
-#: data/ui/image_sidebar.blp:162
-msgid "_Location"
-msgstr "_Plats"
-
-#: data/ui/image_sidebar.blp:177
-msgid "Open Folder"
-msgstr "Öppna mapp"
-
-#: data/ui/image_sidebar.blp:186
-msgid "Modified image size"
-msgstr "Ändrad bildstorlek"
-
-#: data/ui/image_sidebar.blp:207
-msgid "Save File"
-msgstr "Spara fil"
-
-#: data/ui/image_sidebar.blp:218
-msgid "Copy to Clipboard"
-msgstr "Kopiera till urklipp"
-
-#: data/ui/image_sidebar.blp:229 gradia/ui/ui_parts.py:104
-msgid "Share Image"
-msgstr "Dela bild"
-
-#: data/ui/image_sidebar.blp:249
-msgid "_Source Snippets"
-msgstr "_Källkodssnuttar"
-
-#: data/ui/image_sidebar.blp:254
-msgid "_Delete Taken Screenshot(s)"
-msgstr "Ta _bort tagna skärmbilder"
-
-#: data/ui/image_sidebar.blp:261 data/ui/welcome_page.blp:94
-msgid "_Preferences"
-msgstr "_Inställningar"
-
-#: data/ui/image_sidebar.blp:266 data/ui/welcome_page.blp:99
-msgid "_Keyboard Shortcuts"
-msgstr "_Tangentbordsgenvägar"
-
-#: data/ui/image_sidebar.blp:271
-msgid "D_onate to Gradia"
-msgstr "D_onera till Gradia"
-
-#: data/ui/image_sidebar.blp:276 data/ui/welcome_page.blp:109
-msgid "_About Gradia"
-msgstr "_Om Gradia"
-
-#: data/ui/image_stack.blp:8 data/ui/welcome_page.blp:18
-msgid "Drop Image Here"
-msgstr "Släpp en bild här"
-
-#: data/ui/image_stack.blp:27
-msgid "Back"
-msgstr "Bakåt"
-
-#: data/ui/image_stack.blp:95
-msgid "Open Sidebar"
-msgstr "Öppna sidopanel"
-
-#: data/ui/image_stack.blp:111
-msgid "Crop Image"
-msgstr "Beskär bild"
-
-#: data/ui/image_stack.blp:127 data/ui/ocr_dialog.blp:5
-#: data/ui/ocr_dialog.blp:15 data/ui/preferences_window.blp:124
-msgid "Text Extraction"
-msgstr "Textextrahering"
-
-#: data/ui/image_stack.blp:143 gradia/ui/ui_parts.py:109
-msgid "Erase Selected"
-msgstr "Ta bort markerade"
-
-#: data/ui/image_stack.blp:161
-msgid "Disable Crop"
-msgstr "Inaktivera beskärning"
-
-#: data/ui/image_stack.blp:190
-msgid "Confirm"
-msgstr "Bekräfta"
-
-#: data/ui/image_stack.blp:191
-msgid "Confirm Crop Selection"
-msgstr "Bekräfta beskärningsmarkering"
-
-#: data/ui/image_stack.blp:232 gradia/ui/ui_parts.py:128
-msgid "Reset Zoom"
-msgstr "Återställ zoomnivå"
-
-#: data/ui/image_stack.blp:256 gradia/ui/ui_parts.py:127
-msgid "Zoom Out"
-msgstr "Zooma ut"
-
-#: data/ui/image_stack.blp:266 gradia/ui/ui_parts.py:126
-msgid "Zoom In"
-msgstr "Zooma in"
-
-#: data/ui/image_stack.blp:282 gradia/ui/ui_parts.py:107
-msgid "Undo"
-msgstr "Ångra"
-
-#: data/ui/image_stack.blp:292 gradia/ui/ui_parts.py:108
-msgid "Redo"
-msgstr "Gör om"
-
-#: data/ui/image_stack.blp:302
-msgid "Clear All"
-msgstr "Rensa allt"
-
-#: data/ui/ocr_dialog.blp:16
-msgid "Crop image to adjust OCR area"
-msgstr "Beskär bild för att justera OCR-område"
-
-#: data/ui/ocr_dialog.blp:22
-msgid "Select Language"
-msgstr "Välj språk"
-
-#: data/ui/ocr_dialog.blp:57
-msgid "No Text Found"
-msgstr "Ingen text hittades"
-
-#: data/ui/ocr_dialog.blp:58
-msgid "Please make a new selection"
-msgstr "Gör en ny markering"
-
-#: data/ui/preferences/custom_provider_page.blp:6
-#: gradia/ui/provider_selection_window.py:133
+#: src/custom_provider_page.blp:6
 msgid "Custom Provider"
 msgstr "Anpassad leverantör"
 
-#: data/ui/preferences/custom_provider_page.blp:13
-#: gradia/ui/image_exporters.py:148
+#: src/custom_provider_page.blp:13
 msgid "Save"
 msgstr "Spara"
 
-#: data/ui/preferences/custom_provider_page.blp:36
-#: data/ui/preferences/provider_detail_page.blp:105
+#: src/custom_provider_page.blp:37 src/provider_detail_page.blp:105
 msgid "Upload Command"
 msgstr "Sändkommando"
 
-#: data/ui/preferences/custom_provider_page.blp:37
+#: src/custom_provider_page.blp:38
 msgid ""
 "Enter a custom command to upload files. Use $1 as a placeholder for the file "
 "path."
@@ -405,15 +313,554 @@ msgstr ""
 "Ange ett anpassat kommando för att sända filer. Använd $1 som en "
 "platshållare för filsökvägen."
 
-#: data/ui/preferences/ocr_model_page.blp:5
+#: src/dialogs.vala:20
+msgid "Make your images ready for all"
+msgstr "Gör dina bilder redo för alla"
+
+#: src/dialogs.vala:30
+msgid "translator-credits"
+msgstr ""
+"Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
+"\n"
+"Skicka synpunkter på översättningen till\n"
+"<tp-sv@listor.tp-sv.se>"
+
+#: src/dialogs.vala:34
+msgid "Code and Design Borrowed from"
+msgstr "Kod och design lånad från"
+
+#: src/dialogs.vala:41
+msgid "Image Sources"
+msgstr "Bildkällor"
+
+#: src/dialogs.vala:51
+msgid "No screenshots to delete"
+msgstr "Inga skärmbilder att ta bort"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshot?"
+msgstr "Stoppa skärmbild i papperskorgen?"
+
+#: src/dialogs.vala:67
+msgid "Trash Screenshots?"
+msgstr "Stoppa skärmbilder i papperskorgen?"
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following file?"
+msgstr "Är du säker på att du vill flytta följande fil till papperskorgen?"
+
+#: src/dialogs.vala:68
+msgid "Are you sure you want to trash the following files?"
+msgstr "Är du säker på att du vill flytta följande filer till papperskorgen?"
+
+#: src/dialogs.vala:73
+msgid "Trash"
+msgstr "Papperskorg"
+
+#: src/dialogs.vala:78
+msgid "Screenshot moved to trash"
+msgstr "Skärmbild flyttad till papperskorgen"
+
+#: src/dialogs.vala:78
+msgid "Screenshots moved to trash"
+msgstr "Skärmbilder flyttade till papperskorgen"
+
+#: src/drawing_tools_group.blp:7
+msgid "Annotation Tools"
+msgstr "Kommentarsverktyg"
+
+#: src/drawing_tools_group.blp:67
+msgid "Fill"
+msgstr "Fyll"
+
+#: src/drawing_tools_group.blp:114
+msgid "Fill Color Picker"
+msgstr "Färgväljare för fyllnad"
+
+#: src/drawing_tools_group.blp:121
+msgid "Outline Color Picker"
+msgstr "Färgväljare för kontur"
+
+#: src/gradia-daemon.c:78
+msgid "Take an Interactive Screenshot"
+msgstr "Ta en interaktiv skärmbild"
+
+#: src/gradia-daemon.c:80
+msgid "Take a Full Screen Screenshot"
+msgstr "Ta en skärmbild av hela skärmen"
+
+#: src/gradia-daemon.c:84
+msgid "Annotate the Screen"
+msgstr "Lägg till kommentarer till skärmen"
+
+#: src/gradient-editor.vala:259
+#, c-format
+msgid "Color %d of %d"
+msgstr "Färg %d av %d"
+
+#: src/gradient_selector.blp:6
+msgid "Gradient Background"
+msgstr "Gradientbakgrund"
+
+#: src/gradient_selector.blp:11
+msgid "Open Step Dialog"
+msgstr "Öppna stegdialog"
+
+#: src/gradient_selector.blp:14
+msgid "Gradient Presets"
+msgstr "Gradientförinställningar"
+
+#: src/gradient_selector.blp:34 src/gradient_selector.blp:88
+msgid "Angle"
+msgstr "Vinkel"
+
+#: src/gradient_selector.blp:54
+msgid "Linear"
+msgstr "Linjär"
+
+#: src/gradient_selector.blp:60
+msgid "Radial"
+msgstr "Radiell"
+
+#: src/gradient_selector.blp:66
+msgid "Conic"
+msgstr "Konisk"
+
+#: src/gradient_selector.blp:72
+msgid "Mesh"
+msgstr "Sammansatt"
+
+#: src/gradient_selector.blp:113
+msgid "Remove Selected Color Step"
+msgstr "Ta bort valt färgsteg"
+
+#: src/gradient_selector.blp:127
+msgid "Gradient Colors"
+msgstr "Gradientfärger"
+
+#: src/gradient_selector.blp:139 src/selectors.vala:122
+msgid "Edit Mesh Gradient"
+msgstr "Redigera sammansatt gradient"
+
+#: src/gradient_step_dialog.blp:8
+msgid "Edit Gradient Steps"
+msgstr "Redigera gradientsteg"
+
+#: src/gradient_step_dialog.blp:45
+msgid "Gradient Steps"
+msgstr "Gradientsteg"
+
+#: src/gradient_step_dialog.blp:46
+msgid "You can add up to five steps"
+msgstr "Du kan lägga till upp till fem steg"
+
+#: src/gradient_step_dialog.blp:50
+msgid "Add Step"
+msgstr "Lägg till steg"
+
+#: src/image-exporters.vala:68
+msgid "Edit"
+msgstr "Redigera"
+
+#: src/image-exporters.vala:87
+msgid "Save Image As"
+msgstr "Spara bild som"
+
+#: src/image-exporters.vala:109
+msgid "Image Saved"
+msgstr "Bild sparad"
+
+#: src/image-exporters.vala:109
+msgid "Show in Files"
+msgstr "Visa i Filer"
+
+#: src/image-exporters.vala:113
+msgid "Unsupported image file extension"
+msgstr "Bildfiländelsen stöds inte"
+
+#: src/image-exporters.vala:115
+msgid "Export Failed"
+msgstr "Export misslyckades"
+
+#: src/image-exporters.vala:125 src/image-exporters.vala:225
+msgid "Image Copied"
+msgstr "Bild kopierad"
+
+#: src/image-exporters.vala:128 src/image-exporters.vala:217
+msgid "Failed to copy image to clipboard"
+msgstr "Misslyckades med att kopiera bild till urklipp"
+
+#: src/image-exporters.vala:171
+msgid "Uploading…"
+msgstr "Skickar…"
+
+#: src/image-exporters.vala:184
+msgid "Custom command failed: "
+msgstr "Anpassat kommando misslyckades: "
+
+#: src/image-exporters.vala:188
+msgid "Warning: "
+msgstr "Varning: "
+
+#: src/image-exporters.vala:191
+msgid "No output from command"
+msgstr "Inga utdata från kommando"
+
+#: src/image-exporters.vala:198
+msgid "Link generated successfully"
+msgstr "Länk genererad"
+
+#: src/image-exporters.vala:198
+msgid "Open Link"
+msgstr "Öppna länk"
+
+#: src/image-exporters.vala:202
+msgid "Result copied to clipboard"
+msgstr "Resultat kopierat till urklipp"
+
+#: src/image-exporters.vala:205
+msgid "Failed to run custom export command"
+msgstr "Misslyckades med att köra anpassat exportkommando"
+
+#: src/image-exporters.vala:225
+msgid "You can now paste it from the clipboard."
+msgstr "Du kan nu klistra in den från urklipp."
+
+#: src/image-exporters.vala:255
+msgid "Close Operation Failed"
+msgstr "Stängningsåtgärd misslyckades"
+
+#: src/image-exporters.vala:255
+msgid "Failed to export image"
+msgstr "Misslyckades med att exportera bild"
+
+#: src/image_generator_window.blp:35
+msgid "Language"
+msgstr "Språk"
+
+#: src/image_generator_window.blp:50
+msgid "Style"
+msgstr "Stil"
+
+#: src/image_generator_window.blp:72
+msgid "Default"
+msgstr "Standard"
+
+#: src/image_generator_window.blp:93
+msgid "Window Frame"
+msgstr "Fönsterram"
+
+#: src/image_generator_window.blp:99
+msgid "Add a window frame around the code"
+msgstr "Lägg till en fönsterram runt koden"
+
+#: src/image_generator_window.blp:108
+msgid "Line Numbers"
+msgstr "Radnummer"
+
+#: src/image_generator_window.blp:114
+msgid "Add a number before each new line of code"
+msgstr "Lägg till ett tal före varje ny kodrad"
+
+#: src/image_generator_window.blp:145
+msgid "Export"
+msgstr "Exportera"
+
+#: src/image-loaders.vala:30
+msgid "Screenshot captured!"
+msgstr "Skärmbild tagen!"
+
+#: src/image-loaders.vala:32
+msgid "Source snippet Generated!"
+msgstr "Källkodsnutt genererad!"
+
+#: src/image-loaders.vala:36
+#, c-format
+msgid "Failed to load image: %s"
+msgstr "Misslyckades med att läsa in bild: %s"
+
+#: src/image-loaders.vala:49
+msgid "Image Files"
+msgstr "Bildfiler"
+
+#: src/image-loaders.vala:59 src/image_sidebar.blp:17
+#: src/shortcuts-dialog.blp:9
+msgid "Open Image"
+msgstr "Öppna bild"
+
+#: src/image-loaders.vala:68 src/image_sidebar.blp:60
+msgid "Add Image"
+msgstr "Lägg till bild"
+
+#: src/image-loaders.vala:71
+msgid "Failed to add image"
+msgstr "Misslyckades med att lägga till bild"
+
+#: src/image-loaders.vala:94
+msgid "Dropped Image"
+msgstr "Släppt bild"
+
+#: src/image-loaders.vala:146
+msgid "Screenshot cancelled"
+msgstr "Skärmbild avbruten"
+
+#: src/image_selector.blp:5
+msgid "Image Background"
+msgstr "Bildbakgrund"
+
+#: src/image_selector.blp:9
+msgid "Image Presets"
+msgstr "Bildförinställningar"
+
+#: src/image_selector.blp:13
+msgid "Select Image"
+msgstr "Välj bild"
+
+#: src/image_selector.blp:42
+msgid "Select an Image"
+msgstr "Välj en bild"
+
+#: src/image_selector.blp:47
+msgid "Supported Image Formats"
+msgstr "Bildformat som stöds"
+
+#: src/image_sidebar.blp:31 src/welcome_page.blp:34
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+#: src/image_sidebar.blp:54
+msgid "Image Options"
+msgstr "Bildalternativ"
+
+#: src/image_sidebar.blp:69
+msgid "_Corner Radius"
+msgstr "_Hörnradie"
+
+#: src/image_sidebar.blp:107
+msgid "_Shadow"
+msgstr "_Skugga"
+
+#: src/image_sidebar.blp:142
+msgid "_Auto Balance"
+msgstr "_Autobalansering"
+
+#: src/image_sidebar.blp:149
+msgid "Canvas Options"
+msgstr "Ritytealternativ"
+
+#: src/image_sidebar.blp:152
+msgid "_Padding"
+msgstr "_Utfyllnad"
+
+#: src/image_sidebar.blp:196
+msgid "Current File"
+msgstr "Aktuell fil"
+
+#: src/image_sidebar.blp:199
+msgid "Name"
+msgstr "Namn"
+
+#: src/image_sidebar.blp:200 src/image_sidebar.blp:210
+#: src/image_sidebar.blp:233
+msgid "N/A"
+msgstr "-"
+
+#: src/image_sidebar.blp:208
+msgid "_Location"
+msgstr "_Plats"
+
+#: src/image_sidebar.blp:223
+msgid "Open Folder"
+msgstr "Öppna mapp"
+
+#: src/image_sidebar.blp:232
+msgid "Modified image size"
+msgstr "Ändrad bildstorlek"
+
+#: src/image_sidebar.blp:253
+msgid "Save File"
+msgstr "Spara fil"
+
+#: src/image_sidebar.blp:264
+msgid "Copy to Clipboard"
+msgstr "Kopiera till urklipp"
+
+#: src/image_sidebar.blp:274 src/shortcuts-dialog.blp:34
+msgid "Share Image"
+msgstr "Dela bild"
+
+#: src/image_sidebar.blp:317
+msgid "_Source Snippets"
+msgstr "_Källkodssnuttar"
+
+#: src/image_sidebar.blp:322
+msgid "_Delete Taken Screenshot(s)"
+msgstr "Ta _bort tagna skärmbilder"
+
+#: src/image_sidebar.blp:329 src/welcome_page.blp:115
+msgid "_Preferences"
+msgstr "_Inställningar"
+
+#: src/image_sidebar.blp:334 src/welcome_page.blp:120
+msgid "_Keyboard Shortcuts"
+msgstr "_Tangentbordsgenvägar"
+
+#: src/image_sidebar.blp:339 src/welcome_page.blp:125
+msgid "D_onate to Gradia"
+msgstr "D_onera till Gradia"
+
+#: src/image_sidebar.blp:344 src/welcome_page.blp:130
+msgid "_About Gradia"
+msgstr "_Om Gradia"
+
+#: src/image_stack.blp:24
+msgid "Back"
+msgstr "Bakåt"
+
+#: src/image_stack.blp:92
+msgid "Open Sidebar"
+msgstr "Öppna sidopanel"
+
+#: src/image_stack.blp:108
+msgid "Crop Image"
+msgstr "Beskär bild"
+
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
+#: src/preferences_window.blp:143
+msgid "Text Extraction"
+msgstr "Textextrahering"
+
+#: src/image_stack.blp:140 src/shortcuts-dialog.blp:53
+msgid "Erase Selected"
+msgstr "Ta bort markerade"
+
+#: src/image_stack.blp:158
+msgid "Disable Crop"
+msgstr "Inaktivera beskärning"
+
+#: src/image_stack.blp:187
+msgid "Confirm"
+msgstr "Bekräfta"
+
+#: src/image_stack.blp:188
+msgid "Confirm Crop Selection"
+msgstr "Bekräfta beskärningsmarkering"
+
+#: src/image_stack.blp:229 src/shortcuts-dialog.blp:136
+msgid "Reset Zoom"
+msgstr "Återställ zoomnivå"
+
+#: src/image_stack.blp:253 src/shortcuts-dialog.blp:131
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+#: src/image_stack.blp:263 src/shortcuts-dialog.blp:126
+msgid "Zoom In"
+msgstr "Zooma in"
+
+#: src/image_stack.blp:289 src/shortcuts-dialog.blp:48
+msgid "Redo"
+msgstr "Gör om"
+
+#: src/loaded-image.vala:233
+msgid "Clipboard Image"
+msgstr "Urklippsbild"
+
+#: src/loaded-image.vala:235 src/loaded-image.vala:249
+msgid "Screenshot"
+msgstr "Skärmbild"
+
+#: src/loaded-image.vala:237
+msgid "Generated Image"
+msgstr "Genererad bild"
+
+#: src/loaded-image.vala:247
+msgid "From clipboard"
+msgstr "Från urklipp"
+
+#: src/loaded-image.vala:251
+msgid "Source"
+msgstr "Källa"
+
+#: src/mesh-gradient-dialog.vala:264
+msgid "Mesh Gradient"
+msgstr "Sammansatt gradient"
+
+#: src/mesh-gradient-dialog.vala:289
+msgid "Remove Point"
+msgstr "Ta bort punkt"
+
+#: src/mesh-gradient-dialog.vala:295
+msgid "Point Color"
+msgstr "Punktfärg"
+
+#: src/mesh-gradient-dialog.vala:306
+msgid "Grain"
+msgstr "Grynighet"
+
+#: src/mesh-gradient-dialog.vala:310
+msgid ""
+"Click to add a point, drag to move it and press Delete to remove it. Up to "
+"eight points."
+msgstr ""
+"Klicka för att lägga till en punkt, dra för att flytta den och tryck Delete "
+"för att ta bort den. Upp till åtta punkter."
+
+#: src/ocr_dialog.blp:16
+msgid "Crop image to adjust OCR area"
+msgstr "Beskär bild för att justera OCR-område"
+
+#: src/ocr_dialog.blp:22
+msgid "Select Language"
+msgstr "Välj språk"
+
+#: src/ocr_dialog.blp:57
+msgid "No Text Found"
+msgstr "Ingen text hittades"
+
+#: src/ocr_dialog.blp:58
+msgid "Please make a new selection"
+msgstr "Gör en ny markering"
+
+#: src/ocr_dialog.blp:67
+msgid "Text Extraction Failed"
+msgstr "Textextrahering misslyckades"
+
+#: src/ocr-dialog.vala:63
+msgid "Delete Model"
+msgstr "Ta bort modell"
+
+#: src/ocr-dialog.vala:63
+msgid "Download Model"
+msgstr "Hämta modell"
+
+#: src/ocr-dialog.vala:72
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr "Hämtade ”%s”"
+
+#: src/ocr-dialog.vala:75
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr "Misslyckades med att hämta ”%s”"
+
+#: src/ocr-dialog.vala:87
+msgid "OCR Language Models"
+msgstr "OCR-språkmodeller"
+
+#: src/ocr-dialog.vala:171
+msgid "Copied!"
+msgstr "Kopierad!"
+
+#: src/ocr_model_page.blp:5
 msgid "Language Models"
 msgstr "Språkmodeller"
 
-#: data/ui/preferences/ocr_model_page.blp:21
+#: src/ocr_model_page.blp:21
 msgid "Search languages…"
 msgstr "Sök språk…"
 
-#: data/ui/preferences/ocr_model_page.blp:50
+#: src/ocr_model_page.blp:50
 msgid ""
 "A Language Model is required to use the OCR feature.\n"
 "Using the correct language model improves OCR accuracy."
@@ -421,60 +868,196 @@ msgstr ""
 "En språkmodell krävs för att använda OCR-funktionen.\n"
 "Att använda rätt språkmodell förbättrar OCR-noggrannheten."
 
-#: data/ui/preferences/ocr_model_page.blp:67
+#: src/ocr_model_page.blp:68
 msgid "No Results Found"
 msgstr "Inga resultat hittades"
 
-#: data/ui/preferences/ocr_model_page.blp:68
+#: src/ocr_model_page.blp:69
 msgid "Try a different search term"
 msgstr "Försök använda en annan sökterm"
 
-#: data/ui/preferences/provider_detail_page.blp:56
-#: gradia/overlay/drawing_actions.py:54 gradia/ui/ui_parts.py:110
+#: src/preferences_window.blp:7 src/shortcuts-dialog.blp:175
+msgid "Preferences"
+msgstr "Inställningar"
+
+#: src/preferences_window.blp:11 src/shortcuts-dialog.blp:162
+msgid "General"
+msgstr "Allmänt"
+
+#: src/preferences_window.blp:14
+msgid "Global Shortcuts"
+msgstr "Globala kortkommandon"
+
+#: src/preferences_window.blp:15
+msgid "Set the key combinations in system settings, under “Apps”"
+msgstr ""
+"Ställ in tangentkombinationerna i systeminställningarna, under ”Program”"
+
+#: src/preferences_window.blp:18
+msgid "Screens_hot"
+msgstr "Skärm_bild"
+
+#: src/preferences_window.blp:19
+msgid "Take a screenshot and open it in Gradia"
+msgstr "Ta en skärmbild och öppna den i Gradia"
+
+#: src/preferences_window.blp:24
+msgid "Overla_y"
+msgstr "Överlä_gg"
+
+#: src/preferences_window.blp:25
+msgid "Select and annotate an area directly on the screen"
+msgstr "Välj och kommentera ett område direkt på skärmen"
+
+#: src/preferences_window.blp:31
+msgid "Screenshots"
+msgstr "Skärmbilder"
+
+#: src/preferences_window.blp:34
+msgid "_Recent Directory"
+msgstr "S_enaste katalog"
+
+#: src/preferences_window.blp:36
+msgid "Used for home screen"
+msgstr "Används som hemskärm"
+
+#: src/preferences_window.blp:59
+msgid "_Save Format"
+msgstr "_Sparningsformat"
+
+#: src/preferences_window.blp:61
+msgid "Default format for saved screenshots"
+msgstr "Standardformat för sparade skärmbilder"
+
+#: src/preferences_window.blp:66
+msgid "Closing"
+msgstr "Stängning"
+
+#: src/preferences_window.blp:69
+msgid "_When Exiting"
+msgstr "_Vid avslut"
+
+#: src/preferences_window.blp:74
+msgid "Ask for Confirmation"
+msgstr "Fråga efter bekräftelse"
+
+#: src/preferences_window.blp:75
+msgid "Copy and Close"
+msgstr "Kopiera och stäng"
+
+#: src/preferences_window.blp:76
+msgid "Close Instantly"
+msgstr "Stäng omedelbart"
+
+#: src/preferences_window.blp:82
+msgid "Close _After Copying"
+msgstr "Stäng _efter kopiering"
+
+#: src/preferences_window.blp:84
+msgid "Close the window once the image is copied"
+msgstr "Stäng fönstret då bilden har kopierats"
+
+#: src/preferences_window.blp:88
+msgid "_Overwrite Last Screenshot on Close"
+msgstr "S_kriv över den sista skärmbilden vid stängning"
+
+#: src/preferences_window.blp:90
+msgid "Replace it with the annotated version"
+msgstr "Ersätt den med den kommenterade versionen"
+
+#: src/preferences_window.blp:91
+msgid "Replace last screenshot file with annotated version on close"
+msgstr "Ersätt senaste skärmbildsfilen med kommenterad version vid stängning"
+
+#: src/preferences_window.blp:96
+msgid "_Trash Screenshots on Close"
+msgstr "Stoppa skärmbilder i _papperskorgen vid stängning"
+
+#: src/preferences_window.blp:98
+msgid "Automatically move screenshots taken from within the app to trash"
+msgstr ""
+"Flytta automatiskt skärmbilder som tagits inifrån programmet till "
+"papperskorgen"
+
+#: src/preferences_window.blp:99
+msgid "Trash screenshots on app close"
+msgstr "Flytta skärmbilder till papperskorgen vid stängning av programmet"
+
+#: src/preferences_window.blp:105
+msgid "Image Upload Providers"
+msgstr "Bildsändningsleverantörer"
+
+#: src/preferences_window.blp:106
+msgid "Connect to your favorite upload providers, or create a link yourself"
+msgstr ""
+"Anslut till dina favoritsändningsleverantörer, eller skapa själv en länk"
+
+#: src/preferences_window.blp:109
+msgid "_Provider"
+msgstr "_Leverantör"
+
+#: src/preferences_window.blp:120 src/preferences-window.vala:58
+msgid "None Selected"
+msgstr "Ingen vald"
+
+#: src/preferences_window.blp:134
+msgid "_Confirm on Upload"
+msgstr "_Bekräfta vid sändning"
+
+#: src/preferences_window.blp:136 src/preferences_window.blp:137
+msgid "Ask for confirmation before running the upload command"
+msgstr "Fråga om bekräftelse innan sändkommandot körs"
+
+#: src/preferences_window.blp:147
+msgid "_Language Models"
+msgstr "S_pråkmodeller"
+
+#: src/preferences_window.blp:149
+msgid "Download Models to improve per-language accuracy"
+msgstr "Hämta modeller för att förbättra noggrannheten per språk"
+
+#: src/preferences-window.vala:109
+msgid "Take screenshots with a keyboard shortcut"
+msgstr "Ta skärmbilder med en tangentbordsgenväg"
+
+#: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
+#: src/tool-config.vala:44
 msgid "Select"
 msgstr "Välj"
 
-#: data/ui/preferences/provider_detail_page.blp:63
+#: src/provider_detail_page.blp:63
 msgid "About"
 msgstr "Om"
 
-#: data/ui/preferences/provider_detail_page.blp:66
+#: src/provider_detail_page.blp:66
 msgid "Homepage"
 msgstr "Webbsida"
 
-#: data/ui/preferences/provider_detail_page.blp:83
+#: src/provider_detail_page.blp:83
 msgid "Terms of Service"
 msgstr "Användningsvillkor"
 
-#: data/ui/preferences/provider_detail_page.blp:101
+#: src/provider_detail_page.blp:101
 msgid "Features"
 msgstr "Funktioner"
 
-#: data/ui/preferences/provider_list_page.blp:5
+#: src/provider_list_page.blp:5
 msgid "Choose a Provider"
 msgstr "Välj en leverantör"
 
-#: data/ui/preferences/provider_list_page.blp:12
+#: src/provider_list_page.blp:12
 msgid "Loading"
 msgstr "Läser in"
 
-#: data/ui/preferences/provider_list_page.blp:26
-msgid "Error"
-msgstr "Fel"
-
-#: data/ui/preferences/provider_list_page.blp:40
-msgid "An error occurred"
-msgstr "Ett fel inträffade"
-
-#: data/ui/preferences/provider_list_page.blp:41
-msgid "Please try again later"
-msgstr "Försök igen senare"
-
-#: data/ui/preferences/provider_list_page.blp:50
+#: src/provider_list_page.blp:26
 msgid "Providers"
 msgstr "Leverantörer"
 
-#: data/ui/preferences/provider_list_page.blp:57
+#: src/provider_list_page.blp:38
+msgid "Failed to Load Providers"
+msgstr "Misslyckades med att läsa in leverantörer"
+
+#: src/provider_list_page.blp:46
 msgid ""
 "Select a third party image upload provider. These have their own terms and "
 "conditions."
@@ -482,755 +1065,367 @@ msgstr ""
 "Välj en tredjepartsleverantör att sända bilder till. Dessa har sina egna "
 "regler och villkor."
 
-#: data/ui/preferences/screenshot_guide_page.blp:6
-msgid "Screenshot Shortcut Guide"
-msgstr "Kortkommandoguide för skärmbilder"
-
-#: data/ui/preferences/screenshot_guide_page.blp:32
-msgid "Shortcut Setup Instructions"
-msgstr "Konfigurationsinstruktioner för kortkommandon"
-
-#: data/ui/preferences/screenshot_guide_page.blp:45
-msgid ""
-"If you'd like the app to <b>open automatically</b> after taking a "
-"screenshot, you can set up a custom keyboard shortcut:\n"
-"\n"
-"<b>Steps:</b>\n"
-"1. Go to <b>Settings</b> → <b>Keyboard</b> → <b>View and Customize "
-"Shortcuts</b> → <b>Custom Shortcuts</b>.\n"
-"2. Click the <b>+</b> button to create a new shortcut.\n"
-"3. Set the <b>Name</b> to something like <i>Open Gradia with Screenshot</"
-"i>.\n"
-"4. For the <b>Command</b>, copy one of the commands below:"
-msgstr ""
-"Om du vill att programmet ska <b>öppna automatiskt</b> då en skärmbild "
-"tagits kan du konfigurera en anpassad tangentbordsgenväg:\n"
-"\n"
-"<b>Steg:</b>\n"
-"1. Gå till <b>Inställningar</b> → <b>Tangentbord</b> → <b>Visa och anpassa "
-"kortkommandon</b> → <b>Anpassade kortkommandon</b>.\n"
-"2. Klicka på knappen <b>+</b> för att skapa ett nytt kortkommando.\n"
-"3. Sätt <b>Namn</b> till något som <i>Öppna Gradia med skärmbild</i>.\n"
-"4. För <b>Kommando</b>, kopiera ett av kommandona nedan:"
-
-#: data/ui/preferences/screenshot_guide_page.blp:61
-msgid "Interactive Screenshot"
-msgstr "Interaktiv skärmbild"
-
-#: data/ui/preferences/screenshot_guide_page.blp:68
-msgid "Allows you to select an area to screenshot"
-msgstr "Låter dig välja ett område att ta en skärmbild av"
-
-#: data/ui/preferences/screenshot_guide_page.blp:79
-#: data/ui/preferences/screenshot_guide_page.blp:106
-#: data/ui/preferences/screenshot_guide_page.blp:145
-msgid "Copy to clipboard"
-msgstr "Kopiera till urklipp"
-
-#: data/ui/preferences/screenshot_guide_page.blp:88
-msgid "Full Screen Screenshot"
-msgstr "Skärmbild av hela skärmen"
-
-#: data/ui/preferences/screenshot_guide_page.blp:95
-msgid "Takes a screenshot of all screens instantly"
-msgstr "Tar omedelbart en skärmbild av alla skärmar"
-
-#: data/ui/preferences/screenshot_guide_page.blp:110
-msgid ""
-"5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> should "
-"be free by default)."
-msgstr ""
-"5. Tilldela en tangentbordsgenväg som du väljer (<tt>Ctrl + Print</tt> bör "
-"vara ledigt som standard)."
-
-#: data/ui/preferences/screenshot_guide_page.blp:127
-msgid "Delayed Screenshot"
-msgstr "Fördröjd skärmbild"
-
-#: data/ui/preferences/screenshot_guide_page.blp:134
-msgid "Delay the capture by a given duration (in milliseconds)."
-msgstr "Fördröj tagningen med en angiven längd (i millisekunder)."
-
-#: data/ui/preferences_window.blp:7 gradia/ui/ui_parts.py:137
-msgid "Preferences"
-msgstr "Inställningar"
-
-#: data/ui/preferences_window.blp:11 gradia/ui/ui_parts.py:134
-msgid "General"
-msgstr "Allmänt"
-
-#: data/ui/preferences_window.blp:14
-msgid "Screenshots"
-msgstr "Skärmbilder"
-
-#: data/ui/preferences_window.blp:17
-msgid "_Recent Directory"
-msgstr "S_enaste katalog"
-
-#: data/ui/preferences_window.blp:19
-msgid "Used for home screen"
-msgstr "Används som hemskärm"
-
-#: data/ui/preferences_window.blp:45
-msgid "_Screenshot Shortcut"
-msgstr "_Skärmbildskortkommando"
-
-#: data/ui/preferences_window.blp:51
-msgid "Save Options"
-msgstr "Sparningsalternativ"
-
-#: data/ui/preferences_window.blp:54
-msgid "_Image Format"
-msgstr "_Bildformat"
-
-#: data/ui/preferences_window.blp:56
-msgid "Default format for saved screenshots"
-msgstr "Standardformat för sparade skärmbilder"
-
-#: data/ui/preferences_window.blp:61
-msgid "Closing"
-msgstr "Stängning"
-
-#: data/ui/preferences_window.blp:64
-msgid "_When Exiting"
-msgstr "_Vid avslut"
-
-#: data/ui/preferences_window.blp:69
-msgid "_Overwrite Last Screenshot on Close"
-msgstr "S_kriv över den sista skärmbilden vid stängning"
-
-#: data/ui/preferences_window.blp:71
-msgid "Replace it with the annotated version"
-msgstr "Ersätt den med den kommenterade versionen"
-
-#: data/ui/preferences_window.blp:72
-msgid "Replace last screenshot file with annotated version on close"
-msgstr "Ersätt senaste skärmbildsfilen med kommenterad version vid stängning"
-
-#: data/ui/preferences_window.blp:77
-msgid "_Trash Screenshots on Close"
-msgstr "Stoppa skärmbilder i _papperskorgen vid stängning"
-
-#: data/ui/preferences_window.blp:79
-msgid "Automatically move screenshots taken from within the app to trash"
-msgstr ""
-"Flytta automatiskt skärmbilder som tagits inifrån programmet till "
-"papperskorgen"
-
-#: data/ui/preferences_window.blp:80
-msgid "Trash screenshots on app close"
-msgstr "Flytta skärmbilder till papperskorgen vid stängning av programmet"
-
-#: data/ui/preferences_window.blp:86
-msgid "Image Upload Providers"
-msgstr "Bildsändningsleverantörer"
-
-#: data/ui/preferences_window.blp:87
-msgid "Connect to your favorite upload providers, or create a link yourself"
-msgstr ""
-"Anslut till dina favoritsändningsleverantörer, eller skapa själv en länk"
-
-#: data/ui/preferences_window.blp:90
-msgid "_Provider"
-msgstr "_Leverantör"
-
-#: data/ui/preferences_window.blp:101
-#: gradia/ui/preferences/preferences_window.py:80
-msgid "None Selected"
-msgstr "Ingen vald"
-
-#: data/ui/preferences_window.blp:115
-msgid "_Confirm on Upload"
-msgstr "_Bekräfta vid sändning"
-
-#: data/ui/preferences_window.blp:117 data/ui/preferences_window.blp:118
-msgid "Ask for confirmation before running the upload command"
-msgstr "Fråga om bekräftelse innan sändkommandot körs"
-
-#: data/ui/preferences_window.blp:128
-msgid "_Language Models"
-msgstr "S_pråkmodeller"
-
-#: data/ui/preferences_window.blp:130
-msgid "Download Models to improve per-language accuracy"
-msgstr "Hämta modeller för att förbättra noggrannheten per språk"
-
-#: data/ui/recent_picker.blp:27
-msgid "Screenshot Folder Not Found"
-msgstr "Skärmbildmapp kunde inte hittas"
-
-#: data/ui/recent_picker.blp:35
-msgid "Please set it in the Preferences menu"
-msgstr "Ange den i inställningsmenyn"
-
-#: data/ui/selectors/gradient_selector.blp:6
-msgid "Gradient Background"
-msgstr "Gradientbakgrund"
-
-#: data/ui/selectors/gradient_selector.blp:11
-msgid "Open Step Dialog"
-msgstr "Öppna stegdialog"
-
-#: data/ui/selectors/gradient_selector.blp:14
-msgid "Gradient Presets"
-msgstr "Gradientförinställningar"
-
-#: data/ui/selectors/gradient_selector.blp:50
-msgid "Linear"
-msgstr "Linjär"
-
-#: data/ui/selectors/gradient_selector.blp:55
-msgid "Radial"
-msgstr "Radiell"
-
-#: data/ui/selectors/gradient_selector.blp:60
-msgid "Conic"
-msgstr "Konisk"
-
-#: data/ui/selectors/gradient_selector.blp:103
-msgid "Remove Selected Color Step"
-msgstr "Ta bort valt färgsteg"
-
-#: data/ui/selectors/image_selector.blp:5
-msgid "Image Background"
-msgstr "Bildbakgrund"
-
-#: data/ui/selectors/image_selector.blp:9
-msgid "Image Presets"
-msgstr "Bildförinställningar"
-
-#: data/ui/selectors/image_selector.blp:13
-msgid "Select Image"
-msgstr "Välj bild"
-
-#: data/ui/selectors/image_selector.blp:42
-msgid "Select an Image"
-msgstr "Välj en bild"
-
-#: data/ui/selectors/image_selector.blp:47
-msgid "Supported Image Formats"
-msgstr "Bildformat som stöds"
-
-#: data/ui/selectors/solid_selector.blp:5
-msgid "Solid Color Background"
-msgstr "Enfärgad bakgrund"
-
-#: data/ui/welcome_page.blp:42
-msgid "Enhance an Image"
-msgstr "Förbättra en bild"
-
-#: data/ui/welcome_page.blp:43
-msgid "Drag and drop one here"
-msgstr "Dra och släpp en här"
-
-#: data/ui/welcome_page.blp:61
-msgid "Take a Screenshot…"
-msgstr "Ta en skärmbild…"
-
-#: data/ui/welcome_page.blp:74
-msgid "Open Image…"
-msgstr "Öppna bild…"
-
-# TODO: Duplicate in source
-#: data/ui/welcome_page.blp:104
-msgid "_D_onate to Gradia"
-msgstr "D_onera till Gradia"
-
-#: gradia/app_constants.py:26
-msgid "Red Flame"
-msgstr "Röd flamma"
-
-#: gradia/app_constants.py:32
-msgid "Sunset Orange"
-msgstr "Solnedgångsorange"
-
-#: gradia/app_constants.py:38
-msgid "Golden Hour"
-msgstr "Gyllene timmen"
-
-#: gradia/app_constants.py:44
-msgid "Mint Fresh"
-msgstr "Mintfräsch"
-
-#: gradia/app_constants.py:50
-msgid "Ocean Breeze"
-msgstr "Havsbris"
-
-#: gradia/app_constants.py:56
-msgid "Purple Dream"
-msgstr "Lila dröm"
-
-#: gradia/app_constants.py:74
-msgid "PNG Image (*.png)"
-msgstr "PNG-bild (*.png)"
-
-#: gradia/app_constants.py:81
-msgid "JPEG Image (*.jpg)"
-msgstr "JPEG-bild (*.jpg)"
-
-#: gradia/app_constants.py:88
-msgid "WebP Image (*.webp)"
-msgstr "WebP-bild (*.webp)"
-
-#: gradia/backend/tool_config.py:214 gradia/backend/tool_config.py:223
-#: gradia/backend/tool_config.py:334 gradia/graphics/solid.py:190
-#: gradia/ui/widget/quick_color_picker.py:24
-msgid "Red"
-msgstr "Röd"
-
-#: gradia/backend/tool_config.py:215 gradia/backend/tool_config.py:224
-#: gradia/backend/tool_config.py:335 gradia/graphics/solid.py:193
-#: gradia/ui/widget/quick_color_picker.py:25
-msgid "Green"
-msgstr "Grön"
-
-#: gradia/backend/tool_config.py:216 gradia/backend/tool_config.py:225
-#: gradia/backend/tool_config.py:336 gradia/graphics/solid.py:194
-#: gradia/ui/widget/quick_color_picker.py:26
-msgid "Blue"
-msgstr "Blå"
-
-#: gradia/backend/tool_config.py:217 gradia/backend/tool_config.py:226
-#: gradia/backend/tool_config.py:337 gradia/graphics/solid.py:192
-#: gradia/ui/widget/quick_color_picker.py:27
-msgid "Yellow"
-msgstr "Gul"
-
-#: gradia/backend/tool_config.py:218 gradia/backend/tool_config.py:228
-#: gradia/graphics/solid.py:201 gradia/ui/widget/quick_color_picker.py:28
-msgid "Black"
-msgstr "Svart"
-
-#: gradia/backend/tool_config.py:219 gradia/backend/tool_config.py:227
-#: gradia/backend/tool_config.py:339 gradia/graphics/solid.py:200
-#: gradia/ui/widget/quick_color_picker.py:29
-msgid "White"
-msgstr "Vit"
-
-#: gradia/backend/tool_config.py:229 gradia/graphics/solid.py:203
-#: gradia/ui/widget/quick_color_picker.py:33
-msgid "Transparent"
-msgstr "Transparent"
-
-#: gradia/backend/tool_config.py:338 gradia/graphics/solid.py:195
-msgid "Purple"
-msgstr "Lila"
-
-#: gradia/graphics/solid.py:130 gradia/ui/widget/quick_color_picker.py:103
-msgid "More Colors"
-msgstr "Fler färger"
-
-#: gradia/graphics/solid.py:191
-msgid "Orange"
-msgstr "Orange"
-
-#: gradia/graphics/solid.py:196
-msgid "Pastel Pink"
-msgstr "Pastellrosa"
-
-#: gradia/graphics/solid.py:197
-msgid "Pastel Yellow"
-msgstr "Pastellgul"
-
-#: gradia/graphics/solid.py:198
-msgid "Pastel Green"
-msgstr "Pastellgrön"
-
-#: gradia/graphics/solid.py:199
-msgid "Pastel Cyan"
-msgstr "Pastellcyan"
-
-#: gradia/graphics/solid.py:202
-msgid "Gray"
-msgstr "Grå"
-
-#: gradia/overlay/crop_overlay.py:36
-#: gradia/ui/widget/background_aspect_ratio_selector.py:52
-msgid "_Aspect Ratio"
-msgstr "_Bildförhållande"
-
-#: gradia/overlay/drawing_actions.py:48 gradia/ui/ui_parts.py:111
-msgid "Pen"
-msgstr "Penna"
-
-#: gradia/overlay/drawing_actions.py:49 gradia/ui/ui_parts.py:114
-msgid "Arrow"
-msgstr "Pil"
-
-#: gradia/overlay/drawing_actions.py:50 gradia/ui/ui_parts.py:113
-msgid "Line"
-msgstr "Linje"
-
-#: gradia/overlay/drawing_actions.py:51 gradia/ui/ui_parts.py:115
-msgid "Rectangle"
-msgstr "Rektangel"
-
-#: gradia/overlay/drawing_actions.py:52 gradia/ui/ui_parts.py:116
-msgid "Oval"
-msgstr "Oval"
-
-#: gradia/overlay/drawing_actions.py:53 gradia/ui/ui_parts.py:112
-msgid "Text"
-msgstr "Text"
-
-#: gradia/overlay/drawing_actions.py:55 gradia/ui/ui_parts.py:117
-msgid "Highlighter"
-msgstr "Märkpenna"
-
-#: gradia/overlay/drawing_actions.py:56 gradia/ui/ui_parts.py:118
-msgid "Censor"
-msgstr "Censur"
-
-#: gradia/overlay/drawing_actions.py:57 gradia/ui/ui_parts.py:119
-msgid "Number"
-msgstr "Tal"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:33
-msgid "No screenshots to delete"
-msgstr "Inga skärmbilder att ta bort"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:55
-msgid "Trash"
-msgstr "Papperskorg"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:87
-msgid "Trash Screenshot?"
-msgstr "Stoppa skärmbild i papperskorgen?"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:88
-msgid "Are you sure you want to trash the following file?"
-msgstr "Är du säker att du vill flytta följande fil till papperskorgen?"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:90
-msgid "Trash Screenshots?"
-msgstr "Stoppa skärmbilder i papperskorgen?"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:91
-msgid "Are you sure you want to trash the following files?"
-msgstr "Är du säker att du vill flytta följande filer till papperskorgen?"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:101
-msgid "Screenshot moved to trash"
-msgstr "Skärmbild flyttad till papperskorgen"
-
-#: gradia/ui/dialog/delete_screenshots_dialog.py:103
-msgid "Screenshots moved to trash"
-msgstr "Skärmbilder flyttade till papperskorgen"
-
-#: gradia/ui/dialog/ocr_dialog.py:113
-#: gradia/ui/preferences/preferences_window.py:152
-#: gradia/ui/preferences/preferences_window.py:245
-msgid "Copied!"
-msgstr "Kopierad!"
-
-#: gradia/ui/image_creation/source_image_generator.py:554
-msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
-msgstr "Källkodssnutt från %Y-%m-%d %H-%M-%S"
-
-#: gradia/ui/image_exporters.py:103
-msgid "Edit"
-msgstr "Redigera"
-
-#: gradia/ui/image_exporters.py:106
-msgid "Enhanced Screenshot"
-msgstr "Förbättrad skärmbild"
-
-#: gradia/ui/image_exporters.py:145
-msgid "Save Image As"
-msgstr "Spara bild som"
-
-#: gradia/ui/image_exporters.py:174
-msgid "Unsupported image file extension"
-msgstr "Bildfiländelsen stöds inte"
-
-#: gradia/ui/image_exporters.py:183
-msgid "Image Saved"
-msgstr "Bild sparad"
-
-#: gradia/ui/image_exporters.py:185
-msgid "Export Failed"
-msgstr "Export misslyckades"
-
-#: gradia/ui/image_exporters.py:269
-msgid "No processed image available"
-msgstr "Ingen bearbetad bild tillgänglig"
-
-#: gradia/ui/image_exporters.py:295 gradia/ui/image_exporters.py:477
-msgid "Image Copied"
-msgstr "Bild kopierad"
-
-#: gradia/ui/image_exporters.py:298 gradia/ui/image_exporters.py:305
-msgid "Failed to copy image to clipboard"
-msgstr "Misslyckades med att kopiera bild till urklipp"
-
-#: gradia/ui/image_exporters.py:319
-msgid "Link generated successfully"
-msgstr "Länk genererad"
-
-#: gradia/ui/image_exporters.py:320
-msgid "Open Link"
-msgstr "Öppna länk"
-
-#: gradia/ui/image_exporters.py:357
-msgid "Custom command failed: "
-msgstr "Anpassat kommando misslyckades: "
-
-#: gradia/ui/image_exporters.py:363
-msgid "Warning: "
-msgstr "Varning: "
-
-#: gradia/ui/image_exporters.py:374
-msgid "Result copied to clipboard"
-msgstr "Resultat kopierat till urklipp"
-
-#: gradia/ui/image_exporters.py:376
-msgid "No output from command"
-msgstr "Inga utdata från kommando"
-
-#: gradia/ui/image_exporters.py:379
-msgid "Failed to run custom export command"
-msgstr "Misslyckades med att köra anpassat exportkommando"
-
-#: gradia/ui/image_exporters.py:425 gradia/ui/image_exporters.py:452
-msgid "Close Operation Failed"
-msgstr "Stängningsåtgärd misslyckades"
-
-#: gradia/ui/image_exporters.py:425 gradia/ui/image_exporters.py:452
-msgid "Failed to export image"
-msgstr "Misslyckades med att exportera bild"
-
-#: gradia/ui/image_exporters.py:478
-msgid "You can now paste it from the clipboard."
-msgstr "Du kan nu klistra in den från urklipp."
-
-#: gradia/ui/image_loaders.py:87 gradia/ui/image_loaders.py:98
-#: gradia/ui/image_loaders.py:111
-msgid "Not a supported image format"
-msgstr "Bildformatet stöds inte"
-
-#: gradia/ui/image_loaders.py:122
-msgid "URL is not a supported image format"
-msgstr "URL är inte ett bildformat som stöds"
-
-#: gradia/ui/image_loaders.py:131
-msgid "Failed to load image from URL."
-msgstr "Misslyckades med att läsa in bild från URL."
-
-#: gradia/ui/image_loaders.py:143
-msgid "Image Files"
-msgstr "Bildfiler"
-
-#: gradia/ui/image_loaders.py:248 gradia/ui/image_loaders.py:263
-msgid "Failed to take screenshot"
-msgstr "Misslyckades med att ta skärmbild"
-
-#: gradia/ui/image_loaders.py:278
-msgid "Screenshot cancelled"
-msgstr "Skärmbild avbruten"
-
-#: gradia/ui/image_loaders.py:293 gradia/ui/image_loaders.py:316
-msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
-msgstr "Redigerad skärmbild från %Y-%m-%d %H-%M-%S"
-
-#: gradia/ui/image_loaders.py:300 gradia/ui/image_loaders.py:323
-msgid "Screenshot captured!"
-msgstr "Skärmbild tagen!"
-
-#: gradia/ui/image_loaders.py:307
-msgid "Failed to process screenshot"
-msgstr "Misslyckades med att bearbeta skärmbild"
-
-#: gradia/ui/image_loaders.py:327
-msgid "Failed to load screenshot"
-msgstr "Misslyckades med att läsa in skärmbild"
-
-#: gradia/ui/image_loaders.py:391
-msgid "Source snippet Generated!"
-msgstr "Källkodsnutt genererad!"
-
-#: gradia/ui/preferences/ocr_model_page.py:113
-msgid "Downloaded '{}' Successfully"
-msgstr "Hämtade ”{}”"
-
-#: gradia/ui/preferences/ocr_model_page.py:119
-msgid "Failed to Download '{}'"
-msgstr "Misslyckades med att hämta ”{}”"
-
-#: gradia/ui/preferences/preferences_window.py:114
-msgid "Ask for Confirmation"
-msgstr "Fråga efter bekräftelse"
-
-#: gradia/ui/preferences/preferences_window.py:115
-msgid "Copy and Close "
-msgstr "Kopiera och stäng "
-
-#: gradia/ui/preferences/preferences_window.py:116
-msgid "Close Instantly"
-msgstr "Stäng omedelbart"
-
-#: gradia/ui/preferences/provider_selection_window.py:133
+#: src/provider-pages.vala:89
 msgid "_Custom Provider"
 msgstr "_Anpassad leverantör"
 
-#: gradia/ui/preferences/provider_selection_window.py:134
-#: gradia/ui/provider_selection_window.py:134
+#: src/provider-pages.vala:90
 msgid "Create your own custom upload command"
 msgstr "Skapa ditt egna anpassade sändkommando"
 
-#: gradia/ui/preferences/provider_selection_window.py:303
-#: gradia/ui/provider_selection_window.py:302
+#: src/provider-pages.vala:197
 msgid "Custom"
 msgstr "Anpassat"
 
-#: gradia/ui/ui_parts.py:32
-msgid "Make your images ready for all"
-msgstr "Gör dina bilder redo för alla"
+#: src/quick-color-picker.vala:9 src/selectors.vala:19 src/tool-layout.vala:17
+#: src/tool-layout.vala:28 src/tool-layout.vala:77
+msgid "Red"
+msgstr "Röd"
 
-#. Translators: This is a place to put your credits (formats: "Name https://example.com" or "Name <email@example.com>", no quotes) and is not meant to be translated literally.
-#: gradia/ui/ui_parts.py:45
-msgid "translator-credits"
-msgstr ""
-"Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
-"\n"
-"Skicka synpunkter på översättningen till\n"
-"<tp-sv@listor.tp-sv.se>."
+#: src/quick-color-picker.vala:10 src/selectors.vala:22 src/tool-layout.vala:18
+#: src/tool-layout.vala:29 src/tool-layout.vala:78
+msgid "Green"
+msgstr "Grön"
 
-#: gradia/ui/ui_parts.py:51
-msgid "Code and Design Borrowed from"
-msgstr "Kod och design lånad från"
+#: src/quick-color-picker.vala:11 src/selectors.vala:23 src/tool-layout.vala:19
+#: src/tool-layout.vala:30 src/tool-layout.vala:79
+msgid "Blue"
+msgstr "Blå"
 
-#: gradia/ui/ui_parts.py:63
-msgid "Image Sources"
-msgstr "Bildkällor"
+#: src/quick-color-picker.vala:12 src/selectors.vala:21 src/tool-layout.vala:20
+#: src/tool-layout.vala:31 src/tool-layout.vala:80
+msgid "Yellow"
+msgstr "Gul"
 
-#: gradia/ui/ui_parts.py:98
-msgid "File Actions"
-msgstr "Filåtgärder"
+#: src/quick-color-picker.vala:13 src/selectors.vala:30 src/tool-layout.vala:21
+#: src/tool-layout.vala:33
+msgid "Black"
+msgstr "Svart"
 
-#: gradia/ui/ui_parts.py:101
-msgid "Save to File"
-msgstr "Spara till fil"
+#: src/quick-color-picker.vala:14 src/selectors.vala:29 src/tool-layout.vala:22
+#: src/tool-layout.vala:32 src/tool-layout.vala:82
+msgid "White"
+msgstr "Vit"
 
-#: gradia/ui/ui_parts.py:102
-msgid "Copy Image to Clipboard"
-msgstr "Kopiera bild till urklipp"
+#: src/quick-color-picker.vala:17 src/selectors.vala:32 src/tool-layout.vala:34
+msgid "Transparent"
+msgstr "Transparent"
 
-#: gradia/ui/ui_parts.py:103
-msgid "Paste From Clipboard"
-msgstr "Klistra in från urklipp"
-
-#: gradia/ui/ui_parts.py:106
-msgid "Annotations"
-msgstr "Kommentarer"
-
-#: gradia/ui/ui_parts.py:121
-msgid "Cropping"
-msgstr "Beskärning"
-
-#: gradia/ui/ui_parts.py:122
-msgid "Toggle Crop Mode"
-msgstr "Växla beskärningsläge"
-
-#: gradia/ui/ui_parts.py:123
-msgid "Reset Crop"
-msgstr "Återställ beskärning"
-
-#: gradia/ui/ui_parts.py:125
-msgid "Zooming"
-msgstr "Zoomning"
-
-#: gradia/ui/ui_parts.py:129
-msgid "Pan Left"
-msgstr "Panorera åt vänster"
-
-#: gradia/ui/ui_parts.py:130
-msgid "Pan Right"
-msgstr "Panorera åt höger"
-
-#: gradia/ui/ui_parts.py:131
-msgid "Pan Up"
-msgstr "Panorera uppåt"
-
-#: gradia/ui/ui_parts.py:132
-msgid "Pan Down"
-msgstr "Panorera nedåt"
-
-#: gradia/ui/ui_parts.py:135
-msgid "Toggle Sidebar"
-msgstr "Växla sidopanel"
-
-#: gradia/ui/ui_parts.py:136
-msgid "Keyboard Shortcuts"
-msgstr "Tangentbordsgenvägar"
-
-#: gradia/ui/ui_parts.py:138
-msgid "Open Source Snippets"
-msgstr "Öppna källkodssnuttar"
-
-#: gradia/ui/ui_parts.py:139
-msgid "Delete Taken Screenshots"
-msgstr "Ta bort tagna skärmbilder"
-
-#: gradia/ui/widget/aspect_ratio_button.py:26
-msgid "Aspect Ratio"
-msgstr "Bildförhållande"
-
-#: gradia/ui/widget/aspect_ratio_button.py:38
-msgid "Free"
-msgstr "Fritt"
-
-#: gradia/ui/widget/aspect_ratio_button.py:39
-msgid "Square"
-msgstr "Kvadratiskt"
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:113
-msgid "Custom Ratio"
-msgstr "Anpassat bildförhållande"
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:121
-msgid "Width"
-msgstr "Bredd"
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:137
-msgid "Height"
-msgstr "Höjd"
-
-#: gradia/ui/widget/background_aspect_ratio_selector.py:153
-msgid "Set"
-msgstr "Ställ in"
-
-#: gradia/ui/widget/toggle_group.py:47
-msgid "_None"
-msgstr "_Ingen"
-
-#: gradia/ui/widget/toggle_group.py:48
-msgid "_Solid"
-msgstr "_Enfärgad"
-
-#: gradia/ui/widget/toggle_group.py:49
-msgid "_Gradient"
-msgstr "_Gradient"
-
-#: gradia/ui/widget/toggle_group.py:50
-msgid "_Image"
-msgstr "_Bild"
-
-#: gradia/ui/widget/quick_color_picker.py:108
+#: src/quick-color-picker.vala:22
 msgid "Choose Color"
 msgstr "Välj färg"
 
-#: gradia/ui/window.py:485
+#: src/quick-color-picker.vala:142 src/selectors.vala:44
+msgid "More Colors…"
+msgstr "Fler färger…"
+
+#: src/recent_picker.blp:27
+msgid "Screenshot Folder Not Found"
+msgstr "Skärmbildmapp kunde inte hittas"
+
+#: src/recent_picker.blp:35
+msgid "Please set it in the Preferences menu"
+msgstr "Ange den i inställningsmenyn"
+
+#: src/recent_picker.blp:40
+msgid "Open Preferences"
+msgstr "Öppna inställningar"
+
+#: src/selectors.vala:20
+msgid "Orange"
+msgstr "Orange"
+
+#: src/selectors.vala:24 src/tool-layout.vala:81
+msgid "Purple"
+msgstr "Lila"
+
+#: src/selectors.vala:25
+msgid "Pastel Pink"
+msgstr "Pastellrosa"
+
+#: src/selectors.vala:26
+msgid "Pastel Yellow"
+msgstr "Pastellgul"
+
+#: src/selectors.vala:27
+msgid "Pastel Green"
+msgstr "Pastellgrön"
+
+#: src/selectors.vala:28
+msgid "Pastel Cyan"
+msgstr "Pastellcyan"
+
+#: src/selectors.vala:31
+msgid "Gray"
+msgstr "Grå"
+
+#: src/shortcuts-dialog.blp:6
+msgid "File Actions"
+msgstr "Filåtgärder"
+
+#: src/shortcuts-dialog.blp:19
+msgid "Save to File"
+msgstr "Spara till fil"
+
+#: src/shortcuts-dialog.blp:24
+msgid "Copy Image to Clipboard"
+msgstr "Kopiera bild till urklipp"
+
+#: src/shortcuts-dialog.blp:29
+msgid "Paste From Clipboard"
+msgstr "Klistra in från urklipp"
+
+#: src/shortcuts-dialog.blp:40
+msgid "Annotations"
+msgstr "Kommentarer"
+
+#: src/shortcuts-dialog.blp:63 src/tool-config.vala:39
+msgid "Pen"
+msgstr "Penna"
+
+#: src/shortcuts-dialog.blp:68 src/tool-config.vala:43
+msgid "Text"
+msgstr "Text"
+
+#: src/shortcuts-dialog.blp:78 src/tool-config.vala:41
+msgid "Rectangle"
+msgstr "Rektangel"
+
+#: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
+msgid "Oval"
+msgstr "Oval"
+
+#: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
+msgid "Smart Highlighter"
+msgstr "Smart märkpenna"
+
+#: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
+msgid "Censor"
+msgstr "Censur"
+
+#: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
+msgid "Number"
+msgstr "Tal"
+
+#: src/shortcuts-dialog.blp:103 src/tool-config.vala:47
+msgid "Spotlight"
+msgstr "Spotlight"
+
+#: src/shortcuts-dialog.blp:109
+msgid "Cropping"
+msgstr "Beskärning"
+
+#: src/shortcuts-dialog.blp:112
+msgid "Toggle Crop Mode"
+msgstr "Växla beskärningsläge"
+
+#: src/shortcuts-dialog.blp:117
+msgid "Reset Crop"
+msgstr "Återställ beskärning"
+
+#: src/shortcuts-dialog.blp:123
+msgid "Zooming"
+msgstr "Zoomning"
+
+#: src/shortcuts-dialog.blp:141
+msgid "Pan Left"
+msgstr "Panorera åt vänster"
+
+#: src/shortcuts-dialog.blp:146
+msgid "Pan Right"
+msgstr "Panorera åt höger"
+
+#: src/shortcuts-dialog.blp:151
+msgid "Pan Up"
+msgstr "Panorera uppåt"
+
+#: src/shortcuts-dialog.blp:156
+msgid "Pan Down"
+msgstr "Panorera nedåt"
+
+#: src/shortcuts-dialog.blp:165
+msgid "Toggle Sidebar"
+msgstr "Växla sidopanel"
+
+#: src/shortcuts-dialog.blp:170
+msgid "Keyboard Shortcuts"
+msgstr "Tangentbordsgenvägar"
+
+#: src/shortcuts-dialog.blp:180
+msgid "Open Source Snippets"
+msgstr "Öppna källkodssnuttar"
+
+#: src/shortcuts-dialog.blp:185
+msgid "Delete Taken Screenshots"
+msgstr "Ta bort tagna skärmbilder"
+
+#: src/solid_selector.blp:5
+msgid "Solid Color Background"
+msgstr "Enfärgad bakgrund"
+
+#: src/tool-config.vala:85
+msgid "Rainbow pen"
+msgstr "Regnbågspenna"
+
+#: src/tool-config.vala:86
+msgid "Neon pen"
+msgstr "Neonpenna"
+
+#: src/tool-config.vala:87
+msgid "Pepper pen"
+msgstr "Paprikapenna"
+
+#: src/tool-config.vala:88
+msgid "Heart pen"
+msgstr "Hjärtpenna"
+
+#: src/tool-config.vala:89
+msgid "Sparkle pen"
+msgstr "Glitterpenna"
+
+#: src/tool-config.vala:90
+msgid "Party pen"
+msgstr "Partypenna"
+
+#: src/tool-config.vala:91
+msgid "Normal pen"
+msgstr "Normal penna"
+
+#: src/welcome_page.blp:48
+msgid "Enhance an Image"
+msgstr "Förbättra en bild"
+
+#: src/welcome_page.blp:49
+msgid "Drag and drop one here"
+msgstr "Dra och släpp en här"
+
+#: src/welcome_page.blp:67
+msgid "Take a Screenshot…"
+msgstr "Ta en skärmbild…"
+
+#: src/welcome_page.blp:80
+msgid "Open Image…"
+msgstr "Öppna bild…"
+
+#: src/welcome_page.blp:102
+msgid "Drop Image Here"
+msgstr "Släpp en bild här"
+
+#: src/window.vala:435
 msgid "Select Provider"
 msgstr "Välj leverantör"
 
-#: gradia/ui/window.py:502
+#: src/window.vala:450
 msgid "Confirm Upload"
 msgstr "Bekräfta sändning"
 
-#: gradia/ui/window.py:506
+#: src/window.vala:451
+#, c-format
+msgid "Are you sure you want to upload this image to %s?"
+msgstr "Är du säker på att du vill skicka denna bild till %s?"
+
+#: src/window.vala:453
 msgid "Upload"
 msgstr "Skicka"
 
-#: gradia/ui/window.py:521
-msgid "OCR Language Models"
-msgstr "OCR-språkmodeller"
+#~ msgid "_Global Screenshot Shortcut"
+#~ msgstr "_Globalt skärmbildskortkommando"
+
+#~ msgid "Border"
+#~ msgstr "Kant"
+
+#~ msgid "_Rotation"
+#~ msgstr "_Rotation"
+
+#~ msgid "Rotate Anticlockwise"
+#~ msgstr "Rotera moturs"
+
+#~ msgid "Rotate Clockwise"
+#~ msgstr "Rotera medurs"
+
+#~ msgid "Error"
+#~ msgstr "Fel"
+
+#~ msgid "An error occurred"
+#~ msgstr "Ett fel inträffade"
+
+#~ msgid "Please try again later"
+#~ msgstr "Försök igen senare"
+
+#~ msgid "Screenshot Shortcut Guide"
+#~ msgstr "Kortkommandoguide för skärmbilder"
+
+#~ msgid "Shortcut Setup Instructions"
+#~ msgstr "Konfigurationsinstruktioner för kortkommandon"
+
+#~ msgid ""
+#~ "If you'd like the app to <b>open automatically</b> after taking a "
+#~ "screenshot, you can set up a custom keyboard shortcut:\n"
+#~ "\n"
+#~ "<b>Steps:</b>\n"
+#~ "1. Go to <b>Settings</b> → <b>Keyboard</b> → <b>View and Customize "
+#~ "Shortcuts</b> → <b>Custom Shortcuts</b>.\n"
+#~ "2. Click the <b>+</b> button to create a new shortcut.\n"
+#~ "3. Set the <b>Name</b> to something like <i>Open Gradia with Screenshot</"
+#~ "i>.\n"
+#~ "4. For the <b>Command</b>, copy one of the commands below:"
+#~ msgstr ""
+#~ "Om du vill att programmet ska <b>öppna automatiskt</b> då en skärmbild "
+#~ "tagits kan du konfigurera en anpassad tangentbordsgenväg:\n"
+#~ "\n"
+#~ "<b>Steg:</b>\n"
+#~ "1. Gå till <b>Inställningar</b> → <b>Tangentbord</b> → <b>Visa och "
+#~ "anpassa kortkommandon</b> → <b>Anpassade kortkommandon</b>.\n"
+#~ "2. Klicka på knappen <b>+</b> för att skapa ett nytt kortkommando.\n"
+#~ "3. Sätt <b>Namn</b> till något som <i>Öppna Gradia med skärmbild</i>.\n"
+#~ "4. För <b>Kommando</b>, kopiera ett av kommandona nedan:"
+
+#~ msgid "Allows you to select an area to screenshot"
+#~ msgstr "Låter dig välja ett område att ta en skärmbild av"
+
+#~ msgid "Copy to clipboard"
+#~ msgstr "Kopiera till urklipp"
+
+#~ msgid "Full Screen Screenshot"
+#~ msgstr "Skärmbild av hela skärmen"
+
+#~ msgid ""
+#~ "5. Assign a keyboard shortcut of your choice (<tt>Ctrl + Print</tt> "
+#~ "should be free by default)."
+#~ msgstr ""
+#~ "5. Tilldela en tangentbordsgenväg som du väljer (<tt>Ctrl + Print</tt> "
+#~ "bör vara ledigt som standard)."
+
+#~ msgid "Delayed Screenshot"
+#~ msgstr "Fördröjd skärmbild"
+
+#~ msgid "Delay the capture by a given duration (in milliseconds)."
+#~ msgstr "Fördröj tagningen med en angiven längd (i millisekunder)."
+
+# TODO: Duplicate in source
+#~ msgid "_D_onate to Gradia"
+#~ msgstr "D_onera till Gradia"
+
+#~ msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
+#~ msgstr "Källkodssnutt från %Y-%m-%d %H-%M-%S"
+
+#~ msgid "Enhanced Screenshot"
+#~ msgstr "Förbättrad skärmbild"
+
+#~ msgid "No processed image available"
+#~ msgstr "Ingen bearbetad bild tillgänglig"
+
+#~ msgid "Not a supported image format"
+#~ msgstr "Bildformatet stöds inte"
+
+#~ msgid "URL is not a supported image format"
+#~ msgstr "URL är inte ett bildformat som stöds"
+
+#~ msgid "Failed to take screenshot"
+#~ msgstr "Misslyckades med att ta skärmbild"
+
+#~ msgid "Failed to process screenshot"
+#~ msgstr "Misslyckades med att bearbeta skärmbild"
+
+#~ msgid "Failed to load screenshot"
+#~ msgstr "Misslyckades med att läsa in skärmbild"
