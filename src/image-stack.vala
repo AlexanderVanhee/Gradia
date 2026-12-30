@@ -9,6 +9,7 @@ public class Gd.ImageStack : Adw.Bin {
     [GtkChild] private unowned Gtk.Revealer erase_controls_revealer;
     [GtkChild] private unowned Gtk.Revealer right_controls_revealer;
     [GtkChild] private unowned Gtk.Revealer ocr_revealer;
+    [GtkChild] private unowned Gtk.Button ocr_button;
     [GtkChild] private unowned Gtk.Revealer crop_options_revealer;
     [GtkChild] private unowned Gtk.Revealer confirm_crop_revealer;
     [GtkChild] private unowned Gtk.Revealer back_button;
@@ -55,6 +56,8 @@ public class Gd.ImageStack : Adw.Bin {
         add_controller (ImportManager.create_drop_target (this));
         add_css_class ("drop-area");
         ocr_revealer.reveal_child = OCR.is_available ();
+        if (QrScan.AVAILABLE)
+            ocr_button.tooltip_text = _("Scan Text and QR Codes");
     }
 
     private void on_zoom_level_changed () {

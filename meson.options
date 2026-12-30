@@ -1,1 +1,2 @@
 option('enable-ocr', type: 'boolean', value: true, description: 'Enable OCR functionality')
+option('qr', type: 'feature', value: 'auto', description: 'Read QR codes when scanning for text, using zxing-cpp')

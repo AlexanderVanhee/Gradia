@@ -87,10 +87,15 @@ public class Gd.OCR : Object {
     }
 
     public bool has_models () {
+        return installed_models ().length > 0;
+    }
+
+    public GenericArray<OCRModel> installed_models () {
+        var installed = new GenericArray<OCRModel> ();
         foreach (var model in models)
             if (model.folder != null)
-                return true;
-        return false;
+                installed.add (model);
+        return installed;
     }
 
     public async string recognize (Gdk.Texture image, OCRModel model) throws Error {

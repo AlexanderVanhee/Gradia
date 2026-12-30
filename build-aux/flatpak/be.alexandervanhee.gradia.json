@@ -79,11 +79,38 @@
       ]
     },
     {
+      "name": "zxing-cpp",
+      "buildsystem": "cmake-ninja",
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=MinSizeRel",
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON",
+        "-DZXING_C_API=ON",
+        "-DZXING_WRITERS=OFF",
+        "-DZXING_EXAMPLES=OFF",
+        "-DZXING_ENABLE_1D=OFF",
+        "-DZXING_ENABLE_AZTEC=OFF",
+        "-DZXING_ENABLE_DATAMATRIX=OFF",
+        "-DZXING_ENABLE_MAXICODE=OFF",
+        "-DZXING_ENABLE_PDF417=OFF"
+      ],
+      "cleanup": [
+        "/lib/cmake"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.3/zxing-cpp-3.2.3.tar.gz",
+          "sha256": "9942cf0a8fafe2c706017cd7a98eaf861852cc51c7d6fc813a15c7ea07265e69"
+        }
+      ]
+    },
+    {
       "name": "gradia",
       "builddir": true,
       "buildsystem": "meson",
       "config-opts": [
-        "-Dbuildtype=release"
+        "-Dbuildtype=release",
+        "-Dqr=enabled"
       ],
       "sources": [
         {

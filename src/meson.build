@@ -47,6 +47,7 @@ gradia_sources = files(
   'preferences-window.vala',
   'preset-button.vala',
   'provider-pages.vala',
+  'qr-scan.vala',
   'quick-color-picker.vala',
   'scene.vala',
   'selection.vala',
@@ -149,11 +150,18 @@ foreach vapi : ['epoxy', 'epoxy-egl', 'gbm', 'gd-vk', 'malloc']
   gradia_deps += meson.get_compiler('vala').find_library(vapi, dirs: meson.current_source_dir() / 'vapi')
 endforeach
 
+zxing_args = []
+zxing = dependency('zxing', version: '>= 3.0', required: get_option('qr'))
+if zxing.found()
+  gradia_deps += [zxing, meson.get_compiler('vala').find_library('zxing', dirs: meson.current_source_dir() / 'vapi')]
+  zxing_args = ['--define=HAVE_ZXING']
+endif
+
 executable('gradia',
   gradia_sources + [config_vala, settings_vala, gradia_resources, gradia_src_resources,
    gnome.compile_resources('shaders-resources', 'shaders.gresource.xml')],
   dependencies: gradia_deps,
-  vala_args: [
+  vala_args: zxing_args + [
     '--gresources=' + meson.project_source_root() / 'data' / 'gradia.gresource.xml.in',
     '--gresources=' + meson.current_source_dir() / 'gradia.gresource.xml',
     '--gresourcesdir=' + meson.project_build_root() / 'data',
