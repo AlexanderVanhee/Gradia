@@ -6,8 +6,8 @@
 msgid ""
 msgstr "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-29 14:37+0000\n"
-"PO-Revision-Date: 2026-12-29 14:37+0000\n"
+"POT-Creation-Date: 2026-12-29 20:52+0000\n"
+"PO-Revision-Date: 2026-12-31 14:37+0000\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <eu@li.org>\n"
 "Language: eu\n"
@@ -48,7 +48,7 @@ msgstr "Gehitu oharrak pantaila-argazkiei"
 msgid ""
 "Gradia helps you get your screenshots ready for sharing, whether quickly "
 "with friends or colleagues, or professionally with the entire world."
-msgstr ""
+msgstr "Gradia pantaila-argazkiak partekatzeko aplikazio bat da. Bai lagunekin edo lankideekin bai modu profesionalean mundu guztiarekin partekatu ditzakezu horrela pantaila-argazkiak."
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:16
 msgid "Key features:"
@@ -56,23 +56,23 @@ msgstr "Eginbide nagusiak:"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:18
 msgid "Ten annotation modes, including text, arrow, and censor"
-msgstr ""
+msgstr "Oharrak gehitzeko hamar modu: testua, geziak, estaltzea..."
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:19
 msgid "Optional image and gradient backgrounds"
-msgstr ""
+msgstr "Atzeko planoan irudiak eta gradienteak jartzeko aukera"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:20
 msgid "Image settings like shadow, padding, and auto-balance"
-msgstr ""
+msgstr "Irudi-ezarpenak: itzalak, betegarria, balantze automatikoa..."
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:21
 msgid "Quick upload flow to easily share images via services like Imgur"
-msgstr ""
+msgstr "Internetera igotzeko fluxu azkarra, irudiak Imgur moduko zerbitzuen bidez partekatzeko"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:22
 msgid "Convert code snippets into clean high-resolution images"
-msgstr ""
+msgstr "Bihurtu kode-zatiak bereizmen handiko irudi garbira"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:26
 msgid "Alexander Vanhee"
@@ -85,17 +85,17 @@ msgstr "Editatutako pantaila-argazkia"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:335
 msgid "Startup view"
-msgstr ""
+msgstr "Hasierako ikuspegia"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:339
 msgid "UI element showcase"
-msgstr ""
+msgstr "Erabiltzaile-interfazearen aurkezpena"
 
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
 #: src/image_generator_window.blp:5 src/source-image-generator.vala:113
 #: src/welcome_page.blp:42
 msgid "Source Snippets"
-msgstr ""
+msgstr "Iturburu-kodearen zatiak"
 
 #: src/app-constants.vala:26
 msgid "Red Flame"
@@ -127,7 +127,7 @@ msgstr "Larre berdea"
 
 #: src/app-constants.vala:33
 msgid "Peach Sorbet"
-msgstr ""
+msgstr "Mertxika-sorbetea"
 
 #: src/app-constants.vala:34
 msgid "Lagoon"
@@ -135,7 +135,7 @@ msgstr "Urmaela"
 
 #: src/app-constants.vala:35
 msgid "Berry"
-msgstr ""
+msgstr "Arana"
 
 #: src/app-constants.vala:36
 msgid "Candy"
@@ -159,7 +159,7 @@ msgstr "WebP irudia (*.webp)"
 
 #: src/application.vala:16
 msgid "Edited Image From %Y-%m-%d %H-%M-%S"
-msgstr ""
+msgstr "Editatutako irudia: %Y-%m-%d %H-%M-%S"
 
 #: src/aspect-ratio-button.vala:6
 msgid "Aspect Ratio"
@@ -199,7 +199,7 @@ msgstr "_Bat ere ez"
 
 #: src/background_selector.blp:27
 msgid "_Solid"
-msgstr "_Solidoa"
+msgstr "_Laua"
 
 #: src/background_selector.blp:34
 msgid "_Gradient"
@@ -209,7 +209,7 @@ msgstr "_Gradientea"
 msgid "_Image"
 msgstr "_Irudia"
 
-#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/capture-session.vala:103 src/capture-window.vala:250
 #: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
 msgid "Take a Screenshot"
 msgstr "Egin pantaila-argazkia"
@@ -235,36 +235,36 @@ msgstr "Gezia"
 msgid "Double Arrow"
 msgstr "Gezi bikoitza"
 
-#: src/capture-window.vala:179
+#: src/capture-window.vala:178
 msgid "Fill Color"
 msgstr "Kolore betegarria"
 
-#: src/capture-window.vala:182
+#: src/capture-window.vala:181
 msgid "Background Color"
 msgstr "Atzeko planoaren kolorea"
 
-#: src/capture-window.vala:183
+#: src/capture-window.vala:182
 msgid "Outline Color"
 msgstr "Ingeradaren kolorea"
 
-#: src/capture-window.vala:242 src/image_stack.blp:299
+#: src/capture-window.vala:241 src/image_stack.blp:299
 msgid "Clear All"
 msgstr "Garbitu dena"
 
-#: src/capture-window.vala:294
+#: src/capture-window.vala:293
 msgid "Drag to select an area"
 msgstr "Arrastatu area bat hautatzeko"
 
-#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
+#: src/capture-window.vala:302 src/confirm_close_dialog.blp:12
 #: src/ocr_dialog.blp:103
 msgid "Copy"
 msgstr "Kopiatu"
 
-#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+#: src/capture-window.vala:310 src/confirm_close_dialog.blp:13
 msgid "Close"
 msgstr "Itxi"
 
-#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/capture-window.vala:326 src/image_stack.blp:279
 #: src/shortcuts-dialog.blp:43
 msgid "Undo"
 msgstr "Desegin"
@@ -301,11 +301,11 @@ msgstr "Kargatzeko komandoa"
 msgid ""
 "Enter a custom command to upload files. Use $1 as a placeholder for the file "
 "path."
-msgstr ""
+msgstr "Sartu irudiak kargatzeko komando pertsonalizatu bat. Erabili $1 fitxategiaren bide-izenaren leku-marka gisa."
 
 #: src/dialogs.vala:20
 msgid "Make your images ready for all"
-msgstr ""
+msgstr "Prestatu zure irudiak edozeinek ikus ditzan"
 
 #: src/dialogs.vala:30
 msgid "translator-credits"
@@ -333,11 +333,11 @@ msgstr "Bota pantaila-argazkiak zakarrontzira?"
 
 #: src/dialogs.vala:68
 msgid "Are you sure you want to trash the following file?"
-msgstr ""
+msgstr "Ziur zaude fitxategia zakarrontzira bota nahi duzula?"
 
 #: src/dialogs.vala:68
 msgid "Are you sure you want to trash the following files?"
-msgstr ""
+msgstr "Ziur zaude fitxategiak zakarrontzira bota nahi dituzula?"
 
 #: src/dialogs.vala:73
 msgid "Trash"
@@ -369,11 +369,11 @@ msgstr "Ingerada-kolorearen aukeratzailea"
 
 #: src/gradia-daemon.c:78
 msgid "Take an Interactive Screenshot"
-msgstr ""
+msgstr "Egin pantaila-argazki interaktibo bat"
 
 #: src/gradia-daemon.c:80
 msgid "Take a Full Screen Screenshot"
-msgstr ""
+msgstr "Egin pantaila osoaren argazki bat"
 
 #: src/gradia-daemon.c:84
 msgid "Annotate the Screen"
@@ -382,19 +382,19 @@ msgstr "Jarri oharrak pantailan"
 #: src/gradient-editor.vala:259
 #, c-format
 msgid "Color %d of %d"
-msgstr ""
+msgstr "%d / %d kolorea"
 
 #: src/gradient_selector.blp:6
 msgid "Gradient Background"
-msgstr ""
+msgstr "Gradiente erako atzeko planoa"
 
 #: src/gradient_selector.blp:11
 msgid "Open Step Dialog"
-msgstr ""
+msgstr "Ireki urratsen elkarrizketa-koadroa"
 
 #: src/gradient_selector.blp:14
 msgid "Gradient Presets"
-msgstr ""
+msgstr "Gradiente-aurrezarpenak"
 
 #: src/gradient_selector.blp:34 src/gradient_selector.blp:88
 msgid "Angle"
@@ -438,7 +438,7 @@ msgstr "Gradiente-urratsak"
 
 #: src/gradient_step_dialog.blp:46
 msgid "You can add up to five steps"
-msgstr ""
+msgstr "Bost urrats arte gehitu daitezke"
 
 #: src/gradient_step_dialog.blp:50
 msgid "Add Step"
@@ -462,7 +462,7 @@ msgstr "Erakutsi Fitxategiak aplikazioan"
 
 #: src/image-exporters.vala:113
 msgid "Unsupported image file extension"
-msgstr ""
+msgstr "Irudietarako onartzen ez den fitxategi-luzapena"
 
 #: src/image-exporters.vala:115
 msgid "Export Failed"
@@ -474,7 +474,7 @@ msgstr "Irudia kopiatu da"
 
 #: src/image-exporters.vala:128 src/image-exporters.vala:217
 msgid "Failed to copy image to clipboard"
-msgstr ""
+msgstr "Irudia arbelean kopiatzeak huts egin du"
 
 #: src/image-exporters.vala:171
 msgid "Uploading…"
@@ -558,12 +558,12 @@ msgstr "Pantaila-argazkia hartu da"
 
 #: src/image-loaders.vala:32
 msgid "Source snippet Generated!"
-msgstr "Iturburuko kode-zatia sortu da"
+msgstr "Iturburu-kodearen zatia sortu da"
 
 #: src/image-loaders.vala:36
 #, c-format
 msgid "Failed to load image: %s"
-msgstr ""
+msgstr "Irudia kargatzeak huts egin du: %s"
 
 #: src/image-loaders.vala:49
 msgid "Image Files"
@@ -584,11 +584,11 @@ msgstr "Irudia gehitzeak huts egin du"
 
 #: src/image-loaders.vala:94
 msgid "Dropped Image"
-msgstr ""
+msgstr "Irudia jaregin da"
 
 #: src/image-loaders.vala:146
 msgid "Screenshot cancelled"
-msgstr ""
+msgstr "Pantaila-argazkia bertan behera utzi da"
 
 #: src/image_selector.blp:5
 msgid "Image Background"
@@ -620,15 +620,15 @@ msgstr "Irudiaren aukerak"
 
 #: src/image_sidebar.blp:69
 msgid "_Corner Radius"
-msgstr ""
+msgstr "_Izkinako erradioa"
 
 #: src/image_sidebar.blp:107
 msgid "_Shadow"
-msgstr ""
+msgstr "Itz_ala"
 
 #: src/image_sidebar.blp:142
 msgid "_Auto Balance"
-msgstr ""
+msgstr "_Balantze automatikoa"
 
 #: src/image_sidebar.blp:149
 msgid "Canvas Options"
@@ -636,7 +636,7 @@ msgstr "Oihalaren aukerak"
 
 #: src/image_sidebar.blp:152
 msgid "_Padding"
-msgstr ""
+msgstr "B_etegarria"
 
 #: src/image_sidebar.blp:196
 msgid "Current File"
@@ -677,11 +677,11 @@ msgstr "Partekatu irudia"
 
 #: src/image_sidebar.blp:317
 msgid "_Source Snippets"
-msgstr ""
+msgstr "It_urburu-kodearen zatiak"
 
 #: src/image_sidebar.blp:322
 msgid "_Delete Taken Screenshot(s)"
-msgstr ""
+msgstr "E_zabatu egindako pantaila-argazkia(k)"
 
 #: src/image_sidebar.blp:329 src/welcome_page.blp:115
 msgid "_Preferences"
@@ -693,7 +693,7 @@ msgstr "Las_ter-teklak"
 
 #: src/image_sidebar.blp:339 src/welcome_page.blp:125
 msgid "D_onate to Gradia"
-msgstr ""
+msgstr "Lagundu Gradia _diruz"
 
 #: src/image_sidebar.blp:344 src/welcome_page.blp:130
 msgid "_About Gradia"
@@ -730,7 +730,7 @@ msgstr "Berretsi"
 
 #: src/image_stack.blp:188
 msgid "Confirm Crop Selection"
-msgstr ""
+msgstr "Berretsi mozte-hautapena"
 
 #: src/image_stack.blp:229 src/shortcuts-dialog.blp:136
 msgid "Reset Zoom"
@@ -788,11 +788,11 @@ msgstr "Pikorrak"
 msgid ""
 "Click to add a point, drag to move it and press Delete to remove it. Up to "
 "eight points."
-msgstr ""
+msgstr "Klik puntu bat gehitzeko, arrastatu hura lekuz aldatzeko eta sakatu 'Ezabatu' hura kentzeko. Zortzi puntura arte."
 
 #: src/ocr_dialog.blp:16
 msgid "Crop image to adjust OCR area"
-msgstr ""
+msgstr "Moztu irudia OCR areara doitzeko"
 
 #: src/ocr_dialog.blp:22
 msgid "Select Language"
@@ -804,7 +804,7 @@ msgstr "Ez da testurik aurkitu"
 
 #: src/ocr_dialog.blp:58
 msgid "Please make a new selection"
-msgstr ""
+msgstr "Sortu hautapen berri bat"
 
 #: src/ocr_dialog.blp:67
 msgid "Text Extraction Failed"
@@ -821,12 +821,12 @@ msgstr "Deskargatu eredua"
 #: src/ocr-dialog.vala:72
 #, c-format
 msgid "Downloaded '%s' Successfully"
-msgstr ""
+msgstr "'%s' ongi deskargatu da"
 
 #: src/ocr-dialog.vala:75
 #, c-format
 msgid "Failed to Download '%s'"
-msgstr ""
+msgstr "'%s' deskargatzeak huts egin du"
 
 #: src/ocr-dialog.vala:87
 msgid "OCR Language Models"
@@ -848,7 +848,8 @@ msgstr "Bilatu hizkuntzak…"
 msgid ""
 "A Language Model is required to use the OCR feature.\n"
 "Using the correct language model improves OCR accuracy."
-msgstr ""
+msgstr "OCR eginbidea erabiltzeko, beharrezkoa da hizkuntza-eredu bat edukitzea.\n"
+"Hizkuntza-eredu zuzena erabiltzen bada, OCR analisiaren doitasuna hobea da."
 
 #: src/ocr_model_page.blp:68
 msgid "No Results Found"
@@ -872,131 +873,131 @@ msgstr "Laster-tekla globalak"
 
 #: src/preferences_window.blp:15
 msgid "Set the key combinations in system settings, under “Apps”"
-msgstr ""
+msgstr "Ezarri tekla-konbinazioak sistemaren ezarpenetan, \"Aplikazioak\" atalean"
 
 #: src/preferences_window.blp:18
 msgid "Screens_hot"
-msgstr ""
+msgstr "_Pantaila-argazkia"
 
 #: src/preferences_window.blp:19
 msgid "Take a screenshot and open it in Gradia"
-msgstr ""
+msgstr "Egin pantaila-argazkia eta ireki Gradia aplikazioan"
 
 #: src/preferences_window.blp:24
 msgid "Overla_y"
-msgstr ""
+msgstr "_Gainjartzea"
 
 #: src/preferences_window.blp:25
 msgid "Select and annotate an area directly on the screen"
-msgstr ""
+msgstr "Hautatu eta gehitu oharrak area batean zuzenean pantailan"
 
 #: src/preferences_window.blp:31
 msgid "Screenshots"
-msgstr ""
+msgstr "Pantaila-argazkiak"
 
 #: src/preferences_window.blp:34
 msgid "_Recent Directory"
-msgstr ""
+msgstr "Az_ken direktorioa"
 
 #: src/preferences_window.blp:36
 msgid "Used for home screen"
-msgstr ""
+msgstr "Pantaila-argazkiak gordetzeko erabilia"
 
 #: src/preferences_window.blp:59
 msgid "_Save Format"
-msgstr ""
+msgstr "_Gordetzeko formatua"
 
 #: src/preferences_window.blp:61
 msgid "Default format for saved screenshots"
-msgstr ""
+msgstr "Gordetako pantaila-argazkien formatu lehenetsia"
 
 #: src/preferences_window.blp:66
 msgid "Closing"
-msgstr ""
+msgstr "Ixten"
 
 #: src/preferences_window.blp:69
 msgid "_When Exiting"
-msgstr ""
+msgstr "_Irtetean"
 
 #: src/preferences_window.blp:74
 msgid "Ask for Confirmation"
-msgstr ""
+msgstr "Galdetu berrestea"
 
 #: src/preferences_window.blp:75
 msgid "Copy and Close"
-msgstr ""
+msgstr "Kopiatu eta itxi"
 
 #: src/preferences_window.blp:76
 msgid "Close Instantly"
-msgstr ""
+msgstr "Itxi berehala"
 
 #: src/preferences_window.blp:82
 msgid "Close _After Copying"
-msgstr ""
+msgstr "Itxi kopiatu _ondoren"
 
 #: src/preferences_window.blp:84
 msgid "Close the window once the image is copied"
-msgstr ""
+msgstr "Itxi leihoa irudia kopiatu ondoren"
 
 #: src/preferences_window.blp:88
 msgid "_Overwrite Last Screenshot on Close"
-msgstr ""
+msgstr "Gai_nidatzi azken pantaila-argazkia ixtean"
 
 #: src/preferences_window.blp:90
 msgid "Replace it with the annotated version"
-msgstr ""
+msgstr "Ordeztu oharrak dituen bertsioarekin"
 
 #: src/preferences_window.blp:91
 msgid "Replace last screenshot file with annotated version on close"
-msgstr ""
+msgstr "Ixtean, ordeztu azken pantaila-argazkiaren fitxategia oharrak dituen bertsioarekin"
 
 #: src/preferences_window.blp:96
 msgid "_Trash Screenshots on Close"
-msgstr ""
+msgstr "Bota pantaila-argazkiak _zakarrontzira ixtean"
 
 #: src/preferences_window.blp:98
 msgid "Automatically move screenshots taken from within the app to trash"
-msgstr ""
+msgstr "Aplikaziotik egindako pantaila-argazkiak automatikoki eraman zakarrontzira"
 
 #: src/preferences_window.blp:99
 msgid "Trash screenshots on app close"
-msgstr ""
+msgstr "Bota pantaila-argazkiak zakarrontzira aplikazioa ixtean"
 
 #: src/preferences_window.blp:105
 msgid "Image Upload Providers"
-msgstr ""
+msgstr "Irudia argitaratzeko hornitzaileak"
 
 #: src/preferences_window.blp:106
 msgid "Connect to your favorite upload providers, or create a link yourself"
-msgstr ""
+msgstr "Konektatu zure argitaratze-hornitzaile gogokoenarekin edo sortu esteka bat zuk zeuk"
 
 #: src/preferences_window.blp:109
 msgid "_Provider"
-msgstr ""
+msgstr "_Hornitzailea"
 
 #: src/preferences_window.blp:120 src/preferences-window.vala:58
 msgid "None Selected"
-msgstr ""
+msgstr "Ez dago bat ere hautaturik"
 
 #: src/preferences_window.blp:134
 msgid "_Confirm on Upload"
-msgstr ""
+msgstr "_Berretsi argitaratzean"
 
 #: src/preferences_window.blp:136 src/preferences_window.blp:137
 msgid "Ask for confirmation before running the upload command"
-msgstr ""
+msgstr "Eskatu berrestea argitaratzeko komandoa exekutatu baino lehen"
 
 #: src/preferences_window.blp:147
 msgid "_Language Models"
-msgstr ""
+msgstr "H_izkuntza-ereduak"
 
 #: src/preferences_window.blp:149
 msgid "Download Models to improve per-language accuracy"
-msgstr ""
+msgstr "Deskargatu ereduak zure hizkuntzaren doitasuna hobetzeko"
 
 #: src/preferences-window.vala:109
 msgid "Take screenshots with a keyboard shortcut"
-msgstr ""
+msgstr "Egin pantaila-argazkiak laster-tekla baten bidez"
 
 #: src/provider_detail_page.blp:56 src/shortcuts-dialog.blp:58
 #: src/tool-config.vala:44
@@ -1039,7 +1040,7 @@ msgstr "Hornitzaileak kargatzeak huts egin du"
 msgid ""
 "Select a third party image upload provider. These have their own terms and "
 "conditions."
-msgstr ""
+msgstr "Hautatu irudiak argitaratzeko beste hornitzaile bat. Haietako bakoitzak bere termino eta baldintza propioak ditu."
 
 #: src/provider-pages.vala:89
 msgid "_Custom Provider"
@@ -1047,7 +1048,7 @@ msgstr "Hornitzaile _pertsonalizatua"
 
 #: src/provider-pages.vala:90
 msgid "Create your own custom upload command"
-msgstr ""
+msgstr "Sortu argitaratzeko komando pertsonalizatu propioa"
 
 #: src/provider-pages.vala:197
 msgid "Custom"
@@ -1101,7 +1102,7 @@ msgstr "Ez da pantaila-argazkien karpeta aurkitu"
 
 #: src/recent_picker.blp:35
 msgid "Please set it in the Preferences menu"
-msgstr ""
+msgstr "Ezarri hobespenen menuan"
 
 #: src/recent_picker.blp:40
 msgid "Open Preferences"
@@ -1173,11 +1174,11 @@ msgstr "Obaloa"
 
 #: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
 msgid "Smart Highlighter"
-msgstr ""
+msgstr "Nabarmentze adimentsua"
 
 #: src/shortcuts-dialog.blp:93 src/tool-config.vala:46
 msgid "Censor"
-msgstr ""
+msgstr "Estaltzea"
 
 #: src/shortcuts-dialog.blp:98 src/tool-config.vala:48
 msgid "Number"
@@ -1185,19 +1186,19 @@ msgstr "Zenbakia"
 
 #: src/shortcuts-dialog.blp:103 src/tool-config.vala:47
 msgid "Spotlight"
-msgstr ""
+msgstr "Fokua"
 
 #: src/shortcuts-dialog.blp:109
 msgid "Cropping"
-msgstr ""
+msgstr "Moztea"
 
 #: src/shortcuts-dialog.blp:112
 msgid "Toggle Crop Mode"
-msgstr ""
+msgstr "Txandakatu mozte-modua"
 
 #: src/shortcuts-dialog.blp:117
 msgid "Reset Crop"
-msgstr ""
+msgstr "Berrezarri moztea"
 
 #: src/shortcuts-dialog.blp:123
 msgid "Zooming"
@@ -1229,43 +1230,43 @@ msgstr "Laster-teklak"
 
 #: src/shortcuts-dialog.blp:180
 msgid "Open Source Snippets"
-msgstr ""
+msgstr "Ireki iturburu-kodearen zatiak"
 
 #: src/shortcuts-dialog.blp:185
 msgid "Delete Taken Screenshots"
-msgstr ""
+msgstr "Ezabatu egindako pantaila-argazkiak"
 
 #: src/solid_selector.blp:5
 msgid "Solid Color Background"
-msgstr ""
+msgstr "Kolore lauko atzeko planoa"
 
 #: src/tool-config.vala:85
 msgid "Rainbow pen"
-msgstr "Ortzadar-luma"
+msgstr "Ortzadarra"
 
 #: src/tool-config.vala:86
 msgid "Neon pen"
-msgstr "Neoi-luma"
+msgstr "Neoia"
 
 #: src/tool-config.vala:87
 msgid "Pepper pen"
-msgstr "Piper-luma"
+msgstr "Piperra"
 
 #: src/tool-config.vala:88
 msgid "Heart pen"
-msgstr "Bihotz-luma"
+msgstr "Bihotza"
 
 #: src/tool-config.vala:89
 msgid "Sparkle pen"
-msgstr ""
+msgstr "Distira"
 
 #: src/tool-config.vala:90
 msgid "Party pen"
-msgstr ""
+msgstr "Jaia"
 
 #: src/tool-config.vala:91
 msgid "Normal pen"
-msgstr "Luma normala"
+msgstr "Normala"
 
 #: src/welcome_page.blp:48
 msgid "Enhance an Image"
@@ -1298,8 +1299,8 @@ msgstr "Berretsi kargatzea"
 #: src/window.vala:451
 #, c-format
 msgid "Are you sure you want to upload this image to %s?"
-msgstr ""
+msgstr "Ziur zaude irudi hau %s gunean argitaratu nahi duzula?"
 
 #: src/window.vala:453
 msgid "Upload"
-msgstr "Kargatu"
+msgstr "Argitaratu"
