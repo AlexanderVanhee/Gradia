@@ -731,10 +731,12 @@ public class Gd.Renderer : Object, Painter {
             }
         }
         if (target == null) {
+            if (bucket && dmabuf_enabled && allocator == null) {
+                allocator = new DmabufAllocator ();
+                context.make_current ();
+            }
             target = new Target (aw, ah);
             if (bucket && dmabuf_enabled) {
-                if (allocator == null)
-                    allocator = new DmabufAllocator ();
                 if (!allocator.usable || !allocator.allocate (target))
                     dmabuf_enabled = false;
             }
