@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-29 20:52+0000\n"
-"PO-Revision-Date: 2026-12-29 22:40+0100\n"
+"PO-Revision-Date: 2026-12-31 12:38+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -27,9 +27,8 @@ msgid "Gradia"
 msgstr "Gradia"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:3
-#, fuzzy
 msgid "Make your images ready for the world"
-msgstr "Pripravite se na pospešitev tipkanja!"
+msgstr "Pripravite svoje slike za svet"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:11
 msgid "Image;Gradient;Background;Screenshot;Edit;"
@@ -216,7 +215,6 @@ msgid "_None"
 msgstr "_Brez"
 
 #: src/background_selector.blp:27
-#, fuzzy
 msgid "_Solid"
 msgstr "_Polno"
 
@@ -256,22 +254,16 @@ msgid "Double Arrow"
 msgstr "Dvojna puščica"
 
 #: src/capture-window.vala:178
-#, fuzzy
-#| msgid "Fill Color Picker"
 msgid "Fill Color"
-msgstr "Izbirnik barv polnila"
+msgstr "Barva polnila"
 
 #: src/capture-window.vala:181
-#, fuzzy
-#| msgid "Image Background"
 msgid "Background Color"
-msgstr "Ozadje slike"
+msgstr "Barva ozadja"
 
 #: src/capture-window.vala:182
-#, fuzzy
-#| msgid "Outline Color Picker"
 msgid "Outline Color"
-msgstr "Izbirnik barve orisa"
+msgstr "Barva orisa"
 
 #: src/capture-window.vala:241 src/image_stack.blp:299
 msgid "Clear All"
@@ -352,33 +344,26 @@ msgid "Image Sources"
 msgstr "Viri slik"
 
 #: src/dialogs.vala:51
-#, fuzzy
 msgid "No screenshots to delete"
-msgstr "Posnetki zaslona"
+msgstr "Ni posnetkov zaslona za brisanje"
 
 #: src/dialogs.vala:67
 #, fuzzy
 msgid "Trash Screenshot?"
-msgstr "Smeti"
+msgstr "Posnetek zaslona v smeti?"
 
 #: src/dialogs.vala:67
 #, fuzzy
 msgid "Trash Screenshots?"
-msgstr "Posnetki zaslona"
+msgstr "Posnetki zaslona v smeti?"
 
 #: src/dialogs.vala:68
-#, fuzzy
 msgid "Are you sure you want to trash the following file?"
-msgstr ""
-"Ali ste prepričani, da želite premakniti\n"
-"»%s« v smeti?"
+msgstr "Ali res želite premakniti naslednjo datoteko v smeti?"
 
 #: src/dialogs.vala:68
-#, fuzzy
 msgid "Are you sure you want to trash the following files?"
-msgstr ""
-"Ali ste prepričani, da želite premakniti\n"
-"»%s« v smeti?"
+msgstr "Ali res želite premakniti naslednje datoteke v smeti?"
 
 #: src/dialogs.vala:73
 msgid "Trash"
@@ -411,12 +396,10 @@ msgid "Outline Color Picker"
 msgstr "Izbirnik barve orisa"
 
 #: src/gradia-daemon.c:78
-#, fuzzy
 msgid "Take an Interactive Screenshot"
-msgstr "Zajeme zaslonsko sliko"
+msgstr "Zajemi interaktivno zaslonsko sliko"
 
 #: src/gradia-daemon.c:80
-#, fuzzy
 msgid "Take a Full Screen Screenshot"
 msgstr "Naredi posnetek celega zaslona"
 
@@ -442,9 +425,8 @@ msgid "Open Step Dialog"
 msgstr "Odpri pogovorno okno za izbor čopiča"
 
 #: src/gradient_selector.blp:14
-#, fuzzy
 msgid "Gradient Presets"
-msgstr "Dodajte trenutni preliv med prednastavitve"
+msgstr "Prednastavitve prelivov"
 
 #: src/gradient_selector.blp:34 src/gradient_selector.blp:88
 msgid "Angle"
@@ -589,24 +571,18 @@ msgid "Default"
 msgstr "Privzeto"
 
 #: src/image_generator_window.blp:93
-#, fuzzy
 msgid "Window Frame"
-msgstr ""
-"Boljša integracija s temnim načinom Windows, nastavitev okenskega okvirja na "
-"temno, ko je to omogočeno ([hrošč 477266](https://bugs.kde.org/show_bug.cgi?"
-"id=477266))."
+msgstr "Okvir okna"
 
 #: src/image_generator_window.blp:99
-#, fuzzy
 msgid "Add a window frame around the code"
-msgstr "Odpri okvir v _novem oknu"
+msgstr "Okoli kode dodaj okvir okna"
 
 #: src/image_generator_window.blp:108
 msgid "Line Numbers"
 msgstr "Številke vrstic"
 
 #: src/image_generator_window.blp:114
-#, fuzzy
 msgid "Add a number before each new line of code"
 msgstr "Pred vsako novo vrstico kode dodaj številko"
 
@@ -758,9 +734,8 @@ msgid "_Source Snippets"
 msgstr "Izsečki"
 
 #: src/image_sidebar.blp:322
-#, fuzzy
 msgid "_Delete Taken Screenshot(s)"
-msgstr "Zaslonska slika je zajeta"
+msgstr "_Izbriši zajete posnetke zaslona"
 
 #: src/image_sidebar.blp:329 src/welcome_page.blp:115
 msgid "_Preferences"
@@ -876,9 +851,8 @@ msgstr ""
 "Delete, da jo odstranite. Največ osem točk."
 
 #: src/ocr_dialog.blp:16
-#, fuzzy
 msgid "Crop image to adjust OCR area"
-msgstr "Obreži sliko na področje"
+msgstr "Obreži sliko, da prilagodiš območje za optično prepoznavo besedila"
 
 #: src/ocr_dialog.blp:22
 msgid "Select Language"
@@ -908,9 +882,9 @@ msgid "Download Model"
 msgstr "Prenesi model"
 
 #: src/ocr-dialog.vala:72
-#, fuzzy, c-format
+#, c-format
 msgid "Downloaded '%s' Successfully"
-msgstr "Uspešno preneseni novi metapodatki: "
+msgstr "Datoteka »%s« je bila uspešno prenesena"
 
 #: src/ocr-dialog.vala:75
 #, fuzzy, c-format
@@ -1037,9 +1011,8 @@ msgid "Close _After Copying"
 msgstr "Zapri _po kopiranju"
 
 #: src/preferences_window.blp:84
-#, fuzzy
 msgid "Close the window once the image is copied"
-msgstr "Shrani to sliko in zapri njeno okno"
+msgstr "Zapri okno, ko je slika kopirana"
 
 #: src/preferences_window.blp:88
 msgid "_Overwrite Last Screenshot on Close"
@@ -1096,19 +1069,16 @@ msgid "_Confirm on Upload"
 msgstr "Potr_di ob prenosu"
 
 #: src/preferences_window.blp:136 src/preferences_window.blp:137
-#, fuzzy
 msgid "Ask for confirmation before running the upload command"
-msgstr "Ali naj se ob zapiranju oken terminala zahteva potrditev"
+msgstr "Pred izvedbo ukaza za nalaganje zahtevaj potrditev"
 
 #: src/preferences_window.blp:147
 msgid "_Language Models"
 msgstr "_Jezikovni modeli"
 
 #: src/preferences_window.blp:149
-#, fuzzy
 msgid "Download Models to improve per-language accuracy"
-msgstr ""
-"Stran za prenos alphacephei z različnimi jezikovnimi modeli je videti takole:"
+msgstr "Prenesi modele za izboljšanje natančnosti po posameznih jezikih"
 
 #: src/preferences-window.vala:109
 #, fuzzy
@@ -1129,7 +1099,6 @@ msgid "Homepage"
 msgstr "Domača stran"
 
 #: src/provider_detail_page.blp:83
-#, fuzzy
 msgid "Terms of Service"
 msgstr "Pogoji storitve"
 
@@ -1435,7 +1404,6 @@ msgid "Select Provider"
 msgstr "Izberite ponudnika"
 
 #: src/window.vala:450
-#, fuzzy
 msgid "Confirm Upload"
 msgstr "Potrdi nalaganje"
 
