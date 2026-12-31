@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-29 14:37+0000\n"
-"PO-Revision-Date: 2026-12-29 17:28-0300\n"
+"POT-Creation-Date: 2026-12-30 19:24+0000\n"
+"PO-Revision-Date: 2026-12-31 14:42-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -218,7 +218,7 @@ msgstr "_Gradiente"
 msgid "_Image"
 msgstr "_Imagem"
 
-#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/capture-session.vala:103 src/capture-window.vala:250
 #: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
 msgid "Take a Screenshot"
 msgstr "Tire uma captura tela"
@@ -244,36 +244,36 @@ msgstr "Seta"
 msgid "Double Arrow"
 msgstr "Seta dupla"
 
-#: src/capture-window.vala:179
+#: src/capture-window.vala:178
 msgid "Fill Color"
 msgstr "Cor de preenchimento"
 
-#: src/capture-window.vala:182
+#: src/capture-window.vala:181
 msgid "Background Color"
 msgstr "Cor de fundo"
 
-#: src/capture-window.vala:183
+#: src/capture-window.vala:182
 msgid "Outline Color"
 msgstr "Cor do entorno"
 
-#: src/capture-window.vala:242 src/image_stack.blp:299
+#: src/capture-window.vala:241 src/image_stack.blp:299
 msgid "Clear All"
 msgstr "Limpar tudo"
 
-#: src/capture-window.vala:294
+#: src/capture-window.vala:293
 msgid "Drag to select an area"
 msgstr "Arraste para selecionar uma área"
 
-#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
-#: src/ocr_dialog.blp:103
+#: src/capture-window.vala:302 src/confirm_close_dialog.blp:12
+#: src/ocr_dialog.blp:100 src/ocr_dialog.blp:161 src/ocr-dialog.vala:209
 msgid "Copy"
 msgstr "Copiar"
 
-#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+#: src/capture-window.vala:310 src/confirm_close_dialog.blp:13
 msgid "Close"
 msgstr "Fechar"
 
-#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/capture-window.vala:326 src/image_stack.blp:279
 #: src/shortcuts-dialog.blp:43
 msgid "Undo"
 msgstr "Desfazer"
@@ -483,11 +483,11 @@ msgstr "Extensão de arquivo de imagem não suportada"
 msgid "Export Failed"
 msgstr "Exportação falhou"
 
-#: src/image-exporters.vala:125 src/image-exporters.vala:225
+#: src/image-exporters.vala:125 src/image-exporters.vala:226
 msgid "Image Copied"
 msgstr "Imagem copiada"
 
-#: src/image-exporters.vala:128 src/image-exporters.vala:217
+#: src/image-exporters.vala:128 src/image-exporters.vala:218
 msgid "Failed to copy image to clipboard"
 msgstr "Falha ao copiar a imagem para a área de transferência"
 
@@ -511,7 +511,7 @@ msgstr "Nenhuma saída do comando"
 msgid "Link generated successfully"
 msgstr "Link gerado com sucesso"
 
-#: src/image-exporters.vala:198
+#: src/image-exporters.vala:198 src/ocr_dialog.blp:151 src/ocr-dialog.vala:211
 msgid "Open Link"
 msgstr "Abrir link"
 
@@ -523,15 +523,15 @@ msgstr "Resultado copiado para a área de transferência"
 msgid "Failed to run custom export command"
 msgstr "Falha ao executar o comando de exportação personalizado"
 
-#: src/image-exporters.vala:225
+#: src/image-exporters.vala:226
 msgid "You can now paste it from the clipboard."
 msgstr "Agora você pode colar o conteúdo da área de transferência."
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Close Operation Failed"
 msgstr "Falha na operação de fechamento"
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Failed to export image"
 msgstr "Falha ao exportar a imagem"
 
@@ -726,8 +726,8 @@ msgstr "Abrir barra lateral"
 msgid "Crop Image"
 msgstr "Cortar imagem"
 
-#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
-#: src/preferences_window.blp:143
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:12
+#: src/ocr_dialog.blp:18 src/preferences_window.blp:143
 msgid "Text Extraction"
 msgstr "Extração de Texto"
 
@@ -763,23 +763,27 @@ msgstr "Ampliar"
 msgid "Redo"
 msgstr "Refazer"
 
-#: src/loaded-image.vala:233
+#: src/loaded-image.vala:234
 msgid "Clipboard Image"
 msgstr "Imagem da área de transferência"
 
-#: src/loaded-image.vala:235 src/loaded-image.vala:249
-msgid "Screenshot"
-msgstr "Captura de tela"
+#: src/loaded-image.vala:236
+msgid "Screenshot From %Y-%m-%d %H-%M-%S"
+msgstr "Captura de tela de %d-%m-%Y %H-%M-%S"
 
-#: src/loaded-image.vala:237
-msgid "Generated Image"
-msgstr "Imagem gerada"
+#: src/loaded-image.vala:238
+msgid "Snippet From %Y-%m-%d %H-%M-%S"
+msgstr "Trecho de %d-%m-%Y %H-%M-%S"
 
-#: src/loaded-image.vala:247
+#: src/loaded-image.vala:248
 msgid "From clipboard"
 msgstr "Da área de Transferência"
 
-#: src/loaded-image.vala:251
+#: src/loaded-image.vala:250
+msgid "Screenshot"
+msgstr "Captura de tela"
+
+#: src/loaded-image.vala:252
 msgid "Source"
 msgstr "Fonte"
 
@@ -807,49 +811,63 @@ msgstr ""
 "Clique para adicionar um ponto, arraste para movê-lo e pressione Delete para "
 "removê-lo. Até oito pontos."
 
-#: src/ocr_dialog.blp:16
+#: src/ocr_dialog.blp:19
 msgid "Crop image to adjust OCR area"
 msgstr "Recortar a imagem para ajustar a área de OCR"
 
-#: src/ocr_dialog.blp:22
+#: src/ocr_dialog.blp:24
 msgid "Select Language"
 msgstr "Selecione idioma"
 
-#: src/ocr_dialog.blp:57
+#: src/ocr_dialog.blp:54
 msgid "No Text Found"
 msgstr "Nenhum texto encontrado"
 
-#: src/ocr_dialog.blp:58
+#: src/ocr_dialog.blp:55
 msgid "Please make a new selection"
 msgstr "Por favor, faça uma nova seleção"
 
-#: src/ocr_dialog.blp:67
+#: src/ocr_dialog.blp:64
 msgid "Text Extraction Failed"
 msgstr "Extração de texto falhou"
 
-#: src/ocr-dialog.vala:63
+#: src/ocr_dialog.blp:116
+msgid "Scan QR"
+msgstr "Digitalizar código QR"
+
+#: src/ocr_dialog.blp:135 src/ocr-dialog.vala:194
+msgid "QR Code"
+msgid_plural "QR Codes"
+msgstr[0] "Código QR"
+msgstr[1] "Códigos QR"
+
+#: src/ocr-dialog.vala:40
+msgid "OCR Language Models"
+msgstr "Modelos de idioma OCR"
+
+#: src/ocr-dialog.vala:72
 msgid "Delete Model"
 msgstr "Excluir modelo"
 
-#: src/ocr-dialog.vala:63
+#: src/ocr-dialog.vala:72
 msgid "Download Model"
 msgstr "Baixar modelo"
 
-#: src/ocr-dialog.vala:72
+#: src/ocr-dialog.vala:81
 #, c-format
 msgid "Downloaded '%s' Successfully"
 msgstr "'%s' baixado corretamente"
 
-#: src/ocr-dialog.vala:75
+#: src/ocr-dialog.vala:84
 #, c-format
 msgid "Failed to Download '%s'"
 msgstr "Falhou ao baixar '%s'"
 
-#: src/ocr-dialog.vala:87
-msgid "OCR Language Models"
-msgstr "Modelos de idioma OCR"
+#: src/ocr-dialog.vala:149
+msgid "No Text or QR Codes Found"
+msgstr "Nenhum texto ou código QR encontrado"
 
-#: src/ocr-dialog.vala:171
+#: src/ocr-dialog.vala:249
 msgid "Copied!"
 msgstr "Copiado!"
 
@@ -1331,6 +1349,9 @@ msgstr "Tem a certeza de que deseja enviar esta imagem para %s?"
 msgid "Upload"
 msgstr "Enviar"
 
+#~ msgid "Generated Image"
+#~ msgstr "Imagem gerada"
+
 #~ msgid "_Global Screenshot Shortcut"
 #~ msgstr "_Atalho global para capturar a tela"
 
@@ -1472,9 +1493,6 @@ msgstr "Enviar"
 
 #~ msgid "More Colors..."
 #~ msgstr "Mais Cores..."
-
-#~ msgid "Source Snippet From %Y-%m-%d %H-%M-%S"
-#~ msgstr "Trecho de código-fonte de %Y-%m-%d %H-%M-%S"
 
 #~ msgid "Enhanced Screenshot"
 #~ msgstr "Captura de Tela Aprimorada"
