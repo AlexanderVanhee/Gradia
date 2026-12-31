@@ -12,8 +12,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private const float HANDLE_HIT = 10;
     private const float ROTATE_OFFSET = 30;
     private const float ROTATE_RADIUS = 12;
-    private const float TILT_RADIUS = 16;
-    private const float TILT_DOT_RADIUS = 5;
+    private const float TILT_RADIUS = 11;
+    private const float TILT_DOT_RADIUS = 3;
     private const float MIN_TILT_SPAN = 72;
     private const float MIN_BEND_SPAN = 48;
     private const float MIN_EDGE_HANDLE_SPAN = 36;
