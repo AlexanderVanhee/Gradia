@@ -10,16 +10,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gradia\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-29 14:37+0000\n"
-"PO-Revision-Date: 2026-12-29 18:56+0200\n"
+"POT-Creation-Date: 2026-12-30 19:24+0000\n"
+"PO-Revision-Date: 2026-12-31 17:48+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);"
-"\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
 #: data/be.alexandervanhee.gradia.desktop.in.in:2
@@ -114,7 +114,6 @@ msgid "Red Flame"
 msgstr "Червоне полум'я"
 
 #: src/app-constants.vala:27
-#| msgid "Orange"
 msgid "Sunset Orange"
 msgstr "Помаранчевий захід"
 
@@ -131,12 +130,10 @@ msgid "Ocean Breeze"
 msgstr "Океанський бриз"
 
 #: src/app-constants.vala:31
-#| msgid "Purple"
 msgid "Purple Dream"
 msgstr "Фіолетова мрія"
 
 #: src/app-constants.vala:32
-#| msgid "Shadow"
 msgid "Meadow"
 msgstr "Луки"
 
@@ -157,7 +154,6 @@ msgid "Candy"
 msgstr "Цукерка"
 
 #: src/app-constants.vala:37
-#| msgid "Number"
 msgid "Ember"
 msgstr "Бурштин"
 
@@ -174,7 +170,6 @@ msgid "WebP Image (*.webp)"
 msgstr "Зображення WebP (*.webp)"
 
 #: src/application.vala:16
-#| msgid "Edited Screenshot From %Y-%m-%d %H-%M-%S"
 msgid "Edited Image From %Y-%m-%d %H-%M-%S"
 msgstr "Відредаговане зображення від %Y-%m-%d %H-%M-%S"
 
@@ -191,12 +186,10 @@ msgid "Square"
 msgstr "Квадрат"
 
 #: src/background-aspect-ratio-selector.vala:30
-#| msgid "Aspect Ratio"
 msgid "_Aspect Ratio"
 msgstr "_Співвідношення сторін"
 
 #: src/background-aspect-ratio-selector.vala:94
-#| msgid "Custom Ratio"
 msgid "Custom Resolution"
 msgstr "Нетипова роздільна здатність"
 
@@ -213,28 +206,23 @@ msgid "Set"
 msgstr "Встановити"
 
 #: src/background_selector.blp:20
-#| msgid "None"
 msgid "_None"
 msgstr "_Немає"
 
 #: src/background_selector.blp:27
-#| msgid "Solid"
 msgid "_Solid"
 msgstr "_Суцільне"
 
 #: src/background_selector.blp:34
-#| msgid "Gradient"
 msgid "_Gradient"
 msgstr "_Градієнт"
 
 #: src/background_selector.blp:41
-#| msgid "Image"
 msgid "_Image"
 msgstr "_Зображення"
 
-#: src/capture-session.vala:77 src/capture-window.vala:251
+#: src/capture-session.vala:103 src/capture-window.vala:250
 #: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
-#| msgid "Take Screenshot"
 msgid "Take a Screenshot"
 msgstr "Зробити знімок екрана"
 
@@ -259,39 +247,36 @@ msgstr "Стрілка"
 msgid "Double Arrow"
 msgstr "Подвійна стрілка"
 
-#: src/capture-window.vala:179
-#| msgid "Fill Color Picker"
+#: src/capture-window.vala:178
 msgid "Fill Color"
 msgstr "Заповнення кольором"
 
-#: src/capture-window.vala:182
-#| msgid "End Color"
+#: src/capture-window.vala:181
 msgid "Background Color"
 msgstr "Колір тла"
 
-#: src/capture-window.vala:183
-#| msgid "Outline Color Picker"
+#: src/capture-window.vala:182
 msgid "Outline Color"
 msgstr "Колір контуру"
 
-#: src/capture-window.vala:242 src/image_stack.blp:299
+#: src/capture-window.vala:241 src/image_stack.blp:299
 msgid "Clear All"
 msgstr "Очистити все"
 
-#: src/capture-window.vala:294
+#: src/capture-window.vala:293
 msgid "Drag to select an area"
 msgstr "Перетягніть, щоб позначити ділянку"
 
-#: src/capture-window.vala:303 src/confirm_close_dialog.blp:12
-#: src/ocr_dialog.blp:103
+#: src/capture-window.vala:302 src/confirm_close_dialog.blp:12
+#: src/ocr_dialog.blp:100 src/ocr_dialog.blp:161 src/ocr-dialog.vala:209
 msgid "Copy"
 msgstr "Копіювати"
 
-#: src/capture-window.vala:311 src/confirm_close_dialog.blp:13
+#: src/capture-window.vala:310 src/confirm_close_dialog.blp:13
 msgid "Close"
 msgstr "Закрити"
 
-#: src/capture-window.vala:327 src/image_stack.blp:279
+#: src/capture-window.vala:326 src/image_stack.blp:279
 #: src/shortcuts-dialog.blp:43
 msgid "Undo"
 msgstr "Скасувати"
@@ -399,17 +384,14 @@ msgid "Outline Color Picker"
 msgstr "Колір обведення"
 
 #: src/gradia-daemon.c:78
-#| msgid "Interactive Screenshot"
 msgid "Take an Interactive Screenshot"
 msgstr "Зробити інтерактивний знімок екрана"
 
 #: src/gradia-daemon.c:80
-#| msgid "Take Fullscreen Screenshot"
 msgid "Take a Full Screen Screenshot"
 msgstr "Зробити повноекранний знімок екрана"
 
 #: src/gradia-daemon.c:84
-#| msgid "Annotate your screenshots"
 msgid "Annotate the Screen"
 msgstr "Анотувати екран"
 
@@ -427,7 +409,6 @@ msgid "Open Step Dialog"
 msgstr "Відкрити вікно кроків"
 
 #: src/gradient_selector.blp:14
-#| msgid "Gradient Presets…"
 msgid "Gradient Presets"
 msgstr "Набори градієнтів"
 
@@ -456,12 +437,10 @@ msgid "Remove Selected Color Step"
 msgstr "Вилучити обраний крок кольору"
 
 #: src/gradient_selector.blp:127
-#| msgid "Gradient"
 msgid "Gradient Colors"
 msgstr "Градієнтні кольори"
 
 #: src/gradient_selector.blp:139 src/selectors.vala:122
-#| msgid "Edit Gradient Steps"
 msgid "Edit Mesh Gradient"
 msgstr "Редагувати сітковий градієнт"
 
@@ -505,16 +484,15 @@ msgstr "Непідтримуване розширення файлу зобра�
 msgid "Export Failed"
 msgstr "Помилка експорту"
 
-#: src/image-exporters.vala:125 src/image-exporters.vala:225
+#: src/image-exporters.vala:125 src/image-exporters.vala:226
 msgid "Image Copied"
 msgstr "Скопійовано"
 
-#: src/image-exporters.vala:128 src/image-exporters.vala:217
+#: src/image-exporters.vala:128 src/image-exporters.vala:218
 msgid "Failed to copy image to clipboard"
 msgstr "Не вдалося скопіювати зображення до буферу обміну"
 
 #: src/image-exporters.vala:171
-#| msgid "Upload"
 msgid "Uploading…"
 msgstr "Вивантаження…"
 
@@ -534,7 +512,7 @@ msgstr "Жодного виводу від команди"
 msgid "Link generated successfully"
 msgstr "Посилання успішно згенероване"
 
-#: src/image-exporters.vala:198
+#: src/image-exporters.vala:198 src/ocr_dialog.blp:151 src/ocr-dialog.vala:211
 msgid "Open Link"
 msgstr "Відкрити посилання"
 
@@ -546,15 +524,15 @@ msgstr "Зображення скопійовано до буферу обмін
 msgid "Failed to run custom export command"
 msgstr "Не вдалося запустити власну команду експорту"
 
-#: src/image-exporters.vala:225
+#: src/image-exporters.vala:226
 msgid "You can now paste it from the clipboard."
 msgstr "Тепер ви можете вставити його з буферу обміну."
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Close Operation Failed"
 msgstr "Помилка завершення операції"
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Failed to export image"
 msgstr "Не вдалося експортувати зображення"
 
@@ -600,7 +578,6 @@ msgstr "Фрагмент коду створено!"
 
 #: src/image-loaders.vala:36
 #, c-format
-#| msgid "Failed to load image from URL."
 msgid "Failed to load image: %s"
 msgstr "Помилка під час завантаження зображення: %s"
 
@@ -614,17 +591,14 @@ msgid "Open Image"
 msgstr "Відкрити зображення"
 
 #: src/image-loaders.vala:68 src/image_sidebar.blp:60
-#| msgid "Image"
 msgid "Add Image"
 msgstr "Додати зображення"
 
 #: src/image-loaders.vala:71
-#| msgid "Failed to export image"
 msgid "Failed to add image"
 msgstr "Не вдалося додати зображення"
 
 #: src/image-loaders.vala:94
-#| msgid "Drop Image Here"
 msgid "Dropped Image"
 msgstr "Скинуте зображення"
 
@@ -637,7 +611,6 @@ msgid "Image Background"
 msgstr "Зображення"
 
 #: src/image_selector.blp:9
-#| msgid "Image Presets…"
 msgid "Image Presets"
 msgstr "Набори налаштувань зображень"
 
@@ -662,27 +635,22 @@ msgid "Image Options"
 msgstr "Параметри зображення"
 
 #: src/image_sidebar.blp:69
-#| msgid "Corner Radius"
 msgid "_Corner Radius"
 msgstr "_Радіус кутів"
 
 #: src/image_sidebar.blp:107
-#| msgid "Shadow"
 msgid "_Shadow"
 msgstr "_Тінь"
 
 #: src/image_sidebar.blp:142
-#| msgid "Auto Balance"
 msgid "_Auto Balance"
 msgstr "_Автоматичний баланс"
 
 #: src/image_sidebar.blp:149
-#| msgid "Save Options"
 msgid "Canvas Options"
 msgstr "Параметри полотна"
 
 #: src/image_sidebar.blp:152
-#| msgid "Padding"
 msgid "_Padding"
 msgstr "_Фаска"
 
@@ -700,7 +668,6 @@ msgid "N/A"
 msgstr "Н/Д"
 
 #: src/image_sidebar.blp:208
-#| msgid "Location"
 msgid "_Location"
 msgstr "_Місце"
 
@@ -713,7 +680,6 @@ msgid "Modified image size"
 msgstr "Розмір модифікованого зображення"
 
 #: src/image_sidebar.blp:253
-#| msgid "Save to File"
 msgid "Save File"
 msgstr "Зберегти файл"
 
@@ -726,32 +692,26 @@ msgid "Share Image"
 msgstr "Поділитися зображенням"
 
 #: src/image_sidebar.blp:317
-#| msgid "Source Snippets"
 msgid "_Source Snippets"
 msgstr "_Фрагменти коду"
 
 #: src/image_sidebar.blp:322
-#| msgid "Delete Taken Screenshot(s)"
 msgid "_Delete Taken Screenshot(s)"
 msgstr "_Вилучити зроблені знімки екрана"
 
 #: src/image_sidebar.blp:329 src/welcome_page.blp:115
-#| msgid "Preferences"
 msgid "_Preferences"
 msgstr "Налаштування"
 
 #: src/image_sidebar.blp:334 src/welcome_page.blp:120
-#| msgid "Keyboard Shortcuts"
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
 #: src/image_sidebar.blp:339 src/welcome_page.blp:125
-#| msgid "About Gradia"
 msgid "D_onate to Gradia"
 msgstr "Підтримати Gradia _фінансово"
 
 #: src/image_sidebar.blp:344 src/welcome_page.blp:130
-#| msgid "About Gradia"
 msgid "_About Gradia"
 msgstr "_Про Gradia"
 
@@ -764,12 +724,11 @@ msgid "Open Sidebar"
 msgstr "Відкрити бічну панель"
 
 #: src/image_stack.blp:108
-#| msgid "Drop Image Here"
 msgid "Crop Image"
 msgstr "Обрізати зображення"
 
-#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
-#: src/preferences_window.blp:143
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:12
+#: src/ocr_dialog.blp:18 src/preferences_window.blp:143
 msgid "Text Extraction"
 msgstr "Розпізнавання тексту"
 
@@ -778,7 +737,6 @@ msgid "Erase Selected"
 msgstr "Стерти обране"
 
 #: src/image_stack.blp:158
-#| msgid "Disable all options"
 msgid "Disable Crop"
 msgstr "Вимкнути обрізання"
 
@@ -806,31 +764,33 @@ msgstr "Збільшити"
 msgid "Redo"
 msgstr "Повторити"
 
-#: src/loaded-image.vala:233
+#: src/loaded-image.vala:234
 msgid "Clipboard Image"
 msgstr "Зображення з буферу обміну"
 
-#: src/loaded-image.vala:235 src/loaded-image.vala:249
-#| msgid "Screenshots"
-msgid "Screenshot"
-msgstr "Знімок вікна"
+#: src/loaded-image.vala:236
+#| msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgid "Screenshot From %Y-%m-%d %H-%M-%S"
+msgstr "Знімок вікна від %Y-%m-%d %H-%M-%S"
 
-#: src/loaded-image.vala:237
-#| msgid "Select Image"
-msgid "Generated Image"
-msgstr "Створене зображення"
+#: src/loaded-image.vala:238
+#| msgid "Edited Image From %Y-%m-%d %H-%M-%S"
+msgid "Snippet From %Y-%m-%d %H-%M-%S"
+msgstr "Фрагмент від %Y-%m-%d %H-%M-%S"
 
-#: src/loaded-image.vala:247
+#: src/loaded-image.vala:248
 msgid "From clipboard"
 msgstr "З буферу обміну"
 
-#: src/loaded-image.vala:251
-#| msgid "Image Sources"
+#: src/loaded-image.vala:250
+msgid "Screenshot"
+msgstr "Знімок вікна"
+
+#: src/loaded-image.vala:252
 msgid "Source"
 msgstr "Джерело"
 
 #: src/mesh-gradient-dialog.vala:264
-#| msgid "Gradient"
 msgid "Mesh Gradient"
 msgstr "Сітковий градієнт"
 
@@ -839,7 +799,6 @@ msgid "Remove Point"
 msgstr "Вилучити точку"
 
 #: src/mesh-gradient-dialog.vala:295
-#| msgid "End Color"
 msgid "Point Color"
 msgstr "Колір точки"
 
@@ -852,57 +811,69 @@ msgid ""
 "Click to add a point, drag to move it and press Delete to remove it. Up to "
 "eight points."
 msgstr ""
-"Клацніть, щоб додати точку, перетягніть її, щоб пересунути, і натисніть клаві"
-"шу Delete, щоб вилучити. Можна додати до восьми точок."
+"Клацніть, щоб додати точку, перетягніть її, щоб пересунути, і натисніть "
+"клавішу Delete, щоб вилучити. Можна додати до восьми точок."
 
-#: src/ocr_dialog.blp:16
+#: src/ocr_dialog.blp:19
 msgid "Crop image to adjust OCR area"
 msgstr "Обріжте зображення для вибору області розпізнавання"
 
-#: src/ocr_dialog.blp:22
+#: src/ocr_dialog.blp:24
 msgid "Select Language"
 msgstr "Вибрати мову"
 
-#: src/ocr_dialog.blp:57
+#: src/ocr_dialog.blp:54
 msgid "No Text Found"
 msgstr "Текст не знайдено"
 
-#: src/ocr_dialog.blp:58
+#: src/ocr_dialog.blp:55
 msgid "Please make a new selection"
 msgstr "Будь ласка, зробіть нове виділення"
 
-#: src/ocr_dialog.blp:67
-#| msgid "Text Extraction"
+#: src/ocr_dialog.blp:64
 msgid "Text Extraction Failed"
 msgstr "Не вдалося видобути текст"
 
-#: src/ocr-dialog.vala:63
-#| msgid "Delete"
-msgid "Delete Model"
-msgstr "Вилучити модель"
+#: src/ocr_dialog.blp:116
+msgid "Scan QR"
+msgstr "Сканувати QR-код"
 
-#: src/ocr-dialog.vala:63
-msgid "Download Model"
-msgstr "Отримати модель"
+#: src/ocr_dialog.blp:135 src/ocr-dialog.vala:194
+msgid "QR Code"
+msgid_plural "QR Codes"
+msgstr[0] "QR-код"
+msgstr[1] "QR-коди"
+msgstr[2] "QR-кодів"
+msgstr[3] "QR-код"
 
-#: src/ocr-dialog.vala:72
-#, c-format
-#| msgid "Link generated successfully"
-msgid "Downloaded '%s' Successfully"
-msgstr "«%s» успішно отримано"
-
-#: src/ocr-dialog.vala:75
-#, c-format
-#| msgid "Failed to load screenshot"
-msgid "Failed to Download '%s'"
-msgstr "Не вдалося отримати «%s»"
-
-#: src/ocr-dialog.vala:87
-#| msgid "Language Models"
+#: src/ocr-dialog.vala:40
 msgid "OCR Language Models"
 msgstr "Мовні моделі для розпізнавання тексту"
 
-#: src/ocr-dialog.vala:171
+#: src/ocr-dialog.vala:72
+msgid "Delete Model"
+msgstr "Вилучити модель"
+
+#: src/ocr-dialog.vala:72
+msgid "Download Model"
+msgstr "Отримати модель"
+
+#: src/ocr-dialog.vala:81
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr "«%s» успішно отримано"
+
+#: src/ocr-dialog.vala:84
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr "Не вдалося отримати «%s»"
+
+#: src/ocr-dialog.vala:149
+#| msgid "No Text Found"
+msgid "No Text or QR Codes Found"
+msgstr "Не знайдено тексту або QR-кодів"
+
+#: src/ocr-dialog.vala:249
 msgid "Copied!"
 msgstr "Скопійовано!"
 
@@ -911,12 +882,10 @@ msgid "Language Models"
 msgstr "Мовні моделі"
 
 #: src/ocr_model_page.blp:21
-#| msgid "Select Language"
 msgid "Search languages…"
 msgstr "Шукати мови…"
 
 #: src/ocr_model_page.blp:50
-#| msgid "Using the correct language model can improve OCR accuracy."
 msgid ""
 "A Language Model is required to use the OCR feature.\n"
 "Using the correct language model improves OCR accuracy."
@@ -925,7 +894,6 @@ msgstr ""
 "Використання відповідної мовної моделі підвищує точність розпізнавання."
 
 #: src/ocr_model_page.blp:68
-#| msgid "No Text Found"
 msgid "No Results Found"
 msgstr "Нічого не знайдено"
 
@@ -942,7 +910,6 @@ msgid "General"
 msgstr "Загальні"
 
 #: src/preferences_window.blp:14
-#| msgid "Keyboard Shortcuts"
 msgid "Global Shortcuts"
 msgstr "Загальні клавіатурні скорочення"
 
@@ -952,12 +919,10 @@ msgstr ""
 "Налаштуйте комбінації клавіш у системних параметрах, у розділі «Програми»"
 
 #: src/preferences_window.blp:18
-#| msgid "Screenshots"
 msgid "Screens_hot"
 msgstr "Знім_ок екрана"
 
 #: src/preferences_window.blp:19
-#| msgid "Takes a screenshot of all screens instantly"
 msgid "Take a screenshot and open it in Gradia"
 msgstr "Зробити знімок екрана і відкрити його у Gradia"
 
@@ -974,7 +939,6 @@ msgid "Screenshots"
 msgstr "Знімки екрана"
 
 #: src/preferences_window.blp:34
-#| msgid "Recent Directory"
 msgid "_Recent Directory"
 msgstr "_Нещодавній каталог"
 
@@ -983,7 +947,6 @@ msgid "Used for home screen"
 msgstr "Для головного екрана"
 
 #: src/preferences_window.blp:59
-#| msgid "Image Format"
 msgid "_Save Format"
 msgstr "З_берегти формат"
 
@@ -996,17 +959,14 @@ msgid "Closing"
 msgstr "Закривання"
 
 #: src/preferences_window.blp:69
-#| msgid "When Exiting"
 msgid "_When Exiting"
 msgstr "П_ри виході"
 
 #: src/preferences_window.blp:74
-#| msgid "Ask For Confirmation"
 msgid "Ask for Confirmation"
 msgstr "Просити підтвердження"
 
 #: src/preferences_window.blp:75
-#| msgid "Copy and Close "
 msgid "Copy and Close"
 msgstr "Копіювати та закрити"
 
@@ -1023,7 +983,6 @@ msgid "Close the window once the image is copied"
 msgstr "Закрити вікно одразу після копіювання зображення"
 
 #: src/preferences_window.blp:88
-#| msgid "Overwrite last screenshot on close"
 msgid "_Overwrite Last Screenshot on Close"
 msgstr "П_ерезаписати останній знімок при закритті"
 
@@ -1036,7 +995,6 @@ msgid "Replace last screenshot file with annotated version on close"
 msgstr "Замінити файл останнього знімка анотованою версією при закриванні"
 
 #: src/preferences_window.blp:96
-#| msgid "Trash Screenshots on Close"
 msgid "_Trash Screenshots on Close"
 msgstr "Переміщати знімки до «С_мітника» при закритті"
 
@@ -1061,7 +1019,6 @@ msgstr ""
 "самостійно"
 
 #: src/preferences_window.blp:109
-#| msgid "Provider"
 msgid "_Provider"
 msgstr "_Надавач послуг"
 
@@ -1070,7 +1027,6 @@ msgid "None Selected"
 msgstr "Нічого не обрано"
 
 #: src/preferences_window.blp:134
-#| msgid "Confirm on Upload"
 msgid "_Confirm on Upload"
 msgstr "П_ідтверджувати при вивантаженні"
 
@@ -1079,7 +1035,6 @@ msgid "Ask for confirmation before running the upload command"
 msgstr "Питати про підтвердження перед тим як запустити команду вивантаження"
 
 #: src/preferences_window.blp:147
-#| msgid "Language Models"
 msgid "_Language Models"
 msgstr "_Мовні моделі"
 
@@ -1125,7 +1080,6 @@ msgid "Providers"
 msgstr "Надавачі послуг"
 
 #: src/provider_list_page.blp:38
-#| msgid "Image Upload Providers"
 msgid "Failed to Load Providers"
 msgstr "Не вдалося завантажити надавачів послуг"
 
@@ -1138,7 +1092,6 @@ msgstr ""
 "власні умови використання."
 
 #: src/provider-pages.vala:89
-#| msgid "Custom Provider"
 msgid "_Custom Provider"
 msgstr "_Нетиповий надавач послуг"
 
@@ -1201,7 +1154,6 @@ msgid "Please set it in the Preferences menu"
 msgstr "Будь ласка, вкажіть її у налаштуваннях"
 
 #: src/recent_picker.blp:40
-#| msgid "Preferences"
 msgid "Open Preferences"
 msgstr "Відкрити налаштування"
 
@@ -1270,7 +1222,6 @@ msgid "Oval"
 msgstr "Овал"
 
 #: src/shortcuts-dialog.blp:88 src/tool-config.vala:45
-#| msgid "Highlighter"
 msgid "Smart Highlighter"
 msgstr "Інтелектуальне підсвічування"
 
@@ -1319,7 +1270,6 @@ msgid "Pan Down"
 msgstr "Панорамування вниз"
 
 #: src/shortcuts-dialog.blp:165
-#| msgid "Open Sidebar"
 msgid "Toggle Sidebar"
 msgstr "Увімкнути або вимкнути бічну панель"
 
@@ -1332,7 +1282,6 @@ msgid "Open Source Snippets"
 msgstr "Відкрити фрагменти коду"
 
 #: src/shortcuts-dialog.blp:185
-#| msgid "Delete Taken Screenshot(s)"
 msgid "Delete Taken Screenshots"
 msgstr "Вилучити зроблені знімки екрана"
 
@@ -1389,7 +1338,6 @@ msgid "Drop Image Here"
 msgstr "Перетягніть зображення сюди"
 
 #: src/window.vala:435
-#| msgid "Select Folder"
 msgid "Select Provider"
 msgstr "Вибір надавача послуг"
 
@@ -1399,10 +1347,13 @@ msgstr "Підтвердити завантаження"
 
 #: src/window.vala:451
 #, c-format
-#| msgid "Are you sure you want to upload this image to {provider_name}?"
 msgid "Are you sure you want to upload this image to %s?"
 msgstr "Ви впевнені, що бажаєте вивантажити це зображення до %s?"
 
 #: src/window.vala:453
 msgid "Upload"
 msgstr "Вивантажити"
+
+#~| msgid "Select Image"
+#~ msgid "Generated Image"
+#~ msgstr "Створене зображення"
