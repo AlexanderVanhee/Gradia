@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-29 20:52+0000\n"
-"PO-Revision-Date: 2026-12-31 12:38+0100\n"
+"POT-Creation-Date: 2026-12-30 19:24+0000\n"
+"PO-Revision-Date: 2026-12-31 19:14+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -274,7 +274,7 @@ msgid "Drag to select an area"
 msgstr "Povlecite, da izberete območje"
 
 #: src/capture-window.vala:302 src/confirm_close_dialog.blp:12
-#: src/ocr_dialog.blp:103
+#: src/ocr_dialog.blp:100 src/ocr_dialog.blp:161 src/ocr-dialog.vala:209
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -502,11 +502,11 @@ msgstr "Slike ni mogoče shraniti v datoteko »%s«: neznana končnica."
 msgid "Export Failed"
 msgstr "Izvoz ni uspel"
 
-#: src/image-exporters.vala:125 src/image-exporters.vala:225
+#: src/image-exporters.vala:125 src/image-exporters.vala:226
 msgid "Image Copied"
 msgstr "Slika je kopirana"
 
-#: src/image-exporters.vala:128 src/image-exporters.vala:217
+#: src/image-exporters.vala:128 src/image-exporters.vala:218
 #, fuzzy
 msgid "Failed to copy image to clipboard"
 msgstr "Kopiraj mesto slike na odložišče"
@@ -532,7 +532,7 @@ msgstr "Brez izhoda ukaza"
 msgid "Link generated successfully"
 msgstr "Povezava je bila uspešno izdelana."
 
-#: src/image-exporters.vala:198
+#: src/image-exporters.vala:198 src/ocr_dialog.blp:151 src/ocr-dialog.vala:211
 msgid "Open Link"
 msgstr "Odpri povezavo"
 
@@ -545,16 +545,16 @@ msgstr "Rezultat je kopiran v odložišče"
 msgid "Failed to run custom export command"
 msgstr "Zaženi ukaz po meri v novem oknu"
 
-#: src/image-exporters.vala:225
+#: src/image-exporters.vala:226
 #, fuzzy
 msgid "You can now paste it from the clipboard."
 msgstr "Prilepiti je mogoče sliko iz odložišča."
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Close Operation Failed"
 msgstr "Dejanje zapiranja ni uspelo"
 
-#: src/image-exporters.vala:255
+#: src/image-exporters.vala:257
 msgid "Failed to export image"
 msgstr "Izvoz slike ni uspel"
 
@@ -767,8 +767,8 @@ msgstr "Odpri stransko vrstico"
 msgid "Crop Image"
 msgstr "Obreži sliko"
 
-#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:15
-#: src/preferences_window.blp:143
+#: src/image_stack.blp:124 src/ocr_dialog.blp:5 src/ocr_dialog.blp:12
+#: src/ocr_dialog.blp:18 src/preferences_window.blp:143
 msgid "Text Extraction"
 msgstr "Izlušči besedilo"
 
@@ -804,23 +804,27 @@ msgstr "Približaj"
 msgid "Redo"
 msgstr "Ponovi"
 
-#: src/loaded-image.vala:233
+#: src/loaded-image.vala:234
 msgid "Clipboard Image"
 msgstr "Slika na odložišču"
 
-#: src/loaded-image.vala:235 src/loaded-image.vala:249
-msgid "Screenshot"
-msgstr "Posnetek namizja"
+#: src/loaded-image.vala:236
+msgid "Screenshot From %Y-%m-%d %H-%M-%S"
+msgstr "Posnetek zaslona, %Y-%m–%d %H-%M-%S"
 
-#: src/loaded-image.vala:237
-msgid "Generated Image"
-msgstr "Ustvarjena slika"
+#: src/loaded-image.vala:238
+msgid "Snippet From %Y-%m-%d %H-%M-%S"
+msgstr "Odlomek, %Y-%m-%d %H-%M-%S"
 
-#: src/loaded-image.vala:247
+#: src/loaded-image.vala:248
 msgid "From clipboard"
 msgstr "Z odložišča"
 
-#: src/loaded-image.vala:251
+#: src/loaded-image.vala:250
+msgid "Screenshot"
+msgstr "Posnetek namizja"
+
+#: src/loaded-image.vala:252
 msgid "Source"
 msgstr "Vir"
 
@@ -850,53 +854,69 @@ msgstr ""
 "Kliknite, da dodate točko, povlecite, da jo premaknete, in pritisnite tipko "
 "Delete, da jo odstranite. Največ osem točk."
 
-#: src/ocr_dialog.blp:16
+#: src/ocr_dialog.blp:19
 msgid "Crop image to adjust OCR area"
 msgstr "Obreži sliko, da prilagodiš območje za optično prepoznavo besedila"
 
-#: src/ocr_dialog.blp:22
+#: src/ocr_dialog.blp:24
 msgid "Select Language"
 msgstr "Izbor jezika"
 
-#: src/ocr_dialog.blp:57
+#: src/ocr_dialog.blp:54
 #, fuzzy
 msgid "No Text Found"
 msgstr "Na sliki ni razpoznanega besedila"
 
-#: src/ocr_dialog.blp:58
+#: src/ocr_dialog.blp:55
 #, fuzzy
 msgid "Please make a new selection"
 msgstr "Opravite izbor:"
 
-#: src/ocr_dialog.blp:67
+#: src/ocr_dialog.blp:64
 #, fuzzy
 msgid "Text Extraction Failed"
 msgstr "Preučevanje metapodatkov je spodletelo"
 
-#: src/ocr-dialog.vala:63
-msgid "Delete Model"
-msgstr "Izbriši model"
+#: src/ocr_dialog.blp:116
+msgid "Scan QR"
+msgstr "Preberi kodo QR"
 
-#: src/ocr-dialog.vala:63
-msgid "Download Model"
-msgstr "Prenesi model"
+#: src/ocr_dialog.blp:135 src/ocr-dialog.vala:194
+msgid "QR Code"
+msgid_plural "QR Codes"
+msgstr[0] "Kode QR"
+msgstr[1] "Koda QR"
+msgstr[2] "Kodi QR"
+msgstr[3] "Kode QR"
 
-#: src/ocr-dialog.vala:72
-#, c-format
-msgid "Downloaded '%s' Successfully"
-msgstr "Datoteka »%s« je bila uspešno prenesena"
-
-#: src/ocr-dialog.vala:75
-#, fuzzy, c-format
-msgid "Failed to Download '%s'"
-msgstr "Datoteke ni bilo mogoče prenesti: %s"
-
-#: src/ocr-dialog.vala:87
+#: src/ocr-dialog.vala:40
 #, fuzzy
 msgid "OCR Language Models"
 msgstr "Jezikovni modeli OCR"
 
-#: src/ocr-dialog.vala:171
+#: src/ocr-dialog.vala:72
+msgid "Delete Model"
+msgstr "Izbriši model"
+
+#: src/ocr-dialog.vala:72
+msgid "Download Model"
+msgstr "Prenesi model"
+
+#: src/ocr-dialog.vala:81
+#, c-format
+msgid "Downloaded '%s' Successfully"
+msgstr "Datoteka »%s« je bila uspešno prenesena"
+
+#: src/ocr-dialog.vala:84
+#, c-format
+msgid "Failed to Download '%s'"
+msgstr "Prenos datoteke »%s« ni uspel"
+
+#: src/ocr-dialog.vala:149
+msgid "No Text or QR Codes Found"
+msgstr "Besedilo ali QR-kode niso bile najdene"
+
+#: src/ocr-dialog.vala:249
 msgid "Copied!"
 msgstr "Kopirano!"
 
@@ -934,9 +954,8 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/preferences_window.blp:14
-#, fuzzy
 msgid "Global Shortcuts"
-msgstr "Tipkovne bližnjice"
+msgstr "Globalne tipkovne bližnjice"
 
 #: src/preferences_window.blp:15
 #, fuzzy
