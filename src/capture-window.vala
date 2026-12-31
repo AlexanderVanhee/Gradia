@@ -574,7 +574,7 @@ public class Gd.CaptureWindow : Gtk.ApplicationWindow {
             return session.selected.on_key (key, code, state);
         var lower = Gdk.keyval_to_lower (key);
         if ((state & Gdk.ModifierType.CONTROL_MASK) != 0) {
-            if (lower == Gdk.Key.c)
+            if (lower == Gdk.Key.c && !drawing.text_editing)
                 finish.begin (false);
             else if (lower == Gdk.Key.z && (state & Gdk.ModifierType.SHIFT_MASK) != 0)
                 drawing.redo ();

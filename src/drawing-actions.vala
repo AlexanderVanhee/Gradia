@@ -746,14 +746,15 @@ public class Gd.TextAction : DrawingAction {
     private const double MAX_FONT_SIZE = 2000;
     private const double PADDING_X = 4;
     private const double PADDING_Y = 2;
+    private const double MIN_WIDTH_EM = 5;
 
     public Graphene.Point position;
     public double font_size;
+    private double wrap_width;
 
     private string _text;
     private string layout_key = "";
     private Pango.Layout? layout;
-    private double ink_x;
     private double ink_y;
     private double ink_width;
     private double ink_height;
@@ -764,8 +765,11 @@ public class Gd.TextAction : DrawingAction {
     public string text {
         get { return _text; }
         set {
+            var before = corners ()[0];
             _text = value;
             changed ();
+            var after = corners ()[0];
+            translate (before.x - after.x, before.y - after.y);
         }
     }
 
@@ -784,39 +788,43 @@ public class Gd.TextAction : DrawingAction {
         return is_visible (options.border_color) ? 3.0 : 0.0;
     }
 
+    public void set_box_width (double value) {
+        var inner = double.max (value - 2 * (PADDING_X + outline ()), MIN_WIDTH_EM * font_size);
+        if (inner == wrap_width)
+            return;
+        wrap_width = inner;
+        changed ();
+    }
+
+    public void place_caret_at (Graphene.Point p) {
+        var r = bounds ();
+        translate (p.x - r.get_x () - PADDING_X - outline (), p.y - r.get_y () - r.get_height () / 2);
+    }
+
     private void measure () {
-        var key = "%g|%s|%s".printf (font_size, options.key (), _text);
+        var key = "%g|%g|%s|%s".printf (font_size, wrap_width, options.key (), _text);
         if (key == layout_key)
             return;
         layout_key = key;
         layout = make_layout (new Cairo.Context (new Cairo.ImageSurface (Cairo.Format.ARGB32, 1, 1)));
-        double x0 = double.MAX, y0 = double.MAX, x1 = -double.MAX, y1 = -double.MAX;
-        var iter = layout.get_iter ();
-        do {
-            Pango.Rectangle lr;
-            iter.get_line_extents (null, out lr);
-            x0 = double.min (x0, lr.x / (double) Pango.SCALE);
-            y0 = double.min (y0, lr.y / (double) Pango.SCALE);
-            x1 = double.max (x1, (lr.x + lr.width) / (double) Pango.SCALE);
-            y1 = double.max (y1, (lr.y + lr.height) / (double) Pango.SCALE);
-        } while (iter.next_line ());
-        ink_x = x0;
-        ink_y = y0;
-        ink_width = x1 - x0;
-        ink_height = y1 - y0;
+        Pango.Rectangle extents;
+        layout.get_extents (null, out extents);
+        ink_y = extents.y / (double) Pango.SCALE;
+        ink_width = wrap_width > 0 ? wrap_width : double.max (extents.width / (double) Pango.SCALE, MIN_WIDTH_EM * font_size);
+        ink_height = extents.height / (double) Pango.SCALE;
     }
 
     public override Graphene.Rect bounds () {
         measure ();
         var ox = PADDING_X + outline ();
         var oy = PADDING_Y + outline ();
-        return Graphene.Rect ().init ((float) (position.x - ink_width / 2 - ox), (float) (position.y - ink_height - oy),
+        return Graphene.Rect ().init (position.x, position.y,
                                       (float) Math.ceil (ink_width + 2 * ox), (float) Math.ceil (ink_height + 2 * oy));
     }
 
     private Graphene.Point text_origin () {
         var r = bounds ();
-        return { (float) (r.get_x () + PADDING_X + outline () - ink_x), (float) (r.get_y () + PADDING_Y + outline () - ink_y) };
+        return { (float) (r.get_x () + PADDING_X + outline ()), (float) (r.get_y () + PADDING_Y + outline () - ink_y) };
     }
 
     private void ensure_rendered (double k) {
@@ -825,7 +833,7 @@ public class Gd.TextAction : DrawingAction {
         if (rendered != null && key == rendered_key)
             return;
         var rect = bounds ();
-        var ox = PADDING_X + outline () - ink_x;
+        var ox = PADDING_X + outline ();
         var oy = PADDING_Y + outline () - ink_y;
         var surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, int.max (1, (int) Math.ceil (rect.get_width () * k)),
                                               int.max (1, (int) Math.ceil (rect.get_height () * k)));
@@ -840,16 +848,15 @@ public class Gd.TextAction : DrawingAction {
             cr.fill ();
         }
 
-        cr.move_to (ox, oy);
         if (outline () > 0) {
             var border = options.border_color;
-            Pango.cairo_layout_path (cr, drawn);
+            outline_path (cr, drawn, ox, oy);
             cr.set_source_rgba (border.red, border.green, border.blue, border.alpha);
             cr.set_line_width (outline () * 2);
             cr.set_line_join (Cairo.LineJoin.ROUND);
             cr.stroke ();
-            cr.move_to (ox, oy);
         }
+        cr.move_to (ox, oy);
         var color = options.primary_color;
         cr.set_source_rgba (color.red, color.green, color.blue, color.alpha);
         Pango.cairo_show_layout (cr, drawn);
@@ -860,13 +867,26 @@ public class Gd.TextAction : DrawingAction {
         surface_key = "text:%u:%u".printf (id, ++renders);
     }
 
+    private static void outline_path (Cairo.Context cr, Pango.Layout layout, double ox, double oy) {
+        var iter = layout.get_iter ();
+        do {
+            unowned Pango.GlyphItem? run = iter.get_run_readonly ();
+            if (run == null || "Emoji" in run.item.analysis.font.describe ().get_family ())
+                continue;
+            Pango.Rectangle extents;
+            iter.get_run_extents (null, out extents);
+            cr.move_to (ox + extents.x / (double) Pango.SCALE, oy + iter.get_baseline () / (double) Pango.SCALE);
+            Pango.cairo_glyph_string_path (cr, run.item.analysis.font, run.glyphs);
+        } while (iter.next_run ());
+    }
+
     private void background_path (Cairo.Context cr, Pango.Layout layout, double ox, double oy) {
         var n = layout.get_line_count ();
         var x0 = new double[n];
         var x1 = new double[n];
         var top = new double[n];
         var bottom = new double[n];
-        var min_height = double.MAX;
+        var empty = new bool[n];
         var iter = layout.get_iter ();
         for (var i = 0; i < n; i++) {
             Pango.Rectangle lr;
@@ -875,17 +895,36 @@ public class Gd.TextAction : DrawingAction {
             double ly = lr.y / (double) Pango.SCALE;
             double lw = lr.width / (double) Pango.SCALE;
             double lh = lr.height / (double) Pango.SCALE;
+            empty[i] = lw == 0;
             if (lw < lh / 3) {
                 lx -= (lh / 3 - lw) / 2;
                 lw = lh / 3;
             }
             x0[i] = ox + lx - PADDING_X;
             x1[i] = ox + lx + lw + PADDING_X;
-            top[i] = oy + ly - (i == 0 ? PADDING_Y : 0);
-            bottom[i] = oy + ly + lh + (i == n - 1 ? PADDING_Y : 0);
-            min_height = double.min (min_height, bottom[i] - top[i]);
+            top[i] = oy + ly;
+            bottom[i] = oy + ly + lh;
             iter.next_line ();
         }
+
+        var start = 0;
+        for (var i = 0; i <= n; i++) {
+            if (i < n && !empty[i])
+                continue;
+            if (i > start) {
+                top[start] -= PADDING_Y;
+                bottom[i - 1] += PADDING_Y;
+                block_path (cr, x0[start:i], x1[start:i], top[start:i], bottom[start:i]);
+            }
+            start = i + 1;
+        }
+    }
+
+    private static void block_path (Cairo.Context cr, double[] x0, double[] x1, double[] top, double[] bottom) {
+        var n = x0.length;
+        var min_height = double.MAX;
+        for (var i = 0; i < n; i++)
+            min_height = double.min (min_height, bottom[i] - top[i]);
 
         double[] raw = {};
         for (var i = 0; i < n; i++)
@@ -954,15 +993,52 @@ public class Gd.TextAction : DrawingAction {
         font_options.set_hint_metrics (Cairo.HintMetrics.OFF);
         font_options.set_hint_style (Cairo.HintStyle.NONE);
         Pango.cairo_context_set_font_options (result.get_context (), font_options);
+        result.get_context ().set_round_glyph_positions (false);
         result.context_changed ();
         var desc = new Pango.FontDescription ();
         desc.set_family (options.font);
         desc.set_size ((int) (font_size * Pango.SCALE));
         desc.set_variations ("opsz=%g".printf (font_size));
         result.set_font_description (desc);
-        result.set_alignment (Pango.Alignment.CENTER);
+        result.set_wrap (Pango.WrapMode.WORD_CHAR);
         result.set_text (_text, -1);
+        if (wrap_width > 0)
+            result.set_width ((int) Math.ceil (wrap_width * Pango.SCALE));
         return result;
+    }
+
+    public Graphene.Point[] selection_quads (int start, int end) {
+        Graphene.Point[] quads = {};
+        if (start >= end)
+            return quads;
+        var origin = text_origin ();
+        var iter = layout.get_iter ();
+        do {
+            unowned Pango.LayoutLine line = iter.get_line_readonly ();
+            var first = line.start_index;
+            var last = first + line.length;
+            if (end <= first || start > last)
+                continue;
+            Pango.Rectangle lr;
+            iter.get_line_extents (null, out lr);
+            int from, to;
+            line.index_to_x (int.max (start, first), false, out from);
+            if (end >= last)
+                to = lr.width;
+            else
+                line.index_to_x (end, false, out to);
+            var x0 = origin.x + (lr.x + from) / (float) Pango.SCALE;
+            var x1 = origin.x + (lr.x + to) / (float) Pango.SCALE;
+            var y0 = origin.y + lr.y / (float) Pango.SCALE;
+            var y1 = y0 + lr.height / (float) Pango.SCALE;
+            if (end > last)
+                x1 += (y1 - y0) / 4;
+            quads += to_world ({ x0, y0 });
+            quads += to_world ({ x1, y0 });
+            quads += to_world ({ x1, y1 });
+            quads += to_world ({ x0, y1 });
+        } while (iter.next_line ());
+        return quads;
     }
 
     public void caret (int index, out Graphene.Point top, out Graphene.Point bottom) {
@@ -998,6 +1074,7 @@ public class Gd.TextAction : DrawingAction {
         var size = (font_size * Math.sqrt (sx * sy)).clamp (MIN_FONT_SIZE, MAX_FONT_SIZE);
         if (size == font_size)
             return;
+        wrap_width *= size / font_size;
         font_size = size;
         changed ();
     }
@@ -1007,13 +1084,16 @@ public class Gd.TextAction : DrawingAction {
     }
 
     protected override DrawingAction create_copy () {
-        return new TextAction (position, _text, options.copy (), font_size);
+        var copy = new TextAction (position, _text, options.copy (), font_size);
+        copy.wrap_width = wrap_width;
+        return copy;
     }
 
     protected override void copy_from (DrawingAction other) {
         var o = (TextAction) other;
         position = o.position;
         font_size = o.font_size;
+        wrap_width = o.wrap_width;
         _text = o._text;
     }
 }

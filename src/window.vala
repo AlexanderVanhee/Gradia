@@ -176,7 +176,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
             else
                 import_manager.load_from_clipboard.begin ();
         }, { "<Primary>v" }, true, null, true);
-        create_action ("screenshot", () => import_manager.take_screenshot (), { "<Primary>a" });
+        create_action ("screenshot", () => import_manager.take_screenshot (), { "<Primary>a" }, true, null, true);
         create_action ("open-path", (p) => import_manager.open (File.new_for_path (p.get_string ())), null, true, "s");
 
         create_action ("del-selected", () => drawing_overlay.remove_selected_action (), { "Delete" }, true, null, true);

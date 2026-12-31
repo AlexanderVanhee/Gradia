@@ -6,6 +6,9 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private const float SNAP_REACH = 6;
     private const float SNAP_MAX_SPEED = 0.5f;
     private const float HANDLE_RADIUS = 7;
+    private const float TEXT_OUTLINE_GAP = 10;
+    private const double TEXT_DRAG_THRESHOLD = 4;
+    private bool selecting_text;
     private const float HANDLE_HIT = 10;
     private const float ROTATE_OFFSET = 30;
     private const float ROTATE_RADIUS = 12;
@@ -83,6 +86,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     private int paste_count;
 
     private InlineTextEditor editor = new InlineTextEditor ();
+    private Gtk.EmojiChooser? emoji_chooser;
 
     construct {
         focusable = true;
@@ -111,7 +115,12 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         add_controller (keys);
         editor.redraw.connect (queue_draw);
         editor.finished.connect (on_text_finished);
-        editor.notify["active"].connect (() => text_editing = editor.active);
+        editor.emoji_requested.connect (show_emoji_chooser);
+        editor.notify["active"].connect (() => {
+            text_editing = editor.active;
+            if (!editor.active)
+                selection.clear ();
+        });
 
         selection.changed.connect (() => {
             if (erase_selected_revealer != null)
@@ -132,7 +141,28 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
     public override void dispose () {
         editor.finish ();
+        emoji_chooser?.unparent ();
+        emoji_chooser = null;
         base.dispose ();
+    }
+
+    public override void size_allocate (int width, int height, int baseline) {
+        emoji_chooser?.present ();
+    }
+
+    private void show_emoji_chooser () {
+        if (emoji_chooser == null) {
+            emoji_chooser = new Gtk.EmojiChooser ();
+            emoji_chooser.set_parent (this);
+            emoji_chooser.emoji_picked.connect ((emoji) => editor.insert (emoji));
+            emoji_chooser.closed.connect (() => grab_focus ());
+        }
+        Graphene.Point top, bottom;
+        editor.text.caret (editor.caret, out top, out bottom);
+        var from = units_to_widget (top);
+        var to = units_to_widget (bottom);
+        emoji_chooser.pointing_to = { (int) to.x, (int) from.y, 1, int.max (1, (int) (to.y - from.y)) };
+        emoji_chooser.popup ();
     }
 
     public override void unrealize () {
@@ -413,8 +443,11 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     public bool remove_selected_action () {
+        var targets = new Gee.ArrayList<DrawingAction> ();
+        targets.add_all (selection.actions);
+        editor.finish ();
         history.flush ();
-        var removed = actions.remove_all (selection.actions);
+        var removed = actions.remove_all (targets);
         selection.clear ();
         history.flush ();
         return removed;
@@ -610,7 +643,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
                 continue;
             }
             var span = handle.dx () != 0 ? box.height : box.width;
-            if (!selection.locks_aspect && span * scale >= MIN_EDGE_HANDLE_SPAN)
+            var wraps = selection.single is TextAction && handle.dx () != 0;
+            if (wraps || (!selection.locks_aspect && span * scale >= MIN_EDGE_HANDLE_SPAN))
                 edges += handle;
         }
         foreach (var handle in edges)
@@ -632,10 +666,20 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         return units_to_widget (arrow.to_world (arrow.bend));
     }
 
-    private Handle handle_at (double x, double y) {
-        if (selection.is_empty || editor.active)
-            return Handle.NONE;
+    private SelectionBox display_box () {
         var box = selection.box ();
+        if (selection.single is TextAction) {
+            var pad = 2 * TEXT_OUTLINE_GAP * ui_unit () / (float) units_scale ();
+            box.width += pad;
+            box.height += pad;
+        }
+        return box;
+    }
+
+    private Handle handle_at (double x, double y) {
+        if (selection.is_empty)
+            return Handle.NONE;
+        var box = display_box ();
         var reach = HANDLE_HIT * ui_unit ();
         var bend = bend_knob ();
         if (bend != null && Math.hypot (bend.x - x, bend.y - y) <= reach)
@@ -672,7 +716,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private void start_transform (Handle handle, Graphene.Point p) {
-        history.flush ();
+        if (!editor.active)
+            history.flush ();
         transform = new SelectionTransform (selection.actions, selection.box (), handle, p);
         last_drag_time = 0;
         drag_speed = 0;
@@ -735,8 +780,16 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var p = widget_to_units (x, y);
 
         if (editor.active) {
+            if (transform != null || handle_at (x, y) != Handle.NONE)
+                return;
             if (editor.text.hit (p)) {
-                editor.move_caret (text_index_at (x, y));
+                var index = text_index_at (x, y);
+                if (n_press == 2)
+                    editor.select_word (index);
+                else if (n_press > 2)
+                    editor.select_line (index);
+                else
+                    editor.move_caret (index, has_modifier (gesture, Gdk.ModifierType.SHIFT_MASK));
                 return;
             }
             editor.finish ();
@@ -752,7 +805,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
             var text = action_at (p) as TextAction;
             if (text == null) {
                 text = new TextAction (p, "", options.copy (), font_size);
-                text.move_pivot_to (p);
+                text.place_caret_at (p);
             }
             begin_editing (text, x, y);
         } else if (mode == DrawingMode.SELECT && n_press == 2 && handle_at (x, y) == Handle.TILT) {
@@ -773,7 +826,15 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var mode = options.mode;
         if (!is_current_event (gesture, Gdk.EventType.BUTTON_PRESS, Gdk.EventType.TOUCH_BEGIN))
             return;
-        if (erasing || mode == DrawingMode.TEXT || editor.active)
+        if (editor.active) {
+            var handle = handle_at (x, y);
+            if (handle != Handle.NONE)
+                start_transform (handle, widget_to_units (x, y));
+            else
+                selecting_text = editor.text.hit (widget_to_units (x, y));
+            return;
+        }
+        if (erasing || mode == DrawingMode.TEXT)
             return;
         if (mode != DrawingMode.SELECT && !is_point_in_image (x, y))
             return;
@@ -831,7 +892,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         var p = drag_point (gesture, dx, dy);
         constrain = has_modifier (gesture, Gdk.ModifierType.SHIFT_MASK);
 
-        if (marquee_active) {
+        if (selecting_text) {
+            if (editor.active && Math.hypot (dx, dy) > TEXT_DRAG_THRESHOLD)
+                editor.move_caret (editor.text.index_at (p), true);
+        } else if (marquee_active) {
             marquee_end = p;
         } else if (transform != null) {
             track_speed (gesture.get_current_event_time (), p);
@@ -852,13 +916,17 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private void on_drag_end (Gtk.GestureDrag gesture, double dx, double dy) {
-        if (marquee_active) {
+        if (selecting_text) {
+            selecting_text = false;
+        } else if (marquee_active) {
             finish_marquee ();
         } else if (transform != null) {
-            if (transform.modified)
-                history.flush ();
-            else
-                history.rebase ();
+            if (!editor.active) {
+                if (transform.modified)
+                    history.flush ();
+                else
+                    history.rebase ();
+            }
             transform = null;
         } else if (is_drawing) {
             constrain = has_modifier (gesture, Gdk.ModifierType.SHIFT_MASK);
@@ -901,6 +969,10 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private void on_motion (double x, double y) {
+        if (editor.active && (transform != null || handle_at (x, y) != Handle.NONE)) {
+            set_cursor_from_name (select_cursor (x, y));
+            return;
+        }
         switch (options.mode) {
         case DrawingMode.TEXT:
             set_cursor_from_name (is_point_in_image (x, y) ? "text" : "default");
@@ -938,6 +1010,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         history.flush ();
         selection.clear ();
         editor.begin (this, text, actions.contains (text), 0);
+        selection.set_single (text);
         if (text.text != "")
             editor.move_caret (text_index_at (x, y));
         grab_focus ();
@@ -1044,8 +1117,8 @@ public class Gd.DrawingOverlay : Gtk.Widget {
 
         var accent = Adw.StyleManager.get_default ().get_accent_color_rgba ();
         if (editor.active)
-            snapshot_editing (snapshot, accent);
-        else if (marquee_active)
+            snapshot_caret (snapshot, accent);
+        if (marquee_active)
             snapshot_marquee (snapshot, accent);
         else if (!selection.is_empty)
             snapshot_selection (snapshot, accent);
@@ -1083,9 +1156,23 @@ public class Gd.DrawingOverlay : Gtk.Widget {
         snapshot.restore ();
     }
 
-    private void snapshot_editing (Gtk.Snapshot snapshot, Gdk.RGBA accent) {
+    private void snapshot_caret (Gtk.Snapshot snapshot, Gdk.RGBA accent) {
         var text = editor.text;
-        snapshot_outline (snapshot, all_to_widget (text.corners (2)), accent);
+        var quads = text.selection_quads (editor.selection_start, editor.selection_end);
+        var fill = accent;
+        fill.alpha = 0.35f;
+        for (var i = 0; i < quads.length; i += 4) {
+            var path = new Gsk.PathBuilder ();
+            for (var j = 0; j < 4; j++) {
+                var point = units_to_widget (quads[i + j]);
+                if (j == 0)
+                    path.move_to (point.x, point.y);
+                else
+                    path.line_to (point.x, point.y);
+            }
+            path.close ();
+            snapshot.append_fill (path.to_path (), Gsk.FillRule.WINDING, fill);
+        }
         if (!editor.caret_visible)
             return;
         Graphene.Point top, bottom;
@@ -1094,7 +1181,7 @@ public class Gd.DrawingOverlay : Gtk.Widget {
     }
 
     private void snapshot_selection (Gtk.Snapshot snapshot, Gdk.RGBA accent) {
-        var box = selection.box ();
+        var box = display_box ();
         var corners = all_to_widget (box.corners ());
         snapshot_outline (snapshot, corners, accent);
 

@@ -270,6 +270,16 @@ public class Gd.SelectionTransform : Object {
         var h = box.height;
         Graphene.Point anchor = { -dx * w / 2, -dy * h / 2 };
 
+        var text = targets.length == 1 ? targets[0] as TextAction : null;
+        if (text != null && dy == 0) {
+            text.restore (originals[0]);
+            text.set_box_width ((q.x - anchor.x) * dx);
+            var r = text.bounds ();
+            text.move_pivot_to (box.to_world ({ anchor.x + dx * r.get_width () / 2, -h / 2 + r.get_height () / 2 }));
+            modified = true;
+            return;
+        }
+
         double sx = 1, sy = 1;
         if (keep_ratio && handle.is_corner ()) {
             var s = ((q.x - anchor.x) * dx * w + (q.y - anchor.y) * dy * h) / double.max (w * w + h * h, 1e-6);
