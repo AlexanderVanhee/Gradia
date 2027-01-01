@@ -66,6 +66,11 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         if (Config.BUILD_TYPE == "debug")
             add_css_class ("devel");
 
+        var settings = Settings.get_default ();
+        default_width = settings.window_width;
+        default_height = settings.window_height;
+        maximized = settings.window_maximized;
+
         composition = new Composition ();
         export_manager = new ExportManager (this);
         import_manager = new ImportManager (this);
@@ -327,6 +332,10 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
 
     private void finalize_close (bool copy) {
         var settings = Settings.get_default ();
+        settings.window_width = default_width;
+        settings.window_height = default_height;
+        settings.window_maximized = maximized;
+
         if (settings.trash_screenshots_on_close)
             import_manager.delete_screenshots ();
 
