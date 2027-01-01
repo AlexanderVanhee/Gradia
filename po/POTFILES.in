@@ -7,6 +7,7 @@ src/application.vala
 src/aspect-ratio-button.vala
 src/background-aspect-ratio-selector.vala
 src/background-selector.vala
+src/aspect_ratio_selector.blp
 src/background_selector.blp
 src/capture-session.vala
 src/capture-style-controls.vala

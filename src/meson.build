@@ -63,6 +63,7 @@ gradia_sources = files(
 
 blueprints = custom_target('blueprints',
   input: files(
+    'aspect_ratio_selector.blp',
     'background_selector.blp',
     'confirm_close_dialog.blp',
     'custom_provider_page.blp',

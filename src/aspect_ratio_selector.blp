@@ -1,0 +1,157 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GdAspectRatioSelector: Adw.ActionRow {
+  title: _("_Aspect Ratio");
+  activatable: true;
+  activated => $on_activated();
+
+  [suffix]
+  Gtk.Box {
+    spacing: 8;
+
+    Gtk.Label value_label {}
+
+    Gtk.Image arrow {
+      icon-name: "pan-down-symbolic";
+    }
+  }
+}
+
+Gtk.Popover popover {
+  child: Gtk.Box {
+    orientation: vertical;
+    spacing: 12;
+    margin-start: 6;
+    margin-end: 6;
+    margin-top: 6;
+    margin-bottom: 6;
+    width-request: 312;
+
+    Adw.ToggleGroup tabs {
+      homogeneous: true;
+
+      Adw.Toggle {
+        name: "ratios";
+        label: _("Ratios");
+      }
+
+      Adw.Toggle {
+        name: "social";
+        label: _("Social");
+      }
+
+      Adw.Toggle {
+        name: "custom";
+        label: _("Custom");
+      }
+    }
+
+    Gtk.Stack {
+      visible-child-name: bind tabs.active-name;
+      vhomogeneous: false;
+      interpolate-size: true;
+      transition-type: crossfade;
+
+      Gtk.StackPage {
+        name: "ratios";
+
+        child: Gtk.Box {
+          orientation: vertical;
+          spacing: 10;
+
+          Adw.ToggleGroup orientation_group {
+            homogeneous: true;
+            notify::active-name => $on_orientation_changed();
+
+            Adw.Toggle {
+              name: "landscape";
+              label: _("Landscape");
+            }
+
+            Adw.Toggle {
+              name: "portrait";
+              label: _("Portrait");
+            }
+          }
+
+          Gtk.Grid ratio_grid {
+            row-spacing: 6;
+            column-spacing: 6;
+            column-homogeneous: true;
+          }
+        };
+      }
+
+      Gtk.StackPage {
+        name: "social";
+
+        child: Gtk.Grid social_grid {
+          row-spacing: 8;
+          column-spacing: 8;
+          column-homogeneous: true;
+        };
+      }
+
+      Gtk.StackPage {
+        name: "custom";
+
+        child: Gtk.Box {
+          spacing: 6;
+
+          Gtk.Entry width_entry {
+            placeholder-text: _("Width");
+            input-purpose: digits;
+            max-length: 5;
+            width-chars: 5;
+            max-width-chars: 5;
+            hexpand: true;
+            changed => $validate_custom();
+            activate => $apply_custom();
+
+            accessibility {
+              label: _("Width in pixels");
+            }
+          }
+
+          Gtk.Label {
+            label: "×";
+          }
+
+          Gtk.Entry height_entry {
+            placeholder-text: _("Height");
+            input-purpose: digits;
+            max-length: 5;
+            width-chars: 5;
+            max-width-chars: 5;
+            hexpand: true;
+            changed => $validate_custom();
+            activate => $apply_custom();
+
+            accessibility {
+              label: _("Height in pixels");
+            }
+          }
+
+          Gtk.Label {
+            label: _("px");
+
+            styles [
+              "dim-label",
+            ]
+          }
+
+          Gtk.Button apply_button {
+            label: _("Apply");
+            sensitive: false;
+            clicked => $apply_custom();
+
+            styles [
+              "suggested-action",
+            ]
+          }
+        };
+      }
+    }
+  };
+}

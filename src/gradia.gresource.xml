@@ -4,6 +4,7 @@
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
   </gresource>
   <gresource prefix="/be/alexandervanhee/gradia/ui">
+    <file preprocess="xml-stripblanks">aspect_ratio_selector.ui</file>
     <file preprocess="xml-stripblanks">background_selector.ui</file>
     <file preprocess="xml-stripblanks">confirm_close_dialog.ui</file>
     <file preprocess="xml-stripblanks">custom_provider_page.ui</file>
