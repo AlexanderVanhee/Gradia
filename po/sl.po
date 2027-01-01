@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-31 15:49+0000\n"
-"PO-Revision-Date: 2027-01-01 17:26+0100\n"
+"PO-Revision-Date: 2027-01-01 21:02+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -104,7 +104,6 @@ msgstr "Prikaz elementov vmesnika"
 #: data/be.alexandervanhee.gradia.metainfo.xml.in.in:343
 #: src/image_generator_window.blp:5 src/source-image-generator.vala:113
 #: src/welcome_page.blp:42
-#, fuzzy
 msgid "Source Snippets"
 msgstr "Izsečki vira"
 
@@ -391,7 +390,6 @@ msgid "Take a Full Screen Screenshot"
 msgstr "Naredi posnetek celega zaslona"
 
 #: src/gradia-daemon.c:84
-#, fuzzy
 msgid "Annotate the Screen"
 msgstr "Opremite zaslon z opombami"
 
@@ -405,7 +403,6 @@ msgid "Gradient Background"
 msgstr "Ozadje preliva"
 
 #: src/gradient_selector.blp:11
-#, fuzzy
 msgid "Open Step Dialog"
 msgstr "Odpri pogovorno okno za korake"
 
@@ -434,7 +431,6 @@ msgid "Mesh"
 msgstr "Mreževina"
 
 #: src/gradient_selector.blp:113
-#, fuzzy
 msgid "Remove Selected Color Step"
 msgstr "Odstrani izbrani barvni korak"
 
@@ -575,7 +571,6 @@ msgid "Screenshot captured!"
 msgstr "Zaslonska slika je zajeta!"
 
 #: src/image-loaders.vala:32
-#, fuzzy
 msgid "Source snippet Generated!"
 msgstr "Izseček vira izdelan!"
 
@@ -695,7 +690,6 @@ msgid "Share Image"
 msgstr "Deli sliko"
 
 #: src/image_sidebar.blp:317
-#, fuzzy
 msgid "_Source Snippets"
 msgstr "_Izsečki vira"
 
@@ -801,7 +795,6 @@ msgid "Remove Point"
 msgstr "Odstrani točko"
 
 #: src/mesh-gradient-dialog.vala:295
-#, fuzzy
 msgid "Point Color"
 msgstr "Barva točke"
 
@@ -933,7 +926,6 @@ msgid "Overla_y"
 msgstr "Pre_krivanje"
 
 #: src/preferences_window.blp:25
-#, fuzzy
 msgid "Select and annotate an area directly on the screen"
 msgstr "Izberite področje in ga označite neposredno na zaslonu"
 
@@ -1280,7 +1272,6 @@ msgid "Keyboard Shortcuts"
 msgstr "Tipkovne bližnjice"
 
 #: src/shortcuts-dialog.blp:180
-#, fuzzy
 msgid "Open Source Snippets"
 msgstr "Odpri izsečke vira"
 
