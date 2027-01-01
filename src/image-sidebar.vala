@@ -8,6 +8,8 @@ public class Gd.ImageSidebar : Adw.Bin {
     [GtkChild] private unowned Adw.ActionRow shadow_strength_row;
     [GtkChild] private unowned Gtk.Adjustment corner_radius_adjustment;
     [GtkChild] private unowned Gtk.Scale shadow_strength_scale;
+    [GtkChild] private unowned Gtk.Scale corner_radius_scale;
+    [GtkChild] private unowned Gtk.Scale padding_scale;
     [GtkChild] private unowned Gtk.Label padding_value;
     [GtkChild] private unowned Gtk.Label corner_radius_value;
     [GtkChild] private unowned Gtk.Label shadow_strength_value;
@@ -29,6 +31,10 @@ public class Gd.ImageSidebar : Adw.Bin {
     construct {
         background_selector = new BackgroundSelector ();
         background_selector_group.add (background_selector);
+
+        Misc.disable_wheel (corner_radius_scale);
+        Misc.disable_wheel (shadow_strength_scale);
+        Misc.disable_wheel (padding_scale);
 
         var settings = Settings.get_default ();
         settings.bind ("image-padding", padding_adjustment, "value");

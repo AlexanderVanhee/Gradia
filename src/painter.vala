@@ -45,17 +45,6 @@ public struct Gd.Affine {
     public Graphene.Point apply (Graphene.Point p) {
         return { a * p.x + c * p.y + tx, b * p.x + d * p.y + ty };
     }
-
-    public Affine invert () {
-        var det = a * d - b * c;
-        if (det.abs () < 1e-8f)
-            return identity ();
-        var ia = d / det;
-        var ib = -b / det;
-        var ic = -c / det;
-        var id = a / det;
-        return { ia, ib, ic, id, -(ia * tx + ic * ty), -(ib * tx + id * ty) };
-    }
 }
 
 public struct Gd.Projection {

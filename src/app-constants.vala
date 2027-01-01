@@ -19,6 +19,8 @@ public class Gd.AppConstants {
         "/be/alexandervanhee/gradia/images/pink.webp",
         "/be/alexandervanhee/gradia/images/sky.webp",
         "/be/alexandervanhee/gradia/images/swirl.webp",
+        "/be/alexandervanhee/gradia/images/fold.webp",
+        "/be/alexandervanhee/gradia/images/glass-chip.webp",
     };
 
     public static Gradient[] predefined_gradients () {
@@ -35,6 +37,11 @@ public class Gd.AppConstants {
             Gradient.mesh ({ { 0.13, 0.2, "#e01b24" }, { 0.9, 0.79, "#5f27cd" }, { 0.23, 0.86, "#c061cb" } }, _("Berry"), 0.48),
             Gradient.mesh ({ { 0.2, 0.2, "#a18cd1" }, { 0.8, 0.2, "#fbc2eb" }, { 0.8, 0.8, "#8fd3f4" }, { 0.2, 0.8, "#f9c5d1" } }, _("Candy")),
             Gradient.mesh ({ { 0.1, 0.8, "#f12711" }, { 0.6, 0.2, "#f5af19" }, { 0.9, 0.85, "#8e0e00" }, { 0.35, 0.45, "#ff6a00" } }, _("Ember")),
+            new Gradient ("linear", { { 0.0, "#1a5fb4" }, { 1.0, "#62a0ea" } }, 135, _("Deep Sea")),
+            new Gradient ("linear", { { 0.0, "#c3a6ff" }, { 1.0, "#f6d5ff" } }, 135, _("Lavender")),
+            new Gradient ("linear", { { 0.0, "#241f31" }, { 1.0, "#3a5ba0" } }, 135, _("Midnight")),
+            new Gradient ("linear", { { 0.0, "#ff758c" }, { 1.0, "#ff7eb3" } }, 45, _("Rose")),
+            new Gradient ("linear", { { 0.0, "#134e5e" }, { 1.0, "#71b280" } }, 135, _("Forest")),
         };
     }
 

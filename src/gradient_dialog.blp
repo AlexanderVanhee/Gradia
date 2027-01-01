@@ -1,0 +1,129 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $GdGradientDialog: Adw.Dialog {
+  title: _("New Gradient");
+  content-width: 420;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
+
+      [start]
+      Button {
+        label: _("_Cancel");
+        use-underline: true;
+        clicked => $on_cancel_clicked();
+      }
+
+      [end]
+      Button apply_button {
+        label: _("_Add");
+        use-underline: true;
+        clicked => $on_apply_clicked();
+        styles ["suggested-action"]
+      }
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+      propagate-natural-height: true;
+
+      child: Box {
+        orientation: vertical;
+        spacing: 18;
+        margin-top: 12;
+        margin-bottom: 24;
+        margin-start: 24;
+        margin-end: 24;
+
+        Box {
+          orientation: vertical;
+          height-request: 150;
+          overflow: hidden;
+          styles ["card"]
+
+          Stack preview_stack {
+            vexpand: true;
+
+            StackPage {
+              name: "steps";
+
+              child: $GdGradientView preview {};
+            }
+          }
+        }
+
+        Adw.ToggleGroup type_group {
+          homogeneous: true;
+          notify::active-name => $on_type_changed();
+
+          Adw.Toggle {
+            name: "linear";
+            label: _("Linear");
+          }
+
+          Adw.Toggle {
+            name: "radial";
+            label: _("Radial");
+          }
+
+          Adw.Toggle {
+            name: "conic";
+            label: _("Conic");
+          }
+
+          Adw.Toggle {
+            name: "mesh";
+            label: _("Mesh");
+          }
+        }
+
+        Adw.PreferencesGroup angle_group {
+          Adw.SpinRow angle_row {
+            title: _("Angle");
+            notify::value => $on_angle_changed();
+
+            adjustment: Adjustment {
+              lower: 0;
+              upper: 360;
+              step-increment: 15;
+              page-increment: 45;
+            };
+          }
+        }
+
+        Adw.PreferencesGroup grain_group {
+          Adw.ActionRow {
+            title: _("Grain");
+
+            [suffix]
+            Scale grain_scale {
+              width-request: 200;
+              valign: center;
+
+              adjustment: Adjustment {
+                lower: 0;
+                upper: 100;
+                step-increment: 1;
+                value-changed => $on_grain_changed();
+              };
+            }
+          }
+        }
+
+        Adw.PreferencesGroup stops_group {
+          [header-suffix]
+          Button add_button {
+            icon-name: "list-add-symbolic";
+            valign: center;
+            clicked => $on_add_clicked();
+            styles ["flat"]
+          }
+        }
+      };
+    };
+  };
+}

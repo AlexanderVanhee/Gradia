@@ -22,6 +22,8 @@ public class Gd.DrawingToolsGroup : Gtk.Box {
     private ToolLayout? temp_editing_tool_layout = null;
 
     construct {
+        Misc.disable_wheel (size_scale);
+
         ulong handler = 0;
         handler = realize.connect (() => {
             disconnect (handler);

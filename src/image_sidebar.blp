@@ -48,7 +48,58 @@ template $GdImageSidebar: Adw.Bin {
 
         $GdDrawingToolsGroup drawing_tools_group {}
 
+        Separator {}
+
         Adw.PreferencesGroup background_selector_group {}
+
+        Separator {}
+
+        Adw.PreferencesGroup canvas_options_group {
+          title: _("Canvas Options");
+
+          Adw.ActionRow padding_row {
+            title: _("_Padding");
+            use-underline: true;
+            activatable-widget: padding_scale;
+
+            [suffix]
+            Box {
+              spacing: 6;
+
+              Gtk.Scale padding_scale {
+                digits: 0;
+                round-digits: 0;
+                draw-value: false;
+                orientation: horizontal;
+                valign: center;
+                width-request: 110;
+
+                adjustment: Gtk.Adjustment padding_adjustment {
+                  value: 5;
+                  lower: 0;
+                  upper: 75;
+                  step-increment: 1;
+                  page-increment: 5;
+                };
+              }
+
+              Label padding_value {
+                width-chars: 2;
+                xalign: 1;
+
+                styles [
+                  "numeric",
+                  "dim-label",
+                ]
+              }
+            }
+          }
+
+          $GdAspectRatioSelector aspect_ratio_selector {
+            ratio-changed => $_on_aspect_ratio_changed();
+            use-underline: true;
+          }
+        }
 
         Adw.PreferencesGroup image_options_group {
           title: _("Image Options");
@@ -56,7 +107,7 @@ template $GdImageSidebar: Adw.Bin {
           [header-suffix]
           Button {
             valign: center;
-            icon-name: "list-add-symbolic";
+            icon-name: "image-plus-symbolic";
             tooltip-text: _("Add Image");
             action-name: "win.add-image";
 
@@ -142,53 +193,6 @@ template $GdImageSidebar: Adw.Bin {
             title: _("_Auto Balance");
             use-underline: true;
             activatable: true;
-          }
-        }
-
-        Adw.PreferencesGroup canvas_options_group {
-          title: _("Canvas Options");
-
-          Adw.ActionRow padding_row {
-            title: _("_Padding");
-            use-underline: true;
-            activatable-widget: padding_scale;
-
-            [suffix]
-            Box {
-              spacing: 6;
-
-              Gtk.Scale padding_scale {
-                digits: 0;
-                round-digits: 0;
-                draw-value: false;
-                orientation: horizontal;
-                valign: center;
-                width-request: 110;
-
-                adjustment: Gtk.Adjustment padding_adjustment {
-                  value: 5;
-                  lower: 0;
-                  upper: 75;
-                  step-increment: 1;
-                  page-increment: 5;
-                };
-              }
-
-              Label padding_value {
-                width-chars: 2;
-                xalign: 1;
-
-                styles [
-                  "numeric",
-                  "dim-label",
-                ]
-              }
-            }
-          }
-
-          $GdAspectRatioSelector aspect_ratio_selector {
-            ratio-changed => $_on_aspect_ratio_changed();
-            use-underline: true;
           }
         }
 

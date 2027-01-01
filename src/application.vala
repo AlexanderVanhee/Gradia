@@ -51,16 +51,8 @@ public class Gd.App : Adw.Application {
         typeof (AspectRatioButton).ensure ();
         typeof (AspectRatioSelector).ensure ();
         typeof (BackgroundSelector).ensure ();
-        typeof (SolidSelector).ensure ();
-        typeof (GradientSelector).ensure ();
-        typeof (ImageSelector).ensure ();
-        typeof (GradientEditor).ensure ();
-        typeof (GradientStepDialogButton).ensure ();
-        typeof (GradientPresetButton).ensure ();
         typeof (MeshView).ensure ();
         typeof (GradientView).ensure ();
-        typeof (ImagePresetButton).ensure ();
-        typeof (AngleSelector).ensure ();
         typeof (ConfirmCloseDialog).ensure ();
         typeof (PreferencesWindow).ensure ();
         typeof (ProviderListPage).ensure ();

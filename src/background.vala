@@ -238,15 +238,14 @@ public class Gd.ImageBackground : Background {
         return Path.build_filename (Environment.get_user_cache_dir (), "gradia", "last_image.png");
     }
 
-    public ImageBackground () {
-        DirUtils.create_with_parents (Path.get_dirname (saved_image_path ()), 0755);
-    }
-
     public void ensure_loaded () {
         if (texture != null || loading)
             return;
         string? path = null;
-        if (FileUtils.test (saved_image_path (), FileTest.EXISTS))
+        var state = Settings.get_default ().image_state;
+        if (state.has_prefix (Config.ROOT_PATH) || FileUtils.test (state, FileTest.EXISTS))
+            path = state;
+        else if (FileUtils.test (saved_image_path (), FileTest.EXISTS))
             path = saved_image_path ();
         else if (AppConstants.PRESET_IMAGES.length > 0)
             path = AppConstants.PRESET_IMAGES[0];
@@ -280,19 +279,6 @@ public class Gd.ImageBackground : Background {
     public void load_image (string path) throws Error {
         file_path = path;
         texture = path.has_prefix (Config.ROOT_PATH) ? ImageIO.load_resource (path) : ImageIO.load (File.new_for_path (path));
-    }
-
-    public void save_image_copy_async () {
-        var tex = texture;
-        if (tex == null)
-            return;
-        new Thread<void> ("save-background", () => {
-            try {
-                ImageIO.save_png (tex, saved_image_path ());
-            } catch (Error e) {
-                warning ("Failed to save background image: %s", e.message);
-            }
-        });
     }
 
     public override string to_json () {

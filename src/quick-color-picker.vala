@@ -74,10 +74,13 @@ public class Gd.ColorSwatchButton : Gtk.Button {
 
     public bool selected {
         set {
-            if (value)
+            if (value) {
+                add_css_class ("selected");
                 checkmark.add_css_class ("visible");
-            else
+            } else {
+                remove_css_class ("selected");
                 checkmark.remove_css_class ("visible");
+            }
         }
     }
 
@@ -88,7 +91,6 @@ public class Gd.ColorSwatchButton : Gtk.Button {
     construct {
         valign = halign = Gtk.Align.CENTER;
         width_request = height_request = size;
-        margin_top = margin_bottom = margin_start = margin_end = 6;
         overflow = Gtk.Overflow.HIDDEN;
         add_css_class ("color-button");
         add_css_class (color != null ? "flat" : "color-picker-button");
@@ -133,6 +135,7 @@ public class Gd.QuickColorPicker : Gtk.Box {
 
         foreach (var entry in palette) {
             var button = new ColorSwatchButton (entry.color, entry.name);
+            button.margin_top = button.margin_bottom = button.margin_start = button.margin_end = 6;
             var picked = entry.color;
             button.clicked.connect (() => pick_color (picked));
             append (button);

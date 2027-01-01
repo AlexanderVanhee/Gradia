@@ -37,16 +37,22 @@ headerbar.desktop windowcontrols button:active image {
   background: alpha(mix(black, white, 0.2), 0.5);
 }
 
+.background-picker {
+  border-spacing: 8px;
+}
+
+.background-picker grid:drop(active) {
+  box-shadow: none;
+}
+
 .preset-button {
-  min-width: 80px;
-  min-height: 60px;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
-  border-radius: 10px;
-  transition: filter 0.3s ease;
+  border-radius: 8px;
 }
 
 .preset-button,
-gradient-editor,
 .provider-source-view {
   box-shadow: 0 0 0 1px alpha(black, 0.03),
     0 1px 3px 1px alpha(black, .07),
@@ -57,12 +63,16 @@ gradient-editor,
   border-radius: 12px;
 }
 
-.preset-button:hover {
+.preset-button > * {
+  transition: filter 0.3s ease;
+}
+
+.preset-button:hover > * {
   filter: brightness(1.1);
 }
 
 .preset-button picture {
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .simple-color-picker {
@@ -73,25 +83,6 @@ gradient-editor,
 
 .simple-color-picker.dark {
   color: black;
-}
-
-gradient-editor {
-  border-radius: 9999px;
-}
-
-gradient-stop {
-  border-radius: 9999px;
-  outline: 0 solid transparent;
-  outline-offset: 2px;
-  transition: outline-color 200ms, outline-width 200ms;
-}
-
-gradient-stop:focus-visible {
-  outline: 2px solid alpha(@accent_color, 0.5);
-}
-
-.angle-entry {
-  border-radius: 6px;
 }
 
 .monospace {
@@ -143,10 +134,6 @@ gradient-stop:focus-visible {
 flowboxchild {
   padding: 0;
   background-color: transparent;
-}
-
-.bold {
-  font-weight: bold;
 }
 
 frame.window-border {
@@ -210,7 +197,30 @@ GtkSourceStyleSchemePreview .selected {
   padding: 0;
   min-width: 0;
   min-height: 0;
-  transition: filter 0.3s ease, outline 0.15s ease, outline-offset 0.15s ease;
+}
+
+button.color-button,
+button.color-button:focus {
+  outline: 0 solid transparent;
+  outline-offset: 4px;
+  transition: filter 0.3s ease,
+    outline-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.background-picker button.selected,
+.background-picker button.preset-button:focus:focus-visible,
+button.color-button.selected,
+button.color-button.selected:focus,
+button.color-button:focus:focus-visible {
+  outline-color: color-mix(in srgb, var(--accent-color) 50%, transparent);
+  outline-width: 2px;
+  outline-offset: 1px;
+}
+
+.background-picker > button.selected {
+  outline-offset: -2px;
 }
 
 .color-hover-bg {
@@ -229,16 +239,6 @@ GtkSourceStyleSchemePreview .selected {
 
 .checkmark-icon.visible {
   opacity: 1;
-}
-
-.color-button:focus {
-  outline: 2px solid @accent_color;
-  outline-offset: 2px;
-}
-
-.color-button:focus-visible {
-  outline: 2px solid @accent_color;
-  outline-offset: 2px;
 }
 
 .color-button:hover {
@@ -305,18 +305,6 @@ image.symbolic-circular {
   border-radius: 50%;
 }
 
-.rounded-top {
-  background-color: #d9d9da;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .rounded-top {
-    background-color: #3d3d41;
-  }
-}
-
 .semi-transparent {
   opacity: 0.8;
   transition: opacity 200ms ease;
@@ -327,26 +315,8 @@ image.symbolic-circular {
   opacity: 1;
 }
 
-angle-selector {
-  border-radius: 9999px;
-  outline: 0 solid transparent;
-  outline-offset: -6px;
-  transition: outline-color 200ms, outline-width 200ms, outline-offset 200ms;
-}
-
-angle-selector:focus-visible {
-  outline: 2px solid alpha(@accent_color, 0.5);
-  outline-offset: -4px;
-}
-
 .editing-picture > box > box.header .heading {
   color: var(--accent-color);
-}
-
-.compact-toggles > toggle {
-  padding-left: 4px;
-  padding-right: 4px;
-  min-width: 0;
 }
 
 window.capture {

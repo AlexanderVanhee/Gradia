@@ -51,10 +51,6 @@ public class Gd.PixelBuffer : Object {
         content = Graphene.Rect ().init ((float) left / w, (float) top / h, (float) (right + 1 - left) / w, (float) (bottom + 1 - top) / h);
     }
 
-    public Gdk.Texture to_texture () {
-        return new Gdk.MemoryTexture (width, height, Gdk.MemoryFormat.R8G8B8A8, bytes, stride);
-    }
-
     private bool is_similar (uint8[] data, int x, int y, uint8[] reference, int tolerance) {
         var i = y * stride + x * 4;
         for (var c = 0; c < 4; c++)

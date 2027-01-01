@@ -200,10 +200,6 @@ public class Gd.Composition : Object, Gdk.Paintable {
         return image != null ? layout.width / layout.height : 0;
     }
 
-    public Gdk.Paintable get_current_image () {
-        return this;
-    }
-
     public void snapshot (Gdk.Snapshot gdk_snapshot, double width, double height) {
     }
 

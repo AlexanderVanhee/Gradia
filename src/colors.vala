@@ -8,14 +8,10 @@ public class Gd.Colors {
         return rgba;
     }
 
-    public static string rgba_to_hex (Gdk.RGBA rgba) {
-        return "#%02x%02x%02x%02x".printf (
-            (int) (rgba.red * 255), (int) (rgba.green * 255),
-            (int) (rgba.blue * 255), (int) (rgba.alpha * 255));
-    }
-
-    public static bool has_visible_color (Gdk.RGBA c) {
-        return c.red > 0 || c.green > 0 || c.blue > 0 || c.alpha > 0;
+    public static string rgba_to_hex_rgb (Gdk.RGBA c) {
+        return "#%02x%02x%02x".printf ((int) Math.round (c.red * 255),
+                                       (int) Math.round (c.green * 255),
+                                       (int) Math.round (c.blue * 255));
     }
 
     private static double luminance (double r, double g, double b, double a) {

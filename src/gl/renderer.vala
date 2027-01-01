@@ -248,8 +248,10 @@ public class Gd.Renderer : Object, Painter {
                 doc.background.paint (this, clip);
             return;
         }
+        var solid = doc.background as SolidBackground;
+        var covers = doc.background != null && (solid == null || solid.alpha >= 1);
         if (previous != null)
-            paint_faded (previous, r, w, h, doc.background != null ? 1 : 1 - mix);
+            paint_faded (previous, r, w, h, covers ? 1 : 1 - mix);
         if (doc.background != null)
             paint_faded (doc.background, r, w, h, mix);
     }

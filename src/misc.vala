@@ -32,4 +32,13 @@ public class Gd.Misc {
         }
         display.get_clipboard ().set_texture (texture);
     }
+
+    public static void disable_wheel (Gtk.Scale scale) {
+        var controllers = scale.observe_controllers ();
+        for (uint i = 0; i < controllers.get_n_items (); i++) {
+            var scroll = controllers.get_item (i) as Gtk.EventControllerScroll;
+            if (scroll != null)
+                scroll.propagation_phase = Gtk.PropagationPhase.NONE;
+        }
+    }
 }

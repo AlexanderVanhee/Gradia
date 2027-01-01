@@ -45,18 +45,18 @@ public class Gd.ImportManager : Object {
         return yield ImageIO.load_bytes_async (bytes);
     }
 
-    private async File? choose_image (string title) throws Error {
+    public static async File? choose_image (Gtk.Window? parent, string title) throws Error {
         var filter = new Gtk.FileFilter () { name = _("Image Files") };
         foreach (var mime in ImageIO.supported_mime_types ())
             filter.add_mime_type (mime);
         var filters = new ListStore (typeof (Gtk.FileFilter));
         filters.append (filter);
-        return yield new Gtk.FileDialog () { title = title, filters = filters }.open (window, null);
+        return yield new Gtk.FileDialog () { title = title, filters = filters }.open (parent, null);
     }
 
     public async void open_file_dialog () {
         try {
-            open (yield choose_image (_("Open Image")));
+            open (yield choose_image (window, _("Open Image")));
         } catch (Error e) {
             if (!(e is Gtk.DialogError.DISMISSED))
                 warning ("Error opening file: %s", e.message);
@@ -65,7 +65,7 @@ public class Gd.ImportManager : Object {
 
     public async void add_image_dialog () {
         try {
-            yield window.drawing_overlay.add_picture (yield ImageIO.load_async (yield choose_image (_("Add Image"))));
+            yield window.drawing_overlay.add_picture (yield ImageIO.load_async (yield choose_image (window, _("Add Image"))));
         } catch (Error e) {
             if (!(e is Gtk.DialogError.DISMISSED))
                 window.show_notification (_("Failed to add image"));

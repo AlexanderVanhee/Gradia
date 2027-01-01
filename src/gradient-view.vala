@@ -1,37 +1,39 @@
 public class Gd.GradientView : Gtk.Widget {
     public Gradient? gradient { get; set; }
 
+    private Gdk.Texture? texture;
+
     construct {
-        notify["gradient"].connect (queue_draw);
+        notify["gradient"].connect (invalidate);
+    }
+
+    protected void invalidate () {
+        texture = null;
+        queue_draw ();
+    }
+
+    public override void size_allocate (int width, int height, int baseline) {
+        texture = null;
     }
 
     public override void snapshot (Gtk.Snapshot snapshot) {
-        if (gradient == null || gradient.steps.length < 2)
+        var width = get_width ();
+        var height = get_height ();
+        if (gradient == null || width <= 0 || height <= 0)
             return;
 
-        Gsk.ColorStop[] stops = {};
-        var offset = 0.0f;
-        foreach (var step in gradient.steps) {
-            var color = Gdk.RGBA ();
-            color.parse (step.color);
-            offset = ((float) step.position).clamp (offset, 1);
-            stops += Gsk.ColorStop () { offset = offset, color = color };
+        if (texture == null) {
+            var document = new Document ();
+            document.set_size (width, height);
+            document.background = new GradientBackground (gradient);
+            try {
+                texture = Renderer.get_default ().render (document, get_scale_factor ());
+            } catch (Error e) {
+                warning ("Failed to render gradient preview: %s", e.message);
+                return;
+            }
         }
 
-        var bounds = Graphene.Rect ().init (0, 0, get_width (), get_height ());
-        var center = bounds.get_center ();
-        if (gradient.mode == "radial") {
-            var radius = Math.hypotf (center.x, center.y);
-            snapshot.append_radial_gradient (bounds, center, radius, radius, 0, 1, stops);
-        } else if (gradient.mode == "conic") {
-            snapshot.append_conic_gradient (bounds, center, (float) gradient.angle, stops);
-        } else {
-            var angle = (float) (gradient.angle * Math.PI / 180);
-            var x = Math.sinf (angle);
-            var y = -Math.cosf (angle);
-            var reach = Math.fabsf (center.x * x) + Math.fabsf (center.y * y);
-            snapshot.append_linear_gradient (bounds, { center.x - x * reach, center.y - y * reach },
-                                             { center.x + x * reach, center.y + y * reach }, stops);
-        }
+        snapshot.append_texture (texture, Graphene.Rect ().init (0, 0, width, height));
     }
 }
