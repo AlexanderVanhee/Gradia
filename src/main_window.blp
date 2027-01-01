@@ -14,10 +14,12 @@ template $GdMainWindow: Adw.ApplicationWindow {
         transition-type: crossfade;
         transition-duration: 200;
 
-        Adw.Bin welcome_page {
+        Gtk.StackPage {
           name: "welcome";
 
-          child: Box welcome_content_placeholder {};
+          child: Adw.Bin welcome_page {
+            child: Box welcome_content_placeholder {};
+          };
         }
 
         Gtk.StackPage main_page {
