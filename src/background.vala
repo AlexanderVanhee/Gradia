@@ -233,9 +233,17 @@ public class Gd.ImageBackground : Background {
     public string? file_path { get; private set; }
     public Gdk.Texture? texture { get; private set; }
     private bool loading;
+    private uint latest_request;
 
     public static string saved_image_path () {
         return Path.build_filename (Environment.get_user_cache_dir (), "gradia", "last_image.png");
+    }
+
+    public ImageBackground () {
+    }
+
+    public ImageBackground.from_texture (Gdk.Texture texture) {
+        this.texture = texture;
     }
 
     public void ensure_loaded () {
@@ -255,30 +263,53 @@ public class Gd.ImageBackground : Background {
 
     private async void load_initial (string path) {
         loading = true;
-        var loaded = new ImageBackground.empty ();
+        var request = next_request ();
+        try {
+            show (request, path, yield read (path));
+        } catch (Error e) {
+            warning ("Failed to load background image: %s", e.message);
+        }
+        loading = false;
+    }
+
+    public uint next_request () {
+        return ++latest_request;
+    }
+
+    public bool show (uint request, string path, Gdk.Texture loaded) {
+        if (request != latest_request)
+            return false;
+        file_path = path;
+        texture = loaded;
+        Settings.get_default ().image_state = path;
+        changed ();
+        return true;
+    }
+
+    public static async Gdk.Texture read (string path) throws Error {
+        Gdk.Texture? decoded = null;
+        Error? error = null;
         new Thread<void> ("load-background", () => {
             try {
-                loaded.load_image (path);
+                decoded = path.has_prefix (Config.ROOT_PATH) ? ImageIO.load_resource (path) : ImageIO.load (File.new_for_path (path));
             } catch (Error e) {
-                warning ("Failed to load background image: %s", e.message);
+                error = e;
             }
-            Idle.add (load_initial.callback);
+            Idle.add (read.callback);
         });
         yield;
-        loading = false;
-        if (texture != null || loaded.texture == null)
-            return;
-        file_path = loaded.file_path;
-        texture = loaded.texture;
-        changed ();
+        if (error != null)
+            throw error;
+        return yield upload (decoded);
     }
 
-    private ImageBackground.empty () {
-    }
-
-    public void load_image (string path) throws Error {
-        file_path = path;
-        texture = path.has_prefix (Config.ROOT_PATH) ? ImageIO.load_resource (path) : ImageIO.load (File.new_for_path (path));
+    public static async Gdk.Texture upload (Gdk.Texture texture) {
+        try {
+            return yield Renderer.get_default ().to_gpu (texture);
+        } catch (Error e) {
+            warning ("Keeping the background in memory, GPU upload failed: %s", e.message);
+            return texture;
+        }
     }
 
     public override string to_json () {
@@ -295,7 +326,7 @@ public class Gd.ImageBackground : Background {
     }
 
     public override Background copy () {
-        var image = (ImageBackground) Object.new (typeof (ImageBackground));
+        var image = new ImageBackground ();
         image.file_path = file_path;
         image.texture = texture;
         return image;

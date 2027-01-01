@@ -4,6 +4,7 @@ public class Gd.BackgroundSelector : Adw.Bin {
     private const int COLOR_COLUMNS = 8;
     private const int TILE_COLUMNS = 6;
     private const int TILE_HEIGHT = 34;
+    private const int THUMBNAIL_SIZE = 256;
 
     [GtkChild] private unowned Gtk.Button none_button;
     [GtkChild] private unowned Gtk.Grid color_grid;
@@ -172,7 +173,7 @@ public class Gd.BackgroundSelector : Adw.Bin {
             var chosen = all[i];
             var picture = new Gtk.Picture () { content_fit = Gtk.ContentFit.COVER };
             var tile = create_tile (picture, image_label (chosen));
-            tile.clicked.connect (() => load_image.begin (chosen, false));
+            tile.clicked.connect (() => select_image.begin (chosen));
             add_tile (image_grid, tile, i);
             image_tiles += tile;
             shown_images += chosen;
@@ -193,43 +194,66 @@ public class Gd.BackgroundSelector : Adw.Bin {
         });
         drop.leave.connect (() => add_image_button.remove_css_class ("suggested-action"));
         drop.drop.connect ((value) => {
-            var path = value.holds (typeof (Gdk.Texture))
-                ? save_dropped_texture ((Gdk.Texture) value.get_object ())
-                : ((File) value.get_object ()).get_path ();
+            if (value.holds (typeof (Gdk.Texture))) {
+                add_image_texture.begin ((Gdk.Texture) value.get_object ());
+                return true;
+            }
+            var path = ((File) value.get_object ()).get_path ();
             if (path == null)
                 return false;
-            load_image.begin (path, true);
+            add_image_file.begin (path);
             return true;
         });
         image_grid.add_controller (drop);
-    }
-
-    private static string? save_dropped_texture (Gdk.Texture texture) {
-        var directory = Path.build_filename (Environment.get_user_cache_dir (), "gradia");
-        var path = Path.build_filename (directory, "Dropped Image.png");
-        DirUtils.create_with_parents (directory, 0755);
-        try {
-            ImageIO.save_png (texture, path);
-        } catch (Error e) {
-            warning ("Error saving dropped image: %s", e.message);
-            return null;
-        }
-        return path;
     }
 
     private static string custom_thumbnail_path (string path) {
         return Path.build_filename (Path.get_dirname (path), ".thumbnail.png");
     }
 
-    private async string remember_image (string source) throws Error {
-        var bytes = yield File.new_for_path (source).load_bytes_async (null, null);
-        var directory = Path.build_filename (Environment.get_user_data_dir (), "gradia", "backgrounds",
-                                             Checksum.compute_for_bytes (ChecksumType.SHA1, bytes));
-        var path = Path.build_filename (directory, Path.get_basename (source));
-        var thumbnail = yield ImageIO.load_async (File.new_for_path (source), 256, 256, this);
-        DirUtils.create_with_parents (directory, 0755);
-        yield File.new_for_path (path).replace_contents_bytes_async (bytes, null, false, FileCreateFlags.NONE, null, null);
-        ImageIO.save_png (thumbnail, custom_thumbnail_path (path));
+    private static string stored_image_path (string id, string name) {
+        return Path.build_filename (Environment.get_user_data_dir (), "gradia", "backgrounds", id, name);
+    }
+
+    private async void add_image_file (string source) {
+        var request = image.next_request ();
+        try {
+            var bytes = yield File.new_for_path (source).load_bytes_async (null, null);
+            var path = stored_image_path (Checksum.compute_for_bytes (ChecksumType.SHA1, bytes), Path.get_basename (source));
+            DirUtils.create_with_parents (Path.get_dirname (path), 0755);
+            yield File.new_for_path (path).replace_contents_bytes_async (bytes, null, false, FileCreateFlags.NONE, null, null);
+            var texture = yield ImageBackground.read (path);
+            show_image (request, path, texture);
+            yield remember_image (path, texture);
+        } catch (Error e) {
+            warning ("Error adding image: %s", e.message);
+        }
+    }
+
+    private async void add_image_texture (Gdk.Texture texture) {
+        var request = image.next_request ();
+        var application = GLib.Application.get_default ();
+        application.hold ();
+        try {
+            var path = stored_image_path (Uuid.string_random (), "Dropped Image.png");
+            var uploaded = yield ImageBackground.upload (texture);
+            show_image (request, path, uploaded);
+            var png = yield ImageIO.encode_async (texture);
+            DirUtils.create_with_parents (Path.get_dirname (path), 0755);
+            FileUtils.set_data (path, png.get_data ());
+            yield remember_image (path, uploaded);
+        } catch (Error e) {
+            warning ("Error saving dropped image: %s", e.message);
+        }
+        application.release ();
+    }
+
+    private async void remember_image (string path, Gdk.Texture texture) throws Error {
+        var document = new Document ();
+        document.set_size (texture.width, texture.height);
+        document.background = new ImageBackground.from_texture (texture);
+        var scale = double.min (1, (double) THUMBNAIL_SIZE / int.max (texture.width, texture.height));
+        ImageIO.save_png (yield Renderer.get_default ().render_pixels (document, scale), custom_thumbnail_path (path));
 
         string[] customs = { path };
         foreach (var custom in Settings.get_default ().custom_images) {
@@ -242,7 +266,7 @@ public class Gd.BackgroundSelector : Adw.Bin {
         }
         Settings.get_default ().custom_images = customs;
         add_images ();
-        return path;
+        update_selection ();
     }
 
     private static void forget_image (string path) {
@@ -287,10 +311,12 @@ public class Gd.BackgroundSelector : Adw.Bin {
 
     [GtkCallback]
     private void on_none_clicked () {
+        image.next_request ();
         current_mode = "none";
     }
 
     private void choose_color (Gdk.RGBA color) {
+        image.next_request ();
         solid.color = Colors.rgba_to_hex_rgb (color);
         solid.alpha = color.alpha;
         current_mode = "solid";
@@ -304,6 +330,7 @@ public class Gd.BackgroundSelector : Adw.Bin {
     }
 
     private void choose_gradient (Gradient chosen) {
+        image.next_request ();
         current_mode = "gradient";
         gradient.gradient = chosen.copy ();
         gradient.changed ();
@@ -314,40 +341,24 @@ public class Gd.BackgroundSelector : Adw.Bin {
             var file = yield ImportManager.choose_image (get_root () as Gtk.Window, _("Select an Image"));
             var path = file.get_path ();
             if (path != null)
-                yield load_image (path, true);
+                yield add_image_file (path);
         } catch (Error e) {
             debug ("FileDialog cancelled or failed: %s", e.message);
         }
     }
 
-    private async void load_image (string path, bool custom) {
-        if (custom) {
-            try {
-                path = yield remember_image (path);
-            } catch (Error e) {
-                warning ("Error adding image: %s", e.message);
-                return;
-            }
+    private async void select_image (string path) {
+        var request = image.next_request ();
+        try {
+            show_image (request, path, yield ImageBackground.read (path));
+        } catch (Error e) {
+            warning ("Error loading image: %s", e.message);
         }
+    }
 
-        Error? error = null;
-        new Thread<void> ("load-background", () => {
-            try {
-                image.load_image (path);
-            } catch (Error e) {
-                error = e;
-            }
-            Idle.add (load_image.callback);
-        });
-        yield;
-
-        if (error != null) {
-            warning ("Error loading image: %s", error.message);
-            return;
-        }
-        Settings.get_default ().image_state = path;
-        current_mode = "image";
-        image.changed ();
+    private void show_image (uint request, string path, Gdk.Texture texture) {
+        if (image.show (request, path, texture))
+            current_mode = "image";
     }
 
     private void update_current_background () {
