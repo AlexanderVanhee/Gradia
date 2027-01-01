@@ -14,27 +14,27 @@
   <gresource prefix="/be/alexandervanhee/gradia">
     <file>images/adwaita.webp</file>
     <file>images/blobs.webp</file>
-    <file>images/coral.webp</file>
+    <file>images/fold-dark.webp</file>
     <file>images/drool.webp</file>
     <file>images/fold.webp</file>
     <file>images/glass-chip.webp</file>
     <file>images/graph.png</file>
-    <file>images/mesh.webp</file>
+    <file>images/dune.webp</file>
     <file>images/pepper.png</file>
-    <file>images/pink.webp</file>
-    <file>images/sky.webp</file>
-    <file>images/swirl.webp</file>
+    <file>images/blendpills.webp</file>
+    <file>images/curvy.webp</file>
+    <file>images/sheet.webp</file>
     <file>images/thumbnails/adwaita.webp</file>
     <file>images/thumbnails/blobs.webp</file>
-    <file>images/thumbnails/coral.webp</file>
+    <file>images/thumbnails/fold-dark.webp</file>
     <file>images/thumbnails/drool.webp</file>
     <file>images/thumbnails/fold.webp</file>
     <file>images/thumbnails/glass-chip.webp</file>
     <file>images/thumbnails/graph.png</file>
-    <file>images/thumbnails/mesh.webp</file>
-    <file>images/thumbnails/pink.webp</file>
-    <file>images/thumbnails/sky.webp</file>
-    <file>images/thumbnails/swirl.webp</file>
+    <file>images/thumbnails/dune.webp</file>
+    <file>images/thumbnails/blendpills.webp</file>
+    <file>images/thumbnails/curvy.webp</file>
+    <file>images/thumbnails/sheet.webp</file>
   </gresource>
 </gresources>
 

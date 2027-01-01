@@ -251,7 +251,7 @@ public class Gd.ImageBackground : Background {
             return;
         string? path = null;
         var state = Settings.get_default ().image_state;
-        if (state.has_prefix (Config.ROOT_PATH) || FileUtils.test (state, FileTest.EXISTS))
+        if (state in AppConstants.PRESET_IMAGES || FileUtils.test (state, FileTest.EXISTS))
             path = state;
         else if (FileUtils.test (saved_image_path (), FileTest.EXISTS))
             path = saved_image_path ();

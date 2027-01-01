@@ -12,13 +12,13 @@ public class Gd.AppConstants {
     public const string[] PRESET_IMAGES = {
         "/be/alexandervanhee/gradia/images/adwaita.webp",
         "/be/alexandervanhee/gradia/images/blobs.webp",
-        "/be/alexandervanhee/gradia/images/coral.webp",
+        "/be/alexandervanhee/gradia/images/fold-dark.webp",
         "/be/alexandervanhee/gradia/images/drool.webp",
         "/be/alexandervanhee/gradia/images/graph.png",
-        "/be/alexandervanhee/gradia/images/mesh.webp",
-        "/be/alexandervanhee/gradia/images/pink.webp",
-        "/be/alexandervanhee/gradia/images/sky.webp",
-        "/be/alexandervanhee/gradia/images/swirl.webp",
+        "/be/alexandervanhee/gradia/images/dune.webp",
+        "/be/alexandervanhee/gradia/images/blendpills.webp",
+        "/be/alexandervanhee/gradia/images/curvy.webp",
+        "/be/alexandervanhee/gradia/images/sheet.webp",
         "/be/alexandervanhee/gradia/images/fold.webp",
         "/be/alexandervanhee/gradia/images/glass-chip.webp",
     };
