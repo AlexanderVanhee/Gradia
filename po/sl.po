@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
 "POT-Creation-Date: 2026-12-31 15:49+0000\n"
-"PO-Revision-Date: 2027-01-01 17:20+0100\n"
+"PO-Revision-Date: 2027-01-01 17:26+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -153,9 +153,8 @@ msgid "Candy"
 msgstr "Sladkarije"
 
 #: src/app-constants.vala:37
-#, fuzzy
 msgid "Ember"
-msgstr "Ember"
+msgstr "Jantar"
 
 #: src/app-constants.vala:43
 msgid "PNG Image (*.png)"
@@ -170,7 +169,6 @@ msgid "WebP Image (*.webp)"
 msgstr "Slika WebP (*.webp)"
 
 #: src/application.vala:16
-#, fuzzy
 msgid "Edited Image From %Y-%m-%d %H-%M-%S"
 msgstr "Urejena slika, %d.%m.%Y %H:%M:%S"
 
@@ -321,7 +319,6 @@ msgstr ""
 "datoteke uporabite $1."
 
 #: src/dialogs.vala:20
-#, fuzzy
 msgid "Make your images ready for all"
 msgstr "Svoje slike pripravite za vse"
 
@@ -580,7 +577,7 @@ msgstr "Zaslonska slika je zajeta!"
 #: src/image-loaders.vala:32
 #, fuzzy
 msgid "Source snippet Generated!"
-msgstr "Delček vira izdelan!"
+msgstr "Izseček vira izdelan!"
 
 #: src/image-loaders.vala:36
 #, c-format
@@ -932,7 +929,6 @@ msgid "Take a screenshot and open it in Gradia"
 msgstr "Naredite posnetek zaslona in ga odprite v programu Gradia"
 
 #: src/preferences_window.blp:24
-#, fuzzy
 msgid "Overla_y"
 msgstr "Pre_krivanje"
 
@@ -954,7 +950,6 @@ msgid "Used for home screen"
 msgstr "Uporabljeno za domači zaslon"
 
 #: src/preferences_window.blp:59
-#, fuzzy
 msgid "_Save Format"
 msgstr "_Vrsta datotek za shranjevanje"
 
@@ -1012,9 +1007,8 @@ msgid "Automatically move screenshots taken from within the app to trash"
 msgstr "Samodejno premesti posnetke zaslona, posnete znotraj programa, v smeti"
 
 #: src/preferences_window.blp:99
-#, fuzzy
 msgid "Trash screenshots on app close"
-msgstr "Posnetki zaslona v smeti ob izhodu iz programa"
+msgstr "Posnetke zaslona vrzi v smeti ob izhodu iz programa"
 
 #: src/preferences_window.blp:105
 msgid "Image Upload Providers"
@@ -1226,7 +1220,6 @@ msgid "Rectangle"
 msgstr "Pravokotnik"
 
 #: src/shortcuts-dialog.blp:83 src/tool-config.vala:42
-#, fuzzy
 msgid "Oval"
 msgstr "Ovalno"
 
@@ -1243,9 +1236,8 @@ msgid "Number"
 msgstr "Število"
 
 #: src/shortcuts-dialog.blp:103 src/tool-config.vala:47
-#, fuzzy
 msgid "Spotlight"
-msgstr "Usmerjeni reflektor"
+msgstr "Žaromet"
 
 #: src/shortcuts-dialog.blp:109
 msgid "Cropping"
@@ -1301,46 +1293,38 @@ msgid "Solid Color Background"
 msgstr "Ozadje v polni barvi"
 
 #: src/tool-config.vala:85
-#, fuzzy
 msgid "Rainbow pen"
 msgstr "Mavrično pisalo"
 
 #: src/tool-config.vala:86
-#, fuzzy
 msgid "Neon pen"
 msgstr "Neonsko pisalo"
 
 #: src/tool-config.vala:87
-#, fuzzy
 msgid "Pepper pen"
 msgstr "Paprično pisalo"
 
 #: src/tool-config.vala:88
-#, fuzzy
 msgid "Heart pen"
 msgstr "Srčasto pisalo"
 
 #: src/tool-config.vala:89
-#, fuzzy
 msgid "Sparkle pen"
 msgstr "Bleščavo pisalo"
 
 #: src/tool-config.vala:90
-#, fuzzy
 msgid "Party pen"
-msgstr "Pero"
+msgstr "Zabavno pisalo"
 
 #: src/tool-config.vala:91
-#, fuzzy
 msgid "Normal pen"
-msgstr "Navadno pero"
+msgstr "Navadno pisalo"
 
 #: src/welcome_page.blp:48
 msgid "Enhance an Image"
 msgstr "Izboljšajte sliko"
 
 #: src/welcome_page.blp:49
-#, fuzzy
 msgid "Drag and drop one here"
 msgstr "Povlecite in spustite semkaj"
 
