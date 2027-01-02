@@ -358,7 +358,7 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         });
     }
 
-    public void set_image (LoadedImage image, bool copy_after_processing = false) {
+    public void set_image (LoadedImage image) {
         _image = image;
         drawing_overlay.clear_drawing ();
         image_bin.reset_crop_selection (true);
@@ -370,8 +370,6 @@ public class Gd.MainWindow : Adw.ApplicationWindow {
         image_bin.on_image_loaded ();
         hide_loading_state ();
 
-        if (copy_after_processing)
-            export_manager.copy_to_clipboard (true);
         set_export_ready (true);
         ((SimpleAction) lookup_action ("open-folder")).set_enabled (image.has_proper_folder ());
     }

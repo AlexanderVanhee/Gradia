@@ -25,7 +25,7 @@ public class Gd.ImportManager : Object {
                 image = yield LoadedImage.from_texture (yield download (file), origin, file.get_basename ());
             else
                 image = yield LoadedImage.load (file, origin);
-            window.set_image (image, origin == ImageOrigin.SCREENSHOT);
+            window.set_image (image);
             if (origin == ImageOrigin.SCREENSHOT)
                 window.show_notification (_("Screenshot captured!"));
             else if (origin == ImageOrigin.GENERATED)

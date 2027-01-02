@@ -117,13 +117,11 @@ public class Gd.ExportManager : Object {
         }
     }
 
-    public void copy_to_clipboard (bool silent = false) {
+    public void copy_to_clipboard () {
         try {
             Misc.copy_texture_to_clipboard (render_on_gpu ());
-            if (!silent) {
-                window.show_close_confirmation = false;
-                window.show_notification (_("Image Copied"));
-            }
+            window.show_close_confirmation = false;
+            window.show_notification (_("Image Copied"));
         } catch (Error e) {
             window.show_notification (_("Failed to copy image to clipboard"));
             warning ("Error copying to clipboard: %s", e.message);
