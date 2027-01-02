@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gradia main\n"
 "Report-Msgid-Bugs-To: https://github.com/AlexanderVanhee/Gradia/issues\n"
-"POT-Creation-Date: 2026-12-31 15:49+0000\n"
-"PO-Revision-Date: 2027-01-01 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 18:39+0000\n"
+"PO-Revision-Date: 2027-01-02 10:53+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -107,63 +107,83 @@ msgstr "Prikaz elementov vmesnika"
 msgid "Source Snippets"
 msgstr "Izsečki vira"
 
-#: src/app-constants.vala:26
+#: src/app-constants.vala:28
 msgid "Red Flame"
 msgstr "Rdeč plamen"
 
-#: src/app-constants.vala:27
+#: src/app-constants.vala:29
 msgid "Sunset Orange"
 msgstr "Oranžna sončnega zahoda"
 
-#: src/app-constants.vala:28
+#: src/app-constants.vala:30
 msgid "Golden Hour"
 msgstr "Zlata ura"
 
-#: src/app-constants.vala:29
+#: src/app-constants.vala:31
 msgid "Mint Fresh"
 msgstr "Svežina mete"
 
-#: src/app-constants.vala:30
+#: src/app-constants.vala:32
 msgid "Ocean Breeze"
 msgstr "Oceanska sapica"
 
-#: src/app-constants.vala:31
+#: src/app-constants.vala:33
 msgid "Purple Dream"
 msgstr "Škrlatne sanje"
 
-#: src/app-constants.vala:32
+#: src/app-constants.vala:34
 msgid "Meadow"
 msgstr "Travnik"
 
-#: src/app-constants.vala:33
+#: src/app-constants.vala:35
 msgid "Peach Sorbet"
 msgstr "Breskov sorbet"
 
-#: src/app-constants.vala:34
+#: src/app-constants.vala:36
 msgid "Lagoon"
 msgstr "Laguna"
 
-#: src/app-constants.vala:35
+#: src/app-constants.vala:37
 msgid "Berry"
 msgstr "Jagoda"
 
-#: src/app-constants.vala:36
+#: src/app-constants.vala:38
 msgid "Candy"
 msgstr "Sladkarije"
 
-#: src/app-constants.vala:37
+#: src/app-constants.vala:39
 msgid "Ember"
 msgstr "Jantar"
 
+#: src/app-constants.vala:40
+msgid "Deep Sea"
+msgstr "Globoko morje"
+
+#: src/app-constants.vala:41
+msgid "Lavender"
+msgstr "Sivka"
+
+#: src/app-constants.vala:42
+msgid "Midnight"
+msgstr "Polnoč"
+
 #: src/app-constants.vala:43
+msgid "Rose"
+msgstr "Vrtnica"
+
+#: src/app-constants.vala:44
+msgid "Forest"
+msgstr "Gozd"
+
+#: src/app-constants.vala:50
 msgid "PNG Image (*.png)"
 msgstr "Slika PNG (*.png)"
 
-#: src/app-constants.vala:44
+#: src/app-constants.vala:51
 msgid "JPEG Image (*.jpg)"
 msgstr "Slika JPEG (*.jpg)"
 
-#: src/app-constants.vala:45
+#: src/app-constants.vala:52
 msgid "WebP Image (*.webp)"
 msgstr "Slika WebP (*.webp)"
 
@@ -183,41 +203,192 @@ msgstr "Prosto"
 msgid "Square"
 msgstr "Kvadrat"
 
-#: src/background-aspect-ratio-selector.vala:30
+#: src/background-aspect-ratio-selector.vala:17
+msgid "Portrait post"
+msgstr "Pokončna objava"
+
+#: src/background-aspect-ratio-selector.vala:18
+msgid "Square post"
+msgstr "Kvadratna objava"
+
+#: src/background-aspect-ratio-selector.vala:19
+msgid "Landscape post"
+msgstr "Ležeča objava"
+
+#: src/background-aspect-ratio-selector.vala:20
+msgid "Story"
+msgstr "Zgodba"
+
+#: src/background-aspect-ratio-selector.vala:21
+msgid "Link preview"
+msgstr "Predogled povezave"
+
+#: src/background-aspect-ratio-selector.vala:22
+msgid "Tall post"
+msgstr "Visoka objava"
+
+#: src/background-aspect-ratio-selector.vala:111
+msgid "Auto"
+msgstr "Samodejno"
+
+#: src/background-aspect-ratio-selector.vala:112
+msgid "Follows the image"
+msgstr "Sledi sliki"
+
+#: src/background-selector.vala:70 src/quick-color-picker.vala:9
+#: src/tool-layout.vala:17 src/tool-layout.vala:28 src/tool-layout.vala:77
+msgid "Red"
+msgstr "Rdeča"
+
+#: src/background-selector.vala:71
+msgid "Orange"
+msgstr "Oranžna"
+
+#: src/background-selector.vala:72 src/quick-color-picker.vala:12
+#: src/tool-layout.vala:20 src/tool-layout.vala:31 src/tool-layout.vala:80
+msgid "Yellow"
+msgstr "Rumena"
+
+#: src/background-selector.vala:73 src/quick-color-picker.vala:10
+#: src/tool-layout.vala:18 src/tool-layout.vala:29 src/tool-layout.vala:78
+msgid "Green"
+msgstr "Zelena"
+
+#: src/background-selector.vala:74 src/quick-color-picker.vala:11
+#: src/tool-layout.vala:19 src/tool-layout.vala:30 src/tool-layout.vala:79
+msgid "Blue"
+msgstr "Modra"
+
+#: src/background-selector.vala:75 src/tool-layout.vala:81
+msgid "Purple"
+msgstr "Škrlatna"
+
+#: src/background-selector.vala:76 src/quick-color-picker.vala:13
+#: src/tool-layout.vala:21 src/tool-layout.vala:33
+msgid "Black"
+msgstr "Črna"
+
+#: src/background-selector.vala:77
+msgid "Pastel Red"
+msgstr "Pastelna rdeča"
+
+#: src/background-selector.vala:78
+msgid "Pastel Orange"
+msgstr "Pastelna oranžna"
+
+#: src/background-selector.vala:79
+msgid "Pastel Yellow"
+msgstr "Pastelna rumena"
+
+#: src/background-selector.vala:80
+msgid "Pastel Green"
+msgstr "Pastelna zelena"
+
+#: src/background-selector.vala:81
+msgid "Pastel Blue"
+msgstr "Pastelna modra"
+
+#: src/background-selector.vala:82
+msgid "Pastel Purple"
+msgstr "Pastelna vijolična"
+
+#: src/background-selector.vala:83 src/quick-color-picker.vala:14
+#: src/tool-layout.vala:22 src/tool-layout.vala:32 src/tool-layout.vala:82
+msgid "White"
+msgstr "Bela"
+
+#: src/background-selector.vala:84 src/quick-color-picker.vala:17
+#: src/tool-layout.vala:34
+msgid "Transparent"
+msgstr "Prosojno"
+
+#: src/background-selector.vala:96 src/quick-color-picker.vala:145
+msgid "More Colors…"
+msgstr "Več barv …"
+
+#: src/background-selector.vala:117
+msgid "Custom Gradient"
+msgstr "Preliv po meri"
+
+#: src/background-selector.vala:129 src/gradient_dialog.blp:5
+msgid "New Gradient"
+msgstr "Nov preliv"
+
+#: src/background-selector.vala:183
+msgid "Select Image"
+msgstr "Izberite sliko"
+
+#: src/background-selector.vala:341
+msgid "Select an Image"
+msgstr "Izberite sliko"
+
+#: src/aspect_ratio_selector.blp:5
 msgid "_Aspect Ratio"
 msgstr "_Razmerje velikosti"
 
-#: src/background-aspect-ratio-selector.vala:94
-msgid "Custom Resolution"
-msgstr "Ločljivost po meri"
+#: src/aspect_ratio_selector.blp:36
+msgid "Ratios"
+msgstr "Razmerja"
 
-#: src/background-aspect-ratio-selector.vala:99
+#: src/aspect_ratio_selector.blp:41
+msgid "Social"
+msgstr "Družbena omrežja"
+
+#: src/aspect_ratio_selector.blp:46 src/provider-pages.vala:197
+msgid "Custom"
+msgstr "Po meri"
+
+#: src/aspect_ratio_selector.blp:69
+msgid "Landscape"
+msgstr "Ležeče"
+
+#: src/aspect_ratio_selector.blp:74
+msgid "Portrait"
+msgstr "Pokončno"
+
+#: src/aspect_ratio_selector.blp:103
 msgid "Width"
 msgstr "Širina"
 
-#: src/background-aspect-ratio-selector.vala:101
+#: src/aspect_ratio_selector.blp:113
+msgid "Width in pixels"
+msgstr "Širina v sl. točkah"
+
+#: src/aspect_ratio_selector.blp:122
 msgid "Height"
 msgstr "Višina"
 
-#: src/background-aspect-ratio-selector.vala:104
-msgid "Set"
-msgstr "Določi"
+#: src/aspect_ratio_selector.blp:132
+msgid "Height in pixels"
+msgstr "Višina v sl. točkah"
 
-#: src/background_selector.blp:20
-msgid "_None"
-msgstr "_Brez"
+#: src/aspect_ratio_selector.blp:137
+msgid "px"
+msgstr "sl. t."
 
-#: src/background_selector.blp:27
-msgid "_Solid"
-msgstr "_Polno"
+#: src/aspect_ratio_selector.blp:145
+msgid "Apply"
+msgstr "Uveljavi"
 
-#: src/background_selector.blp:34
-msgid "_Gradient"
-msgstr "_Preliv"
+#: src/background_selector.blp:10
+msgid "Background"
+msgstr "Ozadje"
 
-#: src/background_selector.blp:41
-msgid "_Image"
-msgstr "_Slika"
+#: src/background_selector.blp:17
+msgid "No Background"
+msgstr "Brez ozadja"
+
+#: src/background_selector.blp:22
+msgid "Colors"
+msgstr "Barve"
+
+#: src/background_selector.blp:33
+msgid "Gradients"
+msgstr "Prelivi"
+
+#: src/background_selector.blp:45
+msgid "Images"
+msgstr "Slike"
 
 #: src/capture-session.vala:103 src/capture-window.vala:250
 #: src/image_sidebar.blp:24 src/shortcuts-dialog.blp:14
@@ -289,7 +460,7 @@ msgstr ""
 "Ali ste prepričani, da želite zapreti program? Vse neshranjene spremembe "
 "bodo izgubljene."
 
-#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:452
+#: src/confirm_close_dialog.blp:11 src/dialogs.vala:72 src/window.vala:461
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -393,70 +564,65 @@ msgstr "Naredi posnetek celega zaslona"
 msgid "Annotate the Screen"
 msgstr "Opremite zaslon z opombami"
 
-#: src/gradient-editor.vala:259
-#, c-format
-msgid "Color %d of %d"
-msgstr "Barva %d od %d"
+#: src/gradient-dialog.vala:29
+msgid "Remove"
+msgstr "Odstrani"
 
-#: src/gradient_selector.blp:6
-msgid "Gradient Background"
-msgstr "Ozadje preliva"
+#: src/gradient-dialog.vala:80
+msgid "Edit Gradient"
+msgstr "Uredi preliv"
 
-#: src/gradient_selector.blp:11
-msgid "Open Step Dialog"
-msgstr "Odpri pogovorno okno za korake"
+#: src/gradient-dialog.vala:81
+msgid "_Apply"
+msgstr "_Uveljavi"
 
-#: src/gradient_selector.blp:14
-msgid "Gradient Presets"
-msgstr "Prednastavitve prelivov"
+#: src/gradient-dialog.vala:112
+msgid "Color Points"
+msgstr "Barvne točke"
 
-#: src/gradient_selector.blp:34 src/gradient_selector.blp:88
-msgid "Angle"
-msgstr "Kot"
+#: src/gradient-dialog.vala:112
+msgid "Color Stops"
+msgstr "Barvni koraki"
 
-#: src/gradient_selector.blp:54
+#: src/gradient-dialog.vala:113
+msgid "Add Color Point"
+msgstr "Dodaj barvno točko"
+
+#: src/gradient-dialog.vala:113
+msgid "Add Color Stop"
+msgstr "Dodaj barvni korak"
+
+#: src/gradient_dialog.blp:16
+msgid "_Cancel"
+msgstr "Pre_kliči"
+
+#: src/gradient_dialog.blp:23
+msgid "_Add"
+msgstr "_Dodaj"
+
+#: src/gradient_dialog.blp:65
 msgid "Linear"
 msgstr "Linearno"
 
-#: src/gradient_selector.blp:60
+#: src/gradient_dialog.blp:70
 msgid "Radial"
 msgstr "Radialno"
 
-#: src/gradient_selector.blp:66
+#: src/gradient_dialog.blp:75
 msgid "Conic"
 msgstr "Konično"
 
-#: src/gradient_selector.blp:72
+#: src/gradient_dialog.blp:80
 msgid "Mesh"
 msgstr "Mreževina"
 
-#: src/gradient_selector.blp:113
-msgid "Remove Selected Color Step"
-msgstr "Odstrani izbrani barvni korak"
+#: src/gradient_dialog.blp:86
+msgid "Angle"
+msgstr "Kot"
 
-#: src/gradient_selector.blp:127
-msgid "Gradient Colors"
-msgstr "Barve preliva"
-
-#: src/gradient_selector.blp:139 src/selectors.vala:122
-msgid "Edit Mesh Gradient"
-msgstr "Uredi mreževinast preliv"
-
-#: src/gradient_step_dialog.blp:8
-msgid "Edit Gradient Steps"
-msgstr "Uredi korake preliva"
-
-#: src/gradient_step_dialog.blp:45
-msgid "Gradient Steps"
-msgstr "Koraki preliva"
-
-#: src/gradient_step_dialog.blp:46
-msgid "You can add up to five steps"
-msgstr "Lahko dodate največ pet korakov"
-
-#: src/gradient_step_dialog.blp:50
-msgid "Add Step"
-msgstr "Dodaj korak"
+#: src/gradient_dialog.blp:100
+msgid "Grain"
+msgstr "Zrnatost"
 
 #: src/image-exporters.vala:68
 msgid "Edit"
@@ -534,6 +700,10 @@ msgstr "Dejanje zapiranja ni uspelo"
 msgid "Failed to export image"
 msgstr "Izvoz slike ni uspel"
 
+#: src/image-stack.vala:60
+msgid "Scan Text and QR Codes"
+msgstr "Razpoznaj besedilo in QR-kode"
+
 #: src/image_generator_window.blp:35
 msgid "Language"
 msgstr "Jezik"
@@ -588,7 +758,7 @@ msgstr "Slikovne datoteke"
 msgid "Open Image"
 msgstr "Odpri sliko"
 
-#: src/image-loaders.vala:68 src/image_sidebar.blp:60
+#: src/image-loaders.vala:68 src/image_sidebar.blp:111
 msgid "Add Image"
 msgstr "Dodaj sliko"
 
@@ -604,112 +774,92 @@ msgstr "Spuščena slika"
 msgid "Screenshot cancelled"
 msgstr "Posnetek zaslona je bil preklican"
 
-#: src/image_selector.blp:5
-msgid "Image Background"
-msgstr "Ozadje slike"
-
-#: src/image_selector.blp:9
-msgid "Image Presets"
-msgstr "Prednastavitve slike"
-
-#: src/image_selector.blp:13
-msgid "Select Image"
-msgstr "Izberite sliko"
-
-#: src/image_selector.blp:42
-msgid "Select an Image"
-msgstr "Izberite sliko"
-
-#: src/image_selector.blp:47
-msgid "Supported Image Formats"
-msgstr "Podprte vrste slik"
-
 #: src/image_sidebar.blp:31 src/welcome_page.blp:34
 msgid "Main Menu"
 msgstr "Glavni meni"
 
-#: src/image_sidebar.blp:54
-msgid "Image Options"
-msgstr "Možnosti slike"
-
-#: src/image_sidebar.blp:69
-msgid "_Corner Radius"
-msgstr "Radij _oglišča"
-
-#: src/image_sidebar.blp:107
-msgid "_Shadow"
-msgstr "_Senca"
-
-#: src/image_sidebar.blp:142
-msgid "_Auto Balance"
-msgstr "_Samodejno uravnovesi"
-
-#: src/image_sidebar.blp:149
+#: src/image_sidebar.blp:58
 msgid "Canvas Options"
 msgstr "Možnosti platna"
 
-#: src/image_sidebar.blp:152
+#: src/image_sidebar.blp:61
 msgid "_Padding"
 msgstr "_Blazinjenje"
 
-#: src/image_sidebar.blp:196
+#: src/image_sidebar.blp:105
+msgid "Image Options"
+msgstr "Možnosti slike"
+
+#: src/image_sidebar.blp:120
+msgid "_Corner Radius"
+msgstr "Radij _oglišča"
+
+#: src/image_sidebar.blp:158
+msgid "_Shadow"
+msgstr "_Senca"
+
+#: src/image_sidebar.blp:193
+msgid "_Auto Balance"
+msgstr "_Samodejno uravnovesi"
+
+#: src/image_sidebar.blp:200
 msgid "Current File"
 msgstr "Trenutna datoteka"
 
-#: src/image_sidebar.blp:199
+#: src/image_sidebar.blp:203
 msgid "Name"
 msgstr "Ime"
 
-#: src/image_sidebar.blp:200 src/image_sidebar.blp:210
-#: src/image_sidebar.blp:233
+#: src/image_sidebar.blp:204 src/image_sidebar.blp:214
+#: src/image_sidebar.blp:237
 msgid "N/A"
 msgstr "ni na voljo"
 
-#: src/image_sidebar.blp:208
+#: src/image_sidebar.blp:212
 msgid "_Location"
 msgstr "_Mesto"
 
-#: src/image_sidebar.blp:223
+#: src/image_sidebar.blp:227
 msgid "Open Folder"
 msgstr "Odpri mapo"
 
-#: src/image_sidebar.blp:232
+#: src/image_sidebar.blp:236
 msgid "Modified image size"
 msgstr "Velikost spremenjene slike"
 
-#: src/image_sidebar.blp:253
+#: src/image_sidebar.blp:257
 msgid "Save File"
 msgstr "Shrani sliko"
 
-#: src/image_sidebar.blp:264
+#: src/image_sidebar.blp:268
 msgid "Copy to Clipboard"
 msgstr "Kopiraj na odložišče"
 
-#: src/image_sidebar.blp:274 src/shortcuts-dialog.blp:34
+#: src/image_sidebar.blp:278 src/shortcuts-dialog.blp:34
 msgid "Share Image"
 msgstr "Deli sliko"
 
-#: src/image_sidebar.blp:317
+#: src/image_sidebar.blp:321
 msgid "_Source Snippets"
 msgstr "_Izsečki vira"
 
-#: src/image_sidebar.blp:322
+#: src/image_sidebar.blp:326
 msgid "_Delete Taken Screenshot(s)"
 msgstr "_Izbriši zajete posnetke zaslona"
 
-#: src/image_sidebar.blp:329 src/welcome_page.blp:115
+#: src/image_sidebar.blp:333 src/welcome_page.blp:115
 msgid "_Preferences"
 msgstr "_Nastavitve"
 
-#: src/image_sidebar.blp:334 src/welcome_page.blp:120
+#: src/image_sidebar.blp:338 src/welcome_page.blp:120
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipke za bližnjico"
 
-#: src/image_sidebar.blp:339 src/welcome_page.blp:125
+#: src/image_sidebar.blp:343 src/welcome_page.blp:125
 msgid "D_onate to Gradia"
 msgstr "D_onirajte Gradii"
 
-#: src/image_sidebar.blp:344 src/welcome_page.blp:130
+#: src/image_sidebar.blp:348 src/welcome_page.blp:130
 msgid "_About Gradia"
 msgstr "_O programu Gradia"
 
@@ -762,53 +912,29 @@ msgstr "Približaj"
 msgid "Redo"
 msgstr "Ponovi"
 
-#: src/loaded-image.vala:234
+#: src/loaded-image.vala:230
 msgid "Clipboard Image"
 msgstr "Slika na odložišču"
 
-#: src/loaded-image.vala:236
+#: src/loaded-image.vala:232
 msgid "Screenshot From %Y-%m-%d %H-%M-%S"
 msgstr "Posnetek zaslona, %Y-%m–%d %H-%M-%S"
 
-#: src/loaded-image.vala:238
+#: src/loaded-image.vala:234
 msgid "Snippet From %Y-%m-%d %H-%M-%S"
 msgstr "Odlomek, %Y-%m-%d %H-%M-%S"
 
-#: src/loaded-image.vala:248
+#: src/loaded-image.vala:244
 msgid "From clipboard"
 msgstr "Z odložišča"
 
-#: src/loaded-image.vala:250
+#: src/loaded-image.vala:246
 msgid "Screenshot"
 msgstr "Posnetek namizja"
 
-#: src/loaded-image.vala:252
+#: src/loaded-image.vala:248
 msgid "Source"
 msgstr "Vir"
-
-#: src/mesh-gradient-dialog.vala:264
-msgid "Mesh Gradient"
-msgstr "Mreževinast preliv"
-
-#: src/mesh-gradient-dialog.vala:289
-msgid "Remove Point"
-msgstr "Odstrani točko"
-
-#: src/mesh-gradient-dialog.vala:295
-msgid "Point Color"
-msgstr "Barva točke"
-
-#: src/mesh-gradient-dialog.vala:306
-msgid "Grain"
-msgstr "Zrnatost"
-
-#: src/mesh-gradient-dialog.vala:310
-msgid ""
-"Click to add a point, drag to move it and press Delete to remove it. Up to "
-"eight points."
-msgstr ""
-"Kliknite, da dodate točko, povlecite, da jo premaknete, in pritisnite tipko "
-"Del, da jo odstranite. Največ osem točk."
 
 #: src/ocr_dialog.blp:19
 msgid "Crop image to adjust OCR area"
@@ -1093,51 +1219,9 @@ msgstr "Ponudnik po _meri"
 msgid "Create your own custom upload command"
 msgstr "Ustvarite svoj lasten ukaz za nalaganje"
 
-#: src/provider-pages.vala:197
-msgid "Custom"
-msgstr "Po meri"
-
-#: src/quick-color-picker.vala:9 src/selectors.vala:19 src/tool-layout.vala:17
-#: src/tool-layout.vala:28 src/tool-layout.vala:77
-msgid "Red"
-msgstr "Rdeča"
-
-#: src/quick-color-picker.vala:10 src/selectors.vala:22 src/tool-layout.vala:18
-#: src/tool-layout.vala:29 src/tool-layout.vala:78
-msgid "Green"
-msgstr "Zelena"
-
-#: src/quick-color-picker.vala:11 src/selectors.vala:23 src/tool-layout.vala:19
-#: src/tool-layout.vala:30 src/tool-layout.vala:79
-msgid "Blue"
-msgstr "Modra"
-
-#: src/quick-color-picker.vala:12 src/selectors.vala:21 src/tool-layout.vala:20
-#: src/tool-layout.vala:31 src/tool-layout.vala:80
-msgid "Yellow"
-msgstr "Rumena"
-
-#: src/quick-color-picker.vala:13 src/selectors.vala:30 src/tool-layout.vala:21
-#: src/tool-layout.vala:33
-msgid "Black"
-msgstr "Črna"
-
-#: src/quick-color-picker.vala:14 src/selectors.vala:29 src/tool-layout.vala:22
-#: src/tool-layout.vala:32 src/tool-layout.vala:82
-msgid "White"
-msgstr "Bela"
-
-#: src/quick-color-picker.vala:17 src/selectors.vala:32 src/tool-layout.vala:34
-msgid "Transparent"
-msgstr "Prosojno"
-
 #: src/quick-color-picker.vala:22
 msgid "Choose Color"
 msgstr "Izberite barvo"
-
-#: src/quick-color-picker.vala:142 src/selectors.vala:44
-msgid "More Colors…"
-msgstr "Več barv …"
 
 #: src/recent_picker.blp:27
 msgid "Screenshot Folder Not Found"
@@ -1150,34 +1234,6 @@ msgstr "To nastavite v pogovornemu oknu možnosti"
 #: src/recent_picker.blp:40
 msgid "Open Preferences"
 msgstr "Odpri nastavitve"
-
-#: src/selectors.vala:20
-msgid "Orange"
-msgstr "Oranžna"
-
-#: src/selectors.vala:24 src/tool-layout.vala:81
-msgid "Purple"
-msgstr "Škrlatna"
-
-#: src/selectors.vala:25
-msgid "Pastel Pink"
-msgstr "Pastelna rožnata"
-
-#: src/selectors.vala:26
-msgid "Pastel Yellow"
-msgstr "Pastelna rumena"
-
-#: src/selectors.vala:27
-msgid "Pastel Green"
-msgstr "Pastelna zelena"
-
-#: src/selectors.vala:28
-msgid "Pastel Cyan"
-msgstr "Pastelna cijanska"
-
-#: src/selectors.vala:31
-msgid "Gray"
-msgstr "Siva"
 
 #: src/shortcuts-dialog.blp:6
 msgid "File Actions"
@@ -1279,10 +1335,6 @@ msgstr "Odpri izsečke vira"
 msgid "Delete Taken Screenshots"
 msgstr "Izbriši zajete zaslonske slike"
 
-#: src/solid_selector.blp:5
-msgid "Solid Color Background"
-msgstr "Ozadje v polni barvi"
-
 #: src/tool-config.vala:85
 msgid "Rainbow pen"
 msgstr "Mavrično pisalo"
@@ -1331,19 +1383,19 @@ msgstr "Odpri sliko …"
 msgid "Drop Image Here"
 msgstr "Spustite sliko semkaj"
 
-#: src/window.vala:435
+#: src/window.vala:444
 msgid "Select Provider"
 msgstr "Izberite ponudnika"
 
-#: src/window.vala:450
+#: src/window.vala:459
 msgid "Confirm Upload"
 msgstr "Potrdi nalaganje"
 
-#: src/window.vala:451
+#: src/window.vala:460
 #, c-format
 msgid "Are you sure you want to upload this image to %s?"
 msgstr "Ali ste prepričani, da želite naložiti to sliko na %s?"
 
-#: src/window.vala:453
+#: src/window.vala:462
 msgid "Upload"
 msgstr "Naloži"
