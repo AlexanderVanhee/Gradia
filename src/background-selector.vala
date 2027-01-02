@@ -1,13 +1,12 @@
 [GtkTemplate (ui = "/be/alexandervanhee/gradia/ui/background_selector.ui")]
 public class Gd.BackgroundSelector : Adw.Bin {
     private const string[] MODES = { "none", "solid", "gradient", "image" };
-    private const int COLOR_COLUMNS = 8;
     private const int TILE_COLUMNS = 6;
     private const int TILE_HEIGHT = 34;
     private const int THUMBNAIL_SIZE = 256;
 
     [GtkChild] private unowned Gtk.Button none_button;
-    [GtkChild] private unowned Gtk.Grid color_grid;
+    [GtkChild] private unowned QuickColorPicker color_picker;
     [GtkChild] private unowned Gtk.Grid gradient_grid;
     [GtkChild] private unowned Gtk.Grid image_grid;
 
@@ -15,8 +14,6 @@ public class Gd.BackgroundSelector : Adw.Bin {
     public GradientBackground gradient { get; private set; }
     public ImageBackground image { get; private set; }
 
-    private ColorSwatchButton[] swatches = {};
-    private ColorSwatchButton custom_swatch;
     private Gtk.Button[] gradient_tiles = {};
     private Gradient[] shown_gradients = {};
     private Gtk.Button[] image_tiles = {};
@@ -84,18 +81,10 @@ public class Gd.BackgroundSelector : Adw.Bin {
             { "#00000000", _("Transparent") }
         };
 
-        for (var i = 0; i < colors.length[0]; i++) {
-            var color = Colors.hex_to_rgba (colors[i, 0]);
-            var swatch = new ColorSwatchButton (color, colors[i, 1]);
-            swatch.clicked.connect (() => choose_color (color));
-            var cell = i < COLOR_COLUMNS - 1 ? i : i + 1;
-            color_grid.attach (swatch, cell % COLOR_COLUMNS, cell / COLOR_COLUMNS);
-            swatches += swatch;
-        }
-
-        custom_swatch = new ColorSwatchButton (null, _("More Colors…"));
-        custom_swatch.clicked.connect (() => pick_custom_color.begin ());
-        color_grid.attach (custom_swatch, COLOR_COLUMNS - 1, 0);
+        NamedColor[] palette = {};
+        for (var i = 0; i < colors.length[0]; i++)
+            palette += NamedColor () { color = Colors.hex_to_rgba (colors[i, 0]), name = colors[i, 1] };
+        color_picker.set_color_list (palette);
     }
 
     private void add_gradients () {
@@ -315,18 +304,13 @@ public class Gd.BackgroundSelector : Adw.Bin {
         current_mode = "none";
     }
 
-    private void choose_color (Gdk.RGBA color) {
+    [GtkCallback]
+    private void on_color_changed (Gdk.RGBA color) {
         image.next_request ();
         solid.color = Colors.rgba_to_hex_rgb (color);
         solid.alpha = color.alpha;
         current_mode = "solid";
         solid.changed ();
-    }
-
-    private async void pick_custom_color () {
-        var chosen = yield ColorPicker.choose_color (this, Colors.hex_to_rgba (solid.color, solid.alpha), true);
-        if (chosen != null)
-            choose_color (chosen);
     }
 
     private void choose_gradient (Gradient chosen) {
@@ -390,14 +374,8 @@ public class Gd.BackgroundSelector : Adw.Bin {
     private void update_selection () {
         mark (none_button, current_mode == "none");
 
-        var color = Colors.hex_to_rgba (solid.color, solid.alpha);
-        var preset_color = false;
-        foreach (var swatch in swatches) {
-            var match = current_mode == "solid" && ColorPicker.colors_match (swatch.color, color);
-            swatch.selected = match;
-            preset_color = preset_color || match;
-        }
-        custom_swatch.selected = current_mode == "solid" && !preset_color;
+        color_picker.color = Colors.hex_to_rgba (solid.color, solid.alpha);
+        color_picker.show_selection = current_mode == "solid";
 
         var state = gradient.gradient.to_json ();
         for (var i = 0; i < gradient_tiles.length; i++)

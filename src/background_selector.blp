@@ -24,9 +24,17 @@ template $GdBackgroundSelector: Adw.Bin {
       styles ["caption-heading", "dim-label"]
     }
 
-    Grid color_grid {
+    $GdQuickColorPicker color_picker {
+      columns: 8;
+      halign: fill;
       column-homogeneous: true;
+      column-spacing: 0;
       row-spacing: 8;
+      margin-top: 0;
+      margin-bottom: 0;
+      margin-start: 0;
+      margin-end: 0;
+      color-changed => $on_color_changed();
     }
 
     Label {

@@ -110,19 +110,24 @@ public class Gd.ColorSwatchButton : Gtk.Button {
     }
 }
 
-public class Gd.QuickColorPicker : Gtk.Box {
+public class Gd.QuickColorPicker : Gtk.Grid {
     public Gdk.RGBA color { get; set; default = { 0.2f, 0.4f, 1.0f, 1.0f }; }
     public int selected_index { get; private set; default = -1; }
+    public int columns { get; set; default = 0; }
+    public bool show_selection { get; set; default = true; }
 
     public signal void color_changed (Gdk.RGBA color);
 
     private NamedColor[] palette = {};
     private ColorSwatchButton[] buttons = {};
+    private ColorSwatchButton custom_button;
 
     construct {
         halign = Gtk.Align.CENTER;
-        spacing = 4;
+        column_spacing = 16;
+        margin_top = margin_bottom = margin_start = margin_end = 6;
         notify["color"].connect (update_selection);
+        notify["show-selection"].connect (update_selection);
         set_color_list (null);
     }
 
@@ -133,19 +138,19 @@ public class Gd.QuickColorPicker : Gtk.Box {
             remove (child);
         buttons = {};
 
-        foreach (var entry in palette) {
-            var button = new ColorSwatchButton (entry.color, entry.name);
-            button.margin_top = button.margin_bottom = button.margin_start = button.margin_end = 6;
-            var picked = entry.color;
+        var row_length = columns > 0 ? columns : palette.length + 1;
+        for (var i = 0; i < palette.length; i++) {
+            var picked = palette[i].color;
+            var button = new ColorSwatchButton (picked, palette[i].name);
             button.clicked.connect (() => pick_color (picked));
-            append (button);
+            var cell = i < row_length - 1 ? i : i + 1;
+            attach (button, cell % row_length, cell / row_length);
             buttons += button;
         }
 
-        var more = new Gtk.Button.from_icon_name ("color-symbolic") { has_frame = false, tooltip_text = _("More Colors…") };
-        more.add_css_class ("color-hover-bg");
-        more.clicked.connect (() => choose_custom.begin ());
-        append (more);
+        custom_button = new ColorSwatchButton (null, _("More Colors…"));
+        custom_button.clicked.connect (() => choose_custom.begin ());
+        attach (custom_button, row_length - 1, 0);
         update_selection ();
     }
 
@@ -165,8 +170,9 @@ public class Gd.QuickColorPicker : Gtk.Box {
         for (var i = 0; i < palette.length; i++) {
             if (selected_index < 0 && ColorPicker.colors_match (palette[i].color, color))
                 selected_index = i;
-            buttons[i].selected = i == selected_index;
+            buttons[i].selected = show_selection && i == selected_index;
         }
+        custom_button.selected = show_selection && selected_index < 0;
     }
 }
 

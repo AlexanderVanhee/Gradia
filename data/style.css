@@ -223,10 +223,6 @@ button.color-button:focus:focus-visible {
   outline-offset: -2px;
 }
 
-.color-hover-bg {
-  padding: 6px;
-}
-
 .checkmark-icon {
   color: white;
   opacity: 0;
@@ -252,13 +248,13 @@ button.color-button:focus:focus-visible {
 }
 
 button.color-picker-button {
-  background: conic-gradient(#ffb3ba 0%,
-      #ffeaa7 16.66%,
-      #b8e994 33.33%,
-      #a0f0ed 50%,
-      #a3cbf5 66.66%,
-      #d4a5f9 83.33%,
-      #ffb3ba 100%);
+  background: conic-gradient(#ff7684 0%,
+      #ffb060 16.66%,
+      #ffe45e 33.33%,
+      #68eda0 50%,
+      #62bbff 66.66%,
+      #c983ff 83.33%,
+      #ff7684 100%);
   border: none;
 }
 
