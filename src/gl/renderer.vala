@@ -169,7 +169,7 @@ public class Gd.Renderer : Object, Painter {
         var spotlit = false;
         foreach (var action in doc.actions) {
             if (!(action is SpotlightAction))
-                action.render (this, doc.origin, doc.unit_scale);
+                action.render (this, doc.origin, doc.unit_scale, preview ? 1 : w / r.get_width ());
             else if (!spotlit)
                 spotlit = render_spotlights ();
         }

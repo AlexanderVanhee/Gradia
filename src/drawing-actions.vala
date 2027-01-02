@@ -1,4 +1,5 @@
 public abstract class Gd.DrawingAction : Object {
+    private const double MAX_RASTER_SIZE = 8192;
     public const double MAX_TILT = Math.PI / 6;
     protected const float HIT_MARGIN = 4;
     private const double PERSPECTIVE_DEPTH = 2.5;
@@ -48,7 +49,7 @@ public abstract class Gd.DrawingAction : Object {
         return c.alpha > 0.001f;
     }
 
-    public void render (Painter painter, Graphene.Point origin, double unit_scale) {
+    public void render (Painter painter, Graphene.Point origin, double unit_scale, double output_scale = 1) {
         var c = pivot ();
         var s = unit_scale * render_scale;
         var t = Affine.rotate_scale (c, angle, s);
@@ -58,7 +59,9 @@ public abstract class Gd.DrawingAction : Object {
             set_tilted_transform (painter, t, c);
         else
             painter.set_transform (t);
-        paint (painter, s);
+        var r = bounds ();
+        var limit = MAX_RASTER_SIZE / double.max (1, double.max (r.get_width (), r.get_height ()));
+        paint (painter, double.min (s * output_scale, double.max (s, limit)));
         painter.set_transform (Affine.identity ());
     }
 
